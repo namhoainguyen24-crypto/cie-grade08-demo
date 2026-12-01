@@ -2714,13 +2714,22 @@ function toast(msg, jump) {
   toastTimer = setTimeout(() => el.classList.remove('on'), 5000);
 }
 
-// Persistent State
-const KEY = 'eza_g8_demo_v2';
-const EVKEY = 'eza_g8_demo_v2_ev';
-const MATCHKEY = 'eza_g8_demo_v2_match';
-const WBKEY = 'eza_g8_demo_v2_wb';
-const VIZKEY = 'eza_g8_demo_v2_viz';
-const FILLKEY = 'eza_g8_demo_v2_fill';
+// Persistent State (room-scoped for cross-device real-time sync)
+const _rawRoom = (() => {
+  try {
+    const p = new URLSearchParams(location.search).get('room') || '';
+    const clean = p.trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    return clean.length >= 3 ? clean : 'default-g8';
+  } catch (e) { return 'default-g8'; }
+})();
+const CLOUD_ROOM = _rawRoom;
+const _keyPrefix = CLOUD_ROOM === 'default-g8' ? 'eza_g8_demo_v2' : `eza_g8_demo_v2__${CLOUD_ROOM}`;
+const KEY = _keyPrefix;
+const EVKEY = _keyPrefix + '_ev';
+const MATCHKEY = _keyPrefix + '_match';
+const WBKEY = _keyPrefix + '_wb';
+const VIZKEY = _keyPrefix + '_viz';
+const FILLKEY = _keyPrefix + '_fill';
 
 function loadFillState() {
   try {
@@ -2729,7 +2738,10 @@ function loadFillState() {
   } catch (e) { /* ignore */ }
   return {};
 }
-const saveFillState = () => { try { localStorage.setItem(FILLKEY, JSON.stringify(ui.fillState || {})); } catch (e) { /* ignore */ } };
+const saveFillState = () => {
+  try { localStorage.setItem(FILLKEY, JSON.stringify(ui.fillState || {})); } catch (e) { /* ignore */ }
+  if (typeof cloudPush === 'function') cloudPush('fill', ui.fillState || {});
+};
 
 function defState() {
   const q = {}, lvl = {}, done = {}, hw = {}, hwRes = {}, msgs = {}, abs = {};
@@ -2785,8 +2797,14 @@ function loadEV() {
 
 let S = loadS();
 let EV = loadEV();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
-const evSave = () => { try { localStorage.setItem(EVKEY, JSON.stringify(EV)); } catch (e) { /* ignore */ } };
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
+  if (typeof cloudPush === 'function') cloudPush('state', S);
+};
+const evSave = () => {
+  try { localStorage.setItem(EVKEY, JSON.stringify(EV)); } catch (e) { /* ignore */ }
+  if (typeof cloudPush === 'function') cloudPush('ev', EV);
+};
 const evAdd = (e) => { EV.push(e); evSave(); return e; };
 
 function loadMatchState() {
@@ -2796,7 +2814,10 @@ function loadMatchState() {
   } catch (e) { /* ignore */ }
   return {};
 }
-const saveMatchState = () => { try { localStorage.setItem(MATCHKEY, JSON.stringify(ui.matchState || {})); } catch (e) { /* ignore */ } };
+const saveMatchState = () => {
+  try { localStorage.setItem(MATCHKEY, JSON.stringify(ui.matchState || {})); } catch (e) { /* ignore */ }
+  if (typeof cloudPush === 'function') cloudPush('match', ui.matchState || {});
+};
 
 function loadWbStrokes() {
   try {
@@ -2805,7 +2826,10 @@ function loadWbStrokes() {
   } catch (e) { /* ignore */ }
   return {};
 }
-const saveWbStrokes = () => { try { localStorage.setItem(WBKEY, JSON.stringify((ui.wb && ui.wb.strokes) || {})); } catch (e) { /* ignore */ } };
+const saveWbStrokes = () => {
+  try { localStorage.setItem(WBKEY, JSON.stringify((ui.wb && ui.wb.strokes) || {})); } catch (e) { /* ignore */ }
+  if (typeof cloudPush === 'function') cloudPush('wb', (ui.wb && ui.wb.strokes) || {});
+};
 
 let bigSaved = true;
 try { bigSaved = localStorage.getItem('eza_g8_big') !== '0'; } catch (e) {}
@@ -3800,6 +3824,282 @@ function dotsHtml(qs, pf, st) {
     ${Q ? `${renderQBody(Q)}<details class="sol-det"><summary>Official Answer</summary><div class="sol-body">${renderSolBody(Q)}</div></details>` : '<div class="small mute">Question data unavailable.</div>'}</div>`;
 }
 
+// === MODULE: g8_cloud_sync.js ===
+/* =====================================================================
+   MODULE 1C · CROSS-DEVICE REAL-TIME SYNC (Firebase Firestore)
+   Syncs state, live events (ev), matching, whiteboard strokes, smart
+   visual state (viz), and fill-in boxes across devices & browsers.
+   ===================================================================== */
+
+const CLOUD_FB_CFG = {
+  projectId: 'ratio-proportion-nh24',
+  appId: '1:75959687354:web:376baf22a929c8fd378a83',
+  storageBucket: 'ratio-proportion-nh24.firebasestorage.app',
+  apiKey: 'AIzaSyCfar9iOKOVUBFRwNJ5UCK7auR5zPv1Hu0',
+  authDomain: 'ratio-proportion-nh24.firebaseapp.com',
+  messagingSenderId: '75959687354',
+};
+
+const _cloudParams = (() => {
+  try { return new URLSearchParams(location.search); }
+  catch (e) { return new URLSearchParams(); }
+})();
+
+const _cloudEnabled = (() => {
+  if (_cloudParams.get('cloud') === '0') return false;
+  return location.protocol === 'https:' || _cloudParams.has('room') || _cloudParams.get('cloud') === '1';
+})();
+
+const cloud = {
+  enabled: _cloudEnabled,
+  room: CLOUD_ROOM,
+  cid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8),
+  status: _cloudEnabled ? 'connecting' : 'local',
+  ready: false,
+  applyingRemote: false,
+  err: '',
+  lastSent: {},
+  lastApplied: {},
+  pending: {},
+  timers: {},
+  rev: { state: 0, ev: 0, match: 0, wb: 0, viz: 0, fill: 0 },
+  db: null,
+  sdk: null,
+  unsub: null,
+};
+
+try { window.__EZA_CLOUD__ = cloud; } catch (e) { /* ignore */ }
+
+function cloudBadgeHtml() {
+  if (!cloud.enabled) return '<span style="color:#94a3b8">&#9679;</span> Local';
+  if (cloud.status === 'live') {
+    const label = cloud.room === 'default-g8' ? 'Live Sync' : 'Live &middot; ' + esc(cloud.room);
+    return '<span style="color:#4ade80">&#9679;</span> ' + label;
+  }
+  if (cloud.status === 'error') return '<span style="color:#f87171">&#9679;</span> Local Only';
+  return '<span style="color:#facc15">&#9679;</span> Syncing...';
+}
+
+function updateCloudBadgeDom() {
+  const el = document.getElementById('cloudSyncBtn');
+  if (el) el.innerHTML = cloudBadgeHtml();
+}
+
+function flushSlice(slice) {
+  if (!cloud.ready || !cloud.db || !cloud.sdk) return;
+  const payload = cloud.pending[slice];
+  if (payload == null) return;
+  delete cloud.pending[slice];
+  cloud.lastSent[slice] = payload;
+  cloud.lastApplied[slice] = payload;
+
+  const ref = cloud.sdk.doc(cloud.db, 'eza_g8_rooms', cloud.room, 'slices', slice);
+  const body = {
+    payload,
+    cid: cloud.cid,
+    rev: ++cloud.rev[slice],
+    ts: cloud.sdk.serverTimestamp(),
+  };
+  cloud.sdk.setDoc(ref, body).catch((err) => {
+    cloud.err = String((err && err.message) || err || 'Sync write failed');
+  });
+}
+
+function cloudPush(slice, data, immediate = false) {
+  if (!cloud.enabled || cloud.applyingRemote) return;
+  let payload = '';
+  try { payload = JSON.stringify(data); } catch (e) { return; }
+  if (!payload || payload === cloud.lastSent[slice] || payload.length > 880000) return;
+  cloud.pending[slice] = payload;
+  if (cloud.timers[slice]) clearTimeout(cloud.timers[slice]);
+  const delay = immediate ? 0 : (slice === 'wb' ? 180 : 110);
+  cloud.timers[slice] = setTimeout(() => {
+    cloud.timers[slice] = null;
+    flushSlice(slice);
+  }, delay);
+}
+
+function cloudResetRoom() {
+  if (!cloud.enabled) return;
+  cloud.lastSent = {};
+  cloud.lastApplied = {};
+  cloudPush('state', S, true);
+  cloudPush('ev', EV, true);
+  cloudPush('match', {}, true);
+  cloudPush('wb', {}, true);
+  cloudPush('viz', {}, true);
+  cloudPush('fill', {}, true);
+}
+
+function _applyRemoteSlice(slice, parsed) {
+  switch (slice) {
+    case 'state':
+      if (!parsed || typeof parsed !== 'object' || parsed.v !== 2) return false;
+      parsed.hiddenEx = parsed.hiddenEx || {};
+      parsed.routeLock = parsed.routeLock || {};
+      parsed.repNote = parsed.repNote || {};
+      parsed.qErr = parsed.qErr || {};
+      parsed.sesNotes = parsed.sesNotes || {};
+      S = parsed;
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
+      return true;
+    case 'ev':
+      if (!Array.isArray(parsed)) return false;
+      EV = parsed;
+      try { localStorage.setItem(EVKEY, JSON.stringify(EV)); } catch (e) { /* ignore */ }
+      return true;
+    case 'match':
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+      ui.matchState = parsed;
+      try { localStorage.setItem(MATCHKEY, JSON.stringify(ui.matchState)); } catch (e) { /* ignore */ }
+      return true;
+    case 'wb':
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+      if (!ui.wb) ui.wb = {};
+      ui.wb.strokes = parsed;
+      try { localStorage.setItem(WBKEY, JSON.stringify(parsed)); } catch (e) { /* ignore */ }
+      return true;
+    case 'viz':
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+      ui.viz = parsed;
+      try { localStorage.setItem(VIZKEY, JSON.stringify(parsed)); } catch (e) { /* ignore */ }
+      return true;
+    case 'fill':
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+      ui.fillState = parsed;
+      try { localStorage.setItem(FILLKEY, JSON.stringify(parsed)); } catch (e) { /* ignore */ }
+      return true;
+    default:
+      return false;
+  }
+}
+
+async function initCloudSync() {
+  if (!cloud.enabled) return;
+  try {
+    const [appMod, authMod, fsMod] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js'),
+    ]);
+    const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(CLOUD_FB_CFG);
+    const auth = authMod.getAuth(app);
+    if (!auth.currentUser) await authMod.signInAnonymously(auth);
+    const db = fsMod.getFirestore(app);
+    cloud.db = db;
+    cloud.sdk = fsMod;
+    cloud.ready = true;
+
+    const colRef = fsMod.collection(db, 'eza_g8_rooms', cloud.room, 'slices');
+    cloud.unsub = fsMod.onSnapshot(
+      colRef,
+      (snap) => {
+        if (cloud.status !== 'live') {
+          cloud.status = 'live';
+          updateCloudBadgeDom();
+        }
+        let changed = false;
+        cloud.applyingRemote = true;
+        try {
+          snap.docChanges().forEach((change) => {
+            if (change.type === 'removed' || change.doc.metadata.hasPendingWrites) return;
+            const d = change.doc.data() || {};
+            if (!d || d.cid === cloud.cid || typeof d.payload !== 'string') return;
+            const slice = change.doc.id;
+            if (d.payload === cloud.lastApplied[slice]) return;
+            let parsed;
+            try { parsed = JSON.parse(d.payload); } catch (e) { return; }
+            cloud.lastApplied[slice] = d.payload;
+            cloud.lastSent[slice] = d.payload;
+            if (typeof d.rev === 'number' && d.rev > (cloud.rev[slice] || 0)) cloud.rev[slice] = d.rev;
+            if (_applyRemoteSlice(slice, parsed)) changed = true;
+          });
+        } finally {
+          cloud.applyingRemote = false;
+        }
+        if (changed) {
+          render();
+          if (ui.dfn) paintD();
+          requestAnimationFrame(drawMatchLines);
+        }
+      },
+      (err) => {
+        cloud.status = 'error';
+        cloud.err = String((err && err.message) || err || 'Firestore listener error');
+        updateCloudBadgeDom();
+      },
+    );
+
+    Object.keys(cloud.pending).forEach((slice) => flushSlice(slice));
+  } catch (err) {
+    cloud.status = 'error';
+    cloud.err = String((err && err.message) || err || 'Cloud init failed');
+    updateCloudBadgeDom();
+  }
+}
+
+function cloudUrlFor(role, roomOverride) {
+  const r = roomOverride !== undefined ? roomOverride : cloud.room;
+  const search = r && r !== 'default-g8' ? '?room=' + encodeURIComponent(r) : '';
+  return `${location.origin}${location.pathname}${search}#${role}`;
+}
+
+function renderCloudSyncModal() {
+  const chipCls = cloud.status === 'live' ? 'g' : cloud.status === 'error' ? 'r' : 'b';
+  const statusText = !cloud.enabled
+    ? 'Local Mode (open over HTTPS or ?room=... for cloud sync)'
+    : cloud.status === 'live'
+      ? 'Live Cloud Sync Active (cross-device real-time)'
+      : cloud.status === 'error'
+        ? 'Local Fallback Mode'
+        : 'Connecting to Live Cloud Sync...';
+
+  const roles = [
+    ['gv', 'Teacher Studio', '#gv'],
+    ['hs', 'Student Portal', '#hs'],
+    ['ph', 'Parent Portal', '#ph'],
+  ];
+
+  return `<div class="qmodal" role="dialog" aria-modal="true" style="max-width:620px">
+    <div class="qm-hd">
+      <b>Cross-Device Live Sync</b>
+      <span class="chip ${chipCls}">${esc(statusText)}</span>
+      <span class="grow"></span>
+      <button class="btn sm ghost" data-act="mclose" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="qm-bd stack">
+      <div class="small mute">Any change in Teacher Studio, Student Portal, whiteboard strokes, fill-in answers, Match Mode, interactive visuals, and Parent Portal syncs automatically across devices in the same room.</div>
+      <div class="rowline" style="gap:8px;align-items:end">
+        <div class="grow">
+          <div class="xs mute" style="margin-bottom:4px">Active Room Code (3-40 letters, numbers, - or _)</div>
+          <input id="cloudRoomInput" class="ctl" value="${esc(cloud.room)}" placeholder="default-g8" autocomplete="off">
+        </div>
+        <button class="btn sm pri" data-act="sync_switch">Switch Room</button>
+        <button class="btn sm" data-act="sync_random">New Room</button>
+      </div>
+      <div class="stack" style="gap:8px">
+        <div class="xs mute">Share these links for room <b>${esc(cloud.room)}</b>:</div>
+        ${roles.map(([r, label, hash]) => {
+          const url = cloudUrlFor(r);
+          return `<div class="bk-item" style="gap:10px;align-items:center">
+            <div class="grow" style="min-width:0">
+              <div class="small"><b>${esc(label)}</b> <span class="xs mute">${esc(hash)}</span></div>
+              <div class="xs mute" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(url)}</div>
+            </div>
+            <button class="btn sm" data-act="copy_sync_url" data-role="${r}">Copy</button>
+          </div>`;
+        }).join('')}
+      </div>
+      ${cloud.err ? `<div class="banner a small">Sync notice: ${esc(cloud.err)}</div>` : ''}
+    </div>
+    <div class="qm-ft">
+      <button class="btn sm pri" data-act="mclose">Close</button>
+    </div>
+  </div>`;
+}
+
+setTimeout(initCloudSync, 0);
+
 // === MODULE: g8_visual_lessons.js ===
 /* =====================================================================
    MODULE 1B · INTERACTIVE STEP-SYNCHRONIZED VISUAL ENGINE (61 EXERCISES)
@@ -3942,6 +4242,7 @@ function saveVizState() {
       if (v) clean[k] = { step: v.step, maxStep: v.maxStep, params: v.params, mistake: !!v.mistake, mode: v.mode || 'explore', qSeed: v.qSeed || 1, streak: v.streak || 0 };
     });
     localStorage.setItem(VIZKEY, JSON.stringify(clean));
+    if (typeof cloudPush === 'function') cloudPush('viz', clean);
   } catch (e) { /* ignore */ }
 }
 
@@ -6633,6 +6934,8 @@ function renderModalHtml() {
     </div>`;
   }
 
+  if (m.type === 'sync' && typeof renderCloudSyncModal === 'function') return renderCloudSyncModal();
+
   return '';
 }
 
@@ -6655,6 +6958,7 @@ function renderTop() {
       <select class="scope-sel" data-act="acc_change" aria-label="Account">
         ${opts.map(([k, l]) => `<option value="${k}" ${ui.acc[ui.role] === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}
       </select>
+      <span class="hd-pill" id="cloudSyncBtn" style="cursor:default;pointer-events:none">${typeof cloudBadgeHtml === 'function' ? cloudBadgeHtml() : ''}</span>
       <span class="grow"></span>
       <button class="hd-pill ${ui.role === 'hs' ? 'white' : ''}" data-act="role" data-v="hs">Student View</button>
       <button class="hd-pill ${ui.role === 'ph' ? 'white' : ''}" data-act="role" data-v="ph">Parent View</button>
@@ -6688,6 +6992,7 @@ function renderTop() {
       <button class="hd-pill" data-act="open_quickteach">⚡ Quick Teach</button>
       <button class="hd-pill" data-act="open_inbox">💬 Requests (${openReq})</button>
       <button class="hd-pill" id="resetBtn">↺ Reset</button>
+      <button class="hd-pill" id="cloudSyncBtn" data-act="open_sync" title="Cross-device real-time sync & share links">${typeof cloudBadgeHtml === 'function' ? cloudBadgeHtml() : ''}</button>
       <span class="grow"></span>
       <button class="hd-pill white" data-act="go" data-v="hs" data-acc="${st.id}">↗ ${esc(st.short)}’s View</button>
       <button class="hd-pill" data-act="go" data-v="ph" data-acc="${st.parent}" data-kid="${st.id}">👨‍👩‍👧 Parent</button>
@@ -7012,6 +7317,7 @@ document.addEventListener('click', (e) => {
     localStorage.removeItem(KEY); localStorage.removeItem(EVKEY); localStorage.removeItem(MATCHKEY); localStorage.removeItem(WBKEY); localStorage.removeItem(VIZKEY); localStorage.removeItem(FILLKEY);
     if (typeof stopVizPlay === 'function') stopVizPlay();
     S = defState(); EV = []; ui.f = {}; ui.matchState = {}; ui.viz = {}; ui.fillState = {}; if (ui.wb) ui.wb.strokes = {};
+    if (typeof cloudResetRoom === 'function') cloudResetRoom();
     ui.focus = null; ui.modal = null; closeD(true); render();
     toast('Grade 08 demo data reset.'); return;
   }
@@ -7044,6 +7350,36 @@ document.addEventListener('click', (e) => {
     case 'open_inbox': ui.modal = { type: 'inbox' }; render(); break;
     case 'open_quickteach': ui.modal = { type: 'quickteach' }; render(); break;
     case 'open_log': ui.modal = { type: 'log', sid: d.sid, key: d.k }; render(); break;
+    case 'open_sync': ui.modal = { type: 'sync' }; render(); break;
+    case 'sync_switch': {
+      const inp = document.getElementById('cloudRoomInput');
+      const raw = inp ? inp.value.trim() : '';
+      const clean = raw.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+      if (clean.length < 3) { toast('Room code must be 3-40 letters, numbers, - or _.'); break; }
+      ui.modal = null;
+      location.href = typeof cloudUrlFor === 'function' ? cloudUrlFor(ui.role, clean) : (`?room=${encodeURIComponent(clean)}#${ui.role}`);
+      break;
+    }
+    case 'sync_random': {
+      const id = 'g8-' + Math.random().toString(36).slice(2, 7);
+      ui.modal = null;
+      location.href = typeof cloudUrlFor === 'function' ? cloudUrlFor(ui.role, id) : (`?room=${id}#${ui.role}`);
+      break;
+    }
+    case 'copy_sync_url': {
+      const role = d.role || 'hs';
+      const url = typeof cloudUrlFor === 'function' ? cloudUrlFor(role) : location.href;
+      const label = role === 'gv' ? 'Teacher' : role === 'ph' ? 'Parent' : 'Student';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => toast(`Copied ${label} link!`)).catch(() => toast(url));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast(`Copied ${label} link!`); } catch (e2) { toast(url); }
+        ta.remove();
+      }
+      break;
+    }
     case 'pick_stu': ui.scope = d.sid; ui.modal = null; if (d.ws) ui.ws = d.ws; render(); break;
     case 'reqDone': { const r = (S.req || []).find((x) => x.id === d.id); if (r) r.status = 'done'; save(); render(); break; }
 
