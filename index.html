@@ -533,7 +533,7 @@ table.mx tr:last-child td { border-bottom: 0; }
 
 /* ---------------- CENTERED QUESTION / LESSON / CALENDAR MODALS ---------------- */
 .qmodal-bg {
-  position: fixed; inset: 0; z-index: 80;
+  position: fixed; inset: 0; z-index: 100;
   background: rgba(15, 23, 42, 0.58);
   backdrop-filter: blur(4px);
   display: grid; place-items: center;
@@ -881,6 +881,11 @@ table.mx tr:last-child td { border-bottom: 0; }
 .t-or { background: #d97706; color: #ffffff; }
 .t-r1 { background: #dc2626; color: #ffffff; }
 .t-sil { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.mtile-btn { border: 0; cursor: pointer; font-family: inherit; transition: transform 120ms var(--ease), filter 120ms var(--ease), box-shadow 120ms var(--ease); }
+.mtile-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); box-shadow: 0 3px 8px rgba(15, 23, 42, .18); }
+.mtile-btn:disabled { opacity: .45; cursor: not-allowed; }
+.chip-btn { border: 0; cursor: pointer; font-family: inherit; transition: transform 120ms var(--ease), filter 120ms var(--ease); }
+.chip-btn:hover { transform: translateY(-1px); filter: brightness(.95); }
 
 /* ---------------- DRAWER & TOAST ---------------- */
 .scrim { position: fixed; inset: 0; z-index: 85; background: rgba(15, 23, 42, .45); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease); }
@@ -6844,7 +6849,7 @@ function renderModalHtml() {
       </div>
       <div class="qm-bd">${renderLessonPaneHtml(ex, null, null)}</div>
       <div class="qm-ft">
-        <button class="btn sm" data-act="prep_add_ex" data-ex="${ex}">+ Add Ex ${ex} to Lesson Plan</button>
+        ${ui.role === 'gv' ? `<button class="btn sm" data-act="prep_add_ex" data-ex="${ex}">+ Add Ex ${ex} to Lesson Plan</button>` : ui.role === 'hs' ? `<button class="btn sm" data-act="hs_rev" data-sid="${stu(ui.acc.hs).id}" data-ex="${ex}">📝 Practice Ex ${ex}</button>` : ''}
         <button class="btn sm pri" data-act="mclose">Close</button>
       </div>
     </div>`;
@@ -7000,6 +7005,16 @@ function renderTop() {
   </div>`;
 }
 
+function renderLessonTileBtn(st, e, lockHidden = true) {
+  const locked = lockHidden && !!(S.hiddenEx || {})[e.ex];
+  const tone = LVL[exLevel(st, e.ex)][1];
+  if (locked) {
+    return `<button type="button" class="mtile mtile-btn t-${tone}" disabled title="Locked by teacher">🔒 ${esc(e.ex)}</button>`;
+  }
+  const name = e.en || e.vi || '';
+  return `<button type="button" class="mtile mtile-btn t-${tone}" data-act="open_lesson" data-ex="${esc(e.ex)}" title="Open Lesson Ex ${esc(e.ex)} · ${esc(name)}">${esc(e.ex)}</button>`;
+}
+
 // =====================================================================
 // STUDENT (#hs) & PARENT (#ph) PORTALS
 // =====================================================================
@@ -7009,6 +7024,7 @@ function renderHs() {
   const planExs = [...new Set(plan.map((x) => x.ex))];
   const rem = nx ? (S.remind || {})[nx.key] : '';
   const locked = !!(S.routeLock || {})[st.id];
+  const visibleUnits = ui.hsAllUnits ? CUR : CUR.slice(0, 5);
 
   const head = `<div class="ws-head">
     <div><h1>Hi ${esc(st.short)}</h1><p class="ws-sub">${lv ? `Live lesson in progress with ${esc(T)}` : nx ? `Next lesson: ${fd(nx.d)} at ${ft(nx.d)} with ${esc(T)}` : 'Grade 08 Student Portal'}${locked ? ' · 🔒 Focused on next lesson only' : ''}</p></div>
@@ -7020,9 +7036,12 @@ function renderHs() {
       <div class="sb-kicker">NEXT LESSON</div>
       <h2 style="font-size:22px;margin:4px 0">${fd(nx.d)} · ${ft(nx.d)}</h2>
       <div class="small mute">${esc(T)} · Cambridge Grade 08 (90 mins)</div>
-      ${planExs.length ? `<div class="rowline" style="margin-top:10px;gap:6px">${planExs.map((ex) => `<span class="chip b">Ex ${ex} · ${esc(EXM[ex].en || EXM[ex].vi)}</span>`).join('')}</div>` : ''}
+      ${planExs.length ? `<div class="rowline" style="margin-top:10px;gap:6px">${planExs.map((ex) => `<button type="button" class="chip b chip-btn" data-act="open_lesson" data-ex="${esc(ex)}" title="Open Interactive Lesson Ex ${esc(ex)}">📘 Ex ${esc(ex)} · ${esc(EXM[ex].en || EXM[ex].vi)}</button>`).join('')}</div>` : ''}
       ${rem ? `<div class="banner b" style="margin-top:12px">📌 <b>Note from ${esc(T)}:</b> ${esc(rem)}</div>` : ''}
-      <div style="margin-top:12px"><button class="btn sm" data-act="absent" data-sid="${st.id}" data-role="hs">Request Absence</button></div>
+      <div class="rowline" style="margin-top:12px;gap:8px">
+        ${planExs.length ? `<button class="btn sm pri" data-act="open_lesson" data-ex="${esc(planExs[0])}">📘 Open Lesson Ex ${esc(planExs[0])}</button>` : ''}
+        <button class="btn sm" data-act="absent" data-sid="${st.id}" data-role="hs">Request Absence</button>
+      </div>
     </div>` : '';
 
   const qt = qtOf(st.id);
@@ -7038,10 +7057,14 @@ function renderHs() {
     ${!hw ? '<div class="empty" style="margin-top:10px">No homework assigned.</div>' : `<div class="rowline" style="margin-top:10px"><div class="grow small"><b>${hw.qs.length} Qs</b> · ${hw.exs.map((e) => `Ex ${e}`).join(', ')}</div><button class="btn pri" data-act="hs_hw" data-sid="${st.id}">${hwr ? 'Review' : 'Start Homework'}</button></div>`}
   </div>`;
 
-  const mapCard = `<div class="card stack"><div class="rowline" style="justify-content:space-between"><h3>Grade 08 Progress</h3><span class="chip g">${doneN}/61 Mastered</span></div>
+  const mapCard = `<div class="card stack"><div class="rowline" style="justify-content:space-between"><h3>Grade 08 Progress &amp; Lessons</h3><span class="chip g">${doneN}/61 Mastered</span></div>
     <div class="bar lg"><i class="f1" style="width:${pct(doneN, 61)}%"></i></div>
-    ${CUR.slice(0, 5).map((u) => `<div><div class="xs mute" style="margin-bottom:4px">Unit ${u.u}. ${esc(u.en || u.vi)}</div><div class="tiles">${u.exs.map((e) => `<span class="mtile t-${LVL[exLevel(st, e.ex)][1]}">${e.ex}</span>`).join('')}</div></div>`).join('')}
-    <button class="btn sm" data-act="hs_rep" data-sid="${st.id}" data-role="hs">View Full Progress Report (16 Units) →</button>
+    <div class="xs mute">Click any exercise below to open its interactive visual lesson and practice.</div>
+    ${visibleUnits.map((u) => `<div><div class="xs mute" style="margin-bottom:4px">Unit ${u.u}. ${esc(u.en || u.vi)}</div><div class="tiles">${u.exs.map((e) => renderLessonTileBtn(st, e, true)).join('')}</div></div>`).join('')}
+    <div class="rowline" style="gap:8px;flex-wrap:wrap">
+      <button class="btn sm pri" data-act="hs_all_units">${ui.hsAllUnits ? 'Show Fewer Units (1–5)' : 'Browse All 16 Units (61 Lessons)'}</button>
+      <button class="btn sm" data-act="hs_rep" data-sid="${st.id}" data-role="hs">View Full Progress Report (16 Units) →</button>
+    </div>
   </div>`;
 
   const learnedExs = [...new Set(EV.filter((e) => e.sid === st.id && e.e === 'open' && e.ex).map((e) => e.ex).concat(st.last.exs))];
@@ -7119,7 +7142,7 @@ function studentReportDrawer(sid, role) {
     title: `Grade 08 Progress Report · ${esc(st.name)}`,
     body: `<div class="stack">
       <div class="rowline"><span class="chip g">${C.vung}/61 Mastered</span><span class="chip b">Stage 8: ${st.now}%</span><span class="chip">${h1(h.left)}h left</span></div>
-      ${CUR.map((u) => `<div class="card" style="padding:12px"><div class="xs mute" style="margin-bottom:5px"><b>Unit ${u.u}. ${esc(u.en || u.vi)}</b></div><div class="tiles">${u.exs.map((e) => `<span class="mtile t-${LVL[exLevel(st, e.ex)][1]}">${e.ex}</span>`).join('')}</div></div>`).join('')}
+      ${CUR.map((u) => `<div class="card" style="padding:12px"><div class="xs mute" style="margin-bottom:5px"><b>Unit ${u.u}. ${esc(u.en || u.vi)}</b></div><div class="tiles">${u.exs.map((e) => renderLessonTileBtn(st, e, role === 'hs')).join('')}</div></div>`).join('')}
     </div>`,
     foot: '<button class="btn pri" data-act="close">Close</button>',
   });
@@ -7168,7 +7191,7 @@ function asDrawerG8(sid, id) {
 function revDrawerG8(sid, ex) {
   const b = BANK[ex] || {}, qs = (b.lb || []).slice(0, 4).concat((b.wb || []).slice(0, 2)).map((q) => q.id);
   ui.ctx = { k: 'tu@' + sid, src: 'tu', t0: Date.now() };
-  return () => ({ title: `Revision · Ex ${ex} ${EXM[ex].en || EXM[ex].vi}`, body: `<div class="stack">${qs.map((qid) => QM[qid] ? renderStudentCard(QM[qid], { k: 'tu@' + sid, src: 'tu' }) : '').join('')}</div>`, foot: '<button class="btn pri" data-act="close">Done</button>' });
+  return () => ({ title: `Revision · Ex ${ex} ${EXM[ex].en || EXM[ex].vi}`, body: `<div class="stack">${qs.map((qid) => QM[qid] ? renderStudentCard(QM[qid], { k: 'tu@' + sid, src: 'tu' }) : '').join('')}</div>`, foot: `<button class="btn" data-act="open_lesson" data-ex="${esc(ex)}">📘 Interactive Lesson</button><button class="btn pri" data-act="close">Done</button>` });
 }
 
 // =====================================================================
@@ -7345,7 +7368,7 @@ document.addEventListener('click', (e) => {
 
     // Modals & Quick Actions
     case 'qopen': ui.modal = { type: 'q', qid: d.q }; render(); break;
-    case 'open_lesson': ui.modal = { type: 'lesson', ex: d.ex }; render(); break;
+    case 'open_lesson': closeD(true); ui.modal = { type: 'lesson', ex: d.ex }; render(); break;
     case 'open_cal': ui.modal = { type: 'cal' }; render(); break;
     case 'open_inbox': ui.modal = { type: 'inbox' }; render(); break;
     case 'open_quickteach': ui.modal = { type: 'quickteach' }; render(); break;
@@ -7697,7 +7720,8 @@ document.addEventListener('click', (e) => {
     case 'hs_hw': openD(hwDrawerG8(d.sid)); break;
     case 'hs_qt': openD(qtDrawerG8(d.sid)); break;
     case 'hs_as': openD(asDrawerG8(d.sid, d.id)); break;
-    case 'hs_rev': openD(revDrawerG8(d.sid, d.ex)); break;
+    case 'hs_rev': ui.modal = null; render(); openD(revDrawerG8(d.sid, d.ex)); break;
+    case 'hs_all_units': ui.hsAllUnits = !ui.hsAllUnits; render(); break;
     case 'hs_rep': openD(studentReportDrawer(d.sid, d.role)); break;
     case 'absent': openD(absentDrawer(d.sid, d.role)); break;
     case 'absPick': ui.f.absKey = el.value; paintD(); break;
