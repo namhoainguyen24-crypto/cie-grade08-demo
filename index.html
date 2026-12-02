@@ -1536,6 +1536,9 @@ table.mx tr:last-child td { border-bottom: 0; }
 .acc-q-pill.is-open { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
 .acc-q-pill.is-open:hover { background: #dcfce7; }
 .acc-q-pill.is-locked { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; }
+.hs-live-active { border: 2px solid #2563eb; border-radius: 16px; padding: 8px; background: linear-gradient(180deg, #eff6ff, #ffffff); box-shadow: 0 6px 20px rgba(37, 99, 235, .12); }
+.hs-live-now-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #1d4ed8; color: #ffffff; font-size: 11px; font-weight: 800; letter-spacing: .03em; margin-bottom: 8px; }
+
 
 
 
@@ -4034,11 +4037,14 @@ function _applyRemoteSlice(slice, parsed) {
       if (typeof hydrateCustomQs === 'function') hydrateCustomQs();
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
       return true;
-    case 'ev':
+    case 'ev': {
       if (!Array.isArray(parsed)) return false;
+      const prevEvs = EV;
       EV = parsed;
       try { localStorage.setItem(EVKEY, JSON.stringify(EV)); } catch (e) { /* ignore */ }
+      if (typeof onRemoteEvArrived === 'function') onRemoteEvArrived(prevEvs);
       return true;
+    }
     case 'match':
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
       ui.matchState = parsed;
@@ -6354,6 +6360,10 @@ function renderStudentLiveCard(st, embed = false) {
   const hintEv = evs.filter((e) => e.e === 'hint').slice(-1)[0];
   const doneSet = new Set(evs.filter((e) => e.e === 'att' && e.src === 'lop').map((e) => e.q));
   const todo = opens.filter((o) => !doneSet.has(o.q)).reverse(), done = opens.filter((o) => doneSet.has(o.q)).reverse();
+  const lastOpen = opens[opens.length - 1] || null;
+  const lastOpenIdx = lastOpen ? evs.lastIndexOf(lastOpen) : -1;
+  const lastNoteIdx = nt ? evs.lastIndexOf(nt) : -1;
+  const noteIsLatest = !!(nt && (lastNoteIdx > lastOpenIdx || !todo.length));
   const lastPulse = evs.filter((e) => e.e === 'pulse').slice(-1)[0];
   const curPulse = lastPulse ? lastPulse.v : '';
   const statusPill = `<div class="live-stu-pill"><span class="live-dot"></span><span>Live session with <b>${esc(tName(st.teacher))}</b></span>${embed ? '<a class="btn sm ghost" href="#hs" target="_blank" rel="noopener" style="margin-left:auto;padding:2px 8px;font-size:11px">↗ Open Student Tab</a>' : ''}</div>`;
@@ -6368,7 +6378,7 @@ function renderStudentLiveCard(st, embed = false) {
   const noteCard = nt ? (hsAcc && !hsAcc.openTheory ? `<div class="card xs mute" style="padding:10px 12px">🔒 Interactive lesson visuals paused by teacher</div>` : (() => {
     const smartStu = typeof renderSmartLessonHtml === 'function' ? renderSmartLessonHtml(nt.ex, { compact: true }) : '';
     const les = (BANK[nt.ex] || {}).lesson || { workedHtml: '', notes: [] };
-    return `<details class="sol-det card" open><summary>✨ Teacher’s Live Visual Lesson · Ex ${nt.ex}</summary><div style="margin-top:8px">${smartStu || (les.workedHtml ? `<div class="m-worked">${les.workedHtml}</div>` : '<div class="xs mute">Showing lesson summary.</div>')}</div></details>`;
+    return `<details class="sol-det card" ${noteIsLatest ? 'open' : ''}><summary>✨ Teacher’s Live Visual Lesson · Ex ${nt.ex}</summary><div style="margin-top:8px">${smartStu || (les.workedHtml ? `<div class="m-worked">${les.workedHtml}</div>` : '<div class="xs mute">Showing lesson summary.</div>')}</div></details>`;
   })()) : '';
   const allStrokes = (ui.wb && ui.wb.strokes) || {};
   const syncOn = !ui.lpp || ui.lpp.syncHs;
@@ -6381,8 +6391,19 @@ function renderStudentLiveCard(st, embed = false) {
     </div>
     <canvas class="hs-sync-board-cv" data-qid="${esc(syncId)}" style="width:100%;height:175px;border:1px solid #e2e8f0;border-radius:10px;background-color:#fff;background-image:radial-gradient(#cbd5e1 1.1px,transparent 1.1px);background-size:18px 18px"></canvas>
   </div>` : '';
-  return `<div class="stack">${statusPill}${pulseBar}${hintCard}${syncCard}${noteCard}
-    ${todo.map((o) => QM[o.q] ? renderStudentCard(QM[o.q], { k, src: 'lop' }) : '').join('') || `<div class="empty">${opens.length ? 'All pushed questions completed. Waiting for the next question…' : 'Waiting for teacher to push the first question…'}</div>`}
+  const renderTodoItem = (o, idx) => {
+    const card = QM[o.q] ? renderStudentCard(QM[o.q], { k, src: 'lop' }) : '';
+    if (!card) return '';
+    if (idx === 0 && !noteIsLatest && !embed) {
+      return `<div class="hs-live-active"><div class="hs-live-now-tag"><span class="live-dot"></span><span>NOW ON BOARD · LIVE</span></div>${card}</div>`;
+    }
+    return card;
+  };
+  const todoHtml = todo.map((o, idx) => renderTodoItem(o, idx)).join('') || `<div class="empty">${opens.length ? 'All pushed questions completed. Waiting for the next question…' : 'Waiting for teacher to push the first question…'}</div>`;
+  const orderedMain = noteIsLatest
+    ? `${noteCard}${todoHtml}`
+    : `${todo.length && QM[todo[0].q] ? renderTodoItem(todo[0], 0) : ''}${noteCard}${todo.length > 1 ? todo.slice(1).map((o, i) => renderTodoItem(o, i + 1)).join('') : (!todo.length ? todoHtml : '')}`;
+  return `<div class="stack">${statusPill}${pulseBar}${hintCard}${syncCard}${orderedMain}
     ${done.length ? `<details class="sol-det"><summary>Completed in this lesson (${done.length})</summary><div class="stack" style="margin-top:8px">${done.map((o) => QM[o.q] ? renderStudentCard(QM[o.q], { k, src: 'lop' }) : '').join('')}</div></details>` : ''}
   </div>`;
 }
@@ -7790,6 +7811,11 @@ function renderHsBank(st, acc) {
     return matchSearch(e);
   });
 
+  const liveBanner = liveOf(st.id) ? `<div class="banner b" style="margin-bottom:10px;justify-content:space-between;align-items:center">
+    <span><span class="live-dot" style="display:inline-block;margin-right:6px;vertical-align:middle"></span><b>Live lesson in progress with ${esc(tName(st.teacher))}</b></span>
+    <button type="button" class="btn sm pri" data-act="hs_tab" data-v="home">Return to Live View →</button>
+  </div>` : '';
+
   const bar = `<div class="glass-bar">
     <div class="rowline">
       <button class="f-pill ${F.dom === 'all' ? 'on' : ''}" data-act="hs_matdom" data-v="all">All (61 Ex)</button>
@@ -7857,7 +7883,7 @@ function renderHsBank(st, acc) {
     }).join('') || '<div class="empty" style="grid-column:1/-1">No exercises match the selected filters.</div>'}
   </div>`;
 
-  return bar + grid;
+  return `${liveBanner}${bar}${grid}`;
 }
 
 // =====================================================================
@@ -8524,6 +8550,7 @@ document.addEventListener('click', (e) => {
     case 'g8lnote': V.fixv = false; V.ex = d.ex; V.ltab = 'note'; render(); break;
     case 'g8lestab': V.lesTab = d.v; render(); break;
     case 'g8projnote': {
+      EV = EV.filter((x) => !(x.e === 'note' && x.k === V.key && x.ex === d.ex));
       evAdd({ e: 'note', k: V.key, sid: st.id, ex: d.ex, t: vnow(V.key), by: 'gv' });
       if (typeof ensureLppState === 'function') { const L = ensureLppState(); L.dock = true; L.dockTab = 'stu'; }
       toast(`Shared Ex ${d.ex} lesson on ${st.short}’s screen.`); render(); break;
@@ -8627,12 +8654,19 @@ document.addEventListener('click', (e) => {
     case 'g8viewq': if (!e.target.closest('button')) { V.qv = d.q; V.ex = d.ex; V.ltab = 'q'; V.sol = false; render(); } break;
     case 'g8openq': {
       if (typeof isQHiddenFor === 'function' && isQHiddenFor(st.id, d.q) && typeof toggleQLockFor === 'function') toggleQLockFor(st.id, d.q);
-      if (!evK(V.key).some((x) => x.e === 'ex' && x.ex === d.ex)) evAdd({ e: 'ex', k: V.key, sid: st.id, ex: d.ex, t: vnow(V.key), by: 'gv' });
+      V.ex = d.ex || V.ex;
+      if (!evK(V.key).some((x) => x.e === 'ex' && x.ex === d.ex)) EV.push({ e: 'ex', k: V.key, sid: st.id, ex: d.ex, t: vnow(V.key), by: 'gv' });
       const alreadyOpen = evK(V.key).some((x) => x.e === 'open' && x.q === d.q);
-      if (!alreadyOpen) evAdd({ e: 'open', k: V.key, sid: st.id, ex: d.ex, q: d.q, t: vnow(V.key), by: 'gv' });
-      if (!V.fixv) { V.qv = d.q; V.ltab = 'q'; }
+      EV = EV.filter((x) => !(x.e === 'open' && x.k === V.key && x.q === d.q));
+      evAdd({ e: 'open', k: V.key, sid: st.id, ex: d.ex, q: d.q, t: vnow(V.key), by: 'gv' });
+      if (!V.fixv) {
+        const slidesInfo = typeof buildLiveSlides === 'function' ? buildLiveSlides(st, V.key).slides : [];
+        const inPlan = slidesInfo.some((s) => s.kind === 'q' && s.id === d.q);
+        if (inPlan) { V.qv = d.q; V.ltab = 'q'; }
+        else if (ui.lpp && QM[d.q]) { ui.lpp.adhocQ = d.q; ui.lpp.stageTab = typeof srcTabOfQ === 'function' ? srcTabOfQ(QM[d.q]) : ui.lpp.stageTab; }
+      }
       if (typeof ensureLppState === 'function') { const L = ensureLppState(); L.dock = true; L.dockTab = 'stu'; }
-      toast(alreadyOpen ? `Showing ${st.short}’s live view.` : `Pushed ${QM[d.q] ? cleanQTitle(QM[d.q]) : d.q} to ${st.short}’s screen.`);
+      toast(alreadyOpen ? `Updated ${st.short}’s live board.` : `Pushed ${QM[d.q] ? cleanQTitle(QM[d.q]) : d.q} to ${st.short}’s screen.`);
       render(); break;
     }
     case 'g8mark': evAdd({ e: 'mark', k: V.key, sid: st.id, ex: d.ex, q: d.q, ok: d.v === '1', t: vnow(V.key), by: 'gv' }); render(); break;
@@ -9198,10 +9232,26 @@ document.addEventListener('contextmenu', (e) => {
   toggleQLockFor(ui.scope, dot.dataset.q);
   render();
 });
+function _lastPushSigForSid(evs, sid) {
+  const hits = (evs || []).filter((x) => x.sid === sid && (x.e === 'open' || x.e === 'note' || x.e === 'hint'));
+  const last = hits[hits.length - 1];
+  return last ? `${hits.length}|${last.e}|${last.q || ''}|${last.ex || ''}|${last.t || ''}` : '';
+}
+
+function onRemoteEvArrived(prevEvs) {
+  if (ui.role !== 'hs') return;
+  const sid = ui.acc.hs || 'S1';
+  if (_lastPushSigForSid(EV, sid) !== _lastPushSigForSid(prevEvs, sid)) {
+    if (ui.hsTab === 'bank') ui.hsTab = 'home';
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e2) {}
+    toast('Live screen updated by teacher!');
+  }
+}
+
 window.addEventListener('storage', (e) => {
   if (!e || !e.key) return;
   if (e.key === KEY) { S = loadS(); if (typeof hydrateCustomQs === 'function') hydrateCustomQs(); }
-  else if (e.key === EVKEY) EV = loadEV();
+  else if (e.key === EVKEY) { const prev = EV; EV = loadEV(); onRemoteEvArrived(prev); }
   else if (e.key === MATCHKEY) ui.matchState = loadMatchState();
   else if (e.key === WBKEY) { if (ui.wb) ui.wb.strokes = loadWbStrokes(); }
   else if (e.key === VIZKEY) { if (typeof loadVizState === 'function') ui.viz = loadVizState(); }
@@ -9250,6 +9300,7 @@ function ensureLppState() {
       revOpen: false,
       stageTab: 'auto', // 'auto' | 'learn' | 'lb' | 'wb' | 'prog'
       adhocQ: null,
+      autoPush: false,
       hintOpen: false,
       hintStep: 1,
       wbExp: false,
@@ -9352,6 +9403,10 @@ function activeSlideIndex(slides) {
     i = slides.findIndex((s) => s.kind === 'learn' && s.ex === V.ex);
   } else if (V.qv) {
     i = slides.findIndex((s) => s.kind === 'q' && s.id === V.qv);
+  }
+  const Lcur = ui.lpp;
+  if (i < 0 && Lcur && Lcur.adhocQ && QM[Lcur.adhocQ]) {
+    i = slides.findIndex((s) => s.ex === QM[Lcur.adhocQ].ex);
   }
   if (i < 0) {
     const hasOpen = slides.some((s) => s.open);
@@ -9653,19 +9708,13 @@ function renderLppThread(slides, curIdx) {
   </aside>`;
 }
 
-function renderLppStage(st, key, ctx) {
-  const V = ui.ov, L = ensureLppState(), wb = ui.wb || {};
-  const { curSlide, curIdx, slides, opIds, fixDone, attsMap } = ctx;
-  if (!curSlide) {
-    return `<section class="lpp-stage"><div class="lpp-card"><div class="empty">No slides in agenda yet. Click <b>⚡ Teach More</b> or <b>+</b> on the left to add Grade 08 topics.</div></div></section>`;
-  }
-
-  const ex = curSlide.ex, exInf = EXM[ex] || {};
+function resolveLppStageTarget(curSlide) {
+  const L = ensureLppState();
+  const ex = curSlide.ex;
   const b = BANK[ex] || { lb: [], wb: [], prog: [], lesson: { workedHtml: '', notes: [] } };
   const sTab = L.stageTab === 'auto'
     ? (curSlide.kind === 'learn' ? 'learn' : srcTabOfQ(curSlide.q))
     : L.stageTab;
-
   const stagePool = sTab === 'lb' ? (b.lb || []) : sTab === 'wb' ? (b.wb || []) : sTab === 'prog' ? (b.prog || []) : [];
   let aq = null;
   if (sTab === 'learn') {
@@ -9677,6 +9726,40 @@ function renderLppStage(st, key, ctx) {
   } else {
     aq = stagePool[0] || curSlide.q || null;
   }
+  return { ex, b, sTab, stagePool, aq };
+}
+
+function lppAutoSyncCurrent(st, key) {
+  const L = ensureLppState();
+  if (!L.autoPush || !st || !key) return;
+  const { slides } = buildLiveSlides(st, key);
+  const curSlide = slides[activeSlideIndex(slides)] || null;
+  if (!curSlide) return;
+  const { ex, sTab, aq } = resolveLppStageTarget(curSlide);
+  if (sTab === 'learn') {
+    EV = EV.filter((x) => !(x.e === 'note' && x.k === key && x.ex === ex));
+    evAdd({ e: 'note', k: key, sid: st.id, ex, t: vnow(key), by: 'gv' });
+  } else if (aq) {
+    if (typeof isQHiddenFor === 'function' && isQHiddenFor(st.id, aq.id) && typeof toggleQLockFor === 'function') {
+      toggleQLockFor(st.id, aq.id);
+    }
+    if (!evK(key).some((x) => x.e === 'ex' && x.ex === aq.ex)) {
+      EV.push({ e: 'ex', k: key, sid: st.id, ex: aq.ex, t: vnow(key), by: 'gv' });
+    }
+    EV = EV.filter((x) => !(x.e === 'open' && x.k === key && x.q === aq.id));
+    evAdd({ e: 'open', k: key, sid: st.id, ex: aq.ex, q: aq.id, t: vnow(key), by: 'gv' });
+  }
+}
+
+function renderLppStage(st, key, ctx) {
+  const V = ui.ov, L = ensureLppState(), wb = ui.wb || {};
+  const { curSlide, curIdx, slides, opIds, fixDone, attsMap } = ctx;
+  if (!curSlide) {
+    return `<section class="lpp-stage"><div class="lpp-card"><div class="empty">No slides in agenda yet. Click <b>⚡ Teach More</b> or <b>+</b> on the left to add Grade 08 topics.</div></div></section>`;
+  }
+
+  const { ex, b, sTab, stagePool, aq } = resolveLppStageTarget(curSlide);
+  const exInf = EXM[ex] || {};
 
   const isAdhocQ = !!(sTab !== 'learn' && aq && (!curSlide.q || aq.id !== curSlide.q.id));
   const inPlanIds = new Set(slides.map((s) => s.id));
@@ -9715,9 +9798,10 @@ function renderLppStage(st, key, ctx) {
       ? `<b>💡 Teacher Watchout:</b> ${watchOverride}`
       : `<b>💡 Focus · Ex ${ex}:</b> ${esc(exInf.en || exInf.vi || '')}`;
 
-  const headerActProj = sTab === 'learn'
+  const autoFollowBtn = `<button class="lpp-gbtn ${L.autoPush ? 'is-live' : ''}" data-act="lpp_autosync" title="Automatically sync every slide, tab, and question change to student's screen">${L.autoPush ? '🔗 Auto-Follow: ON' : '🔗 Auto-Follow'}</button>`;
+  const headerActProj = (sTab === 'learn'
     ? `<button class="lpp-gbtn ${curOpen ? 'is-live' : 'is-pri'}" data-act="g8projnote" data-ex="${ex}">${curOpen ? '✓ Live to Student' : '📡 Push to Student'}</button>`
-    : `<button class="lpp-gbtn ${curOpen ? 'is-live' : 'is-pri'}" data-act="g8openq" data-q="${aq ? aq.id : ''}" data-ex="${ex}">${curOpen ? '✓ Live to Student' : '📡 Push to Student'}</button>`;
+    : `<button class="lpp-gbtn ${curOpen ? 'is-live' : 'is-pri'}" data-act="g8openq" data-q="${aq ? aq.id : ''}" data-ex="${ex}">${curOpen ? '✓ Live to Student' : '📡 Push to Student'}</button>`) + autoFollowBtn;
 
   const showSol = !!V.sol;
   const stageOverlayId = sTab === 'learn' ? `LES-${ex}@over` : `${aq ? aq.id : 'Q'}@over`;
@@ -10127,6 +10211,19 @@ document.addEventListener('click', (e) => {
         else L.adhocQ = pool[0] ? pool[0].id : null;
         ui.ov.sol = !!(curSlide && curSlide.kind === 'fix' && L.adhocQ === curSlide.id);
       }
+      lppAutoSyncCurrent(st, key);
+      render(); break;
+    }
+    case 'lpp_autosync': {
+      L.autoPush = !L.autoPush;
+      if (L.autoPush) {
+        L.dock = true;
+        L.dockTab = 'stu';
+        lppAutoSyncCurrent(st, key);
+        toast(`Auto-Follow ON: ${st.short}'s screen will mirror every slide & question switch.`);
+      } else {
+        toast('Auto-Follow paused (manual Push to Student mode).');
+      }
       render(); break;
     }
     case 'lpp_hint_tog': L.hintOpen = !L.hintOpen; if (L.hintOpen) L.hintStep = 1; render(); break;
@@ -10165,6 +10262,7 @@ document.addEventListener('click', (e) => {
           L.adhocQ = q.id;
           ui.ov.sol = false;
         }
+        lppAutoSyncCurrent(st, key);
         render();
       }
       break;
@@ -10184,6 +10282,7 @@ document.addEventListener('click', (e) => {
       if (sl) {
         applySlideSelection(sl);
         L.deckOpen = false; L.chapOpen = false; L.revOpen = false;
+        lppAutoSyncCurrent(st, key);
         render();
       }
       break;
@@ -10193,7 +10292,7 @@ document.addEventListener('click', (e) => {
       const { slides } = buildLiveSlides(st, key);
       const cur = activeSlideIndex(slides);
       const nxt = slides[cur + (+d.dir || 1)];
-      if (nxt) { applySlideSelection(nxt); render(); }
+      if (nxt) { applySlideSelection(nxt); lppAutoSyncCurrent(st, key); render(); }
       break;
     }
     case 'lpp_rm_slide': {
