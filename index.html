@@ -1476,6 +1476,50 @@ table.mx tr:last-child td { border-bottom: 0; }
 .lpp-pulse-chip.is-hint { background: #fef9c3; color: #854d0e; }
 .lpp-pulse-chip.is-stuck { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
+/* ---------------- STUDENT ACCESS & ADAPTIVE GENERATOR ---------------- */
+.acc-panel { background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--sh-sm); margin-bottom: 16px; }
+.acc-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.acc-preset-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; font-family: inherit; transition: all 140ms var(--ease); }
+.acc-preset-btn:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+.acc-preset-btn.on { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; box-shadow: 0 2px 8px rgba(37, 99, 235, .14); }
+
+.acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.acc-card { display: flex; align-items: flex-start; gap: 11px; padding: 12px 13px; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; transition: border-color 140ms, background 140ms; }
+.acc-card.is-on { background: #ffffff; border-color: #cbd5e1; }
+.acc-card-t { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.acc-card-s { font-size: 11.5px; color: var(--mute); margin-top: 3px; line-height: 1.35; }
+
+.acc-sw { position: relative; flex-shrink: 0; width: 42px; height: 24px; border-radius: 999px; border: 0; background: #cbd5e1; cursor: pointer; padding: 2px; transition: background-color 160ms var(--ease); }
+.acc-sw::after { content: ''; display: block; width: 20px; height: 20px; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 3px rgba(15, 23, 42, .25); transform: translateX(0); transition: transform 160ms var(--ease); }
+.acc-sw.on { background: #16a34a; }
+.acc-sw.on::after { transform: translateX(18px); }
+
+.acc-step2-hd { margin-bottom: 12px; padding: 12px 14px; border-radius: 14px; background: #ffffff; border: 1px solid var(--line); }
+.acc-unit-card { background: #ffffff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--sh-sm); }
+.acc-unit-card.is-locked { background: #f8fafc; opacity: .88; }
+.acc-unit-hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 11px; }
+.acc-unit-badge { padding: 3px 8px; border-radius: 7px; background: #0f172a; color: #ffffff; font-size: 11px; font-weight: 800; letter-spacing: .02em; }
+.acc-unit-title { font-size: 14px; color: var(--ink); }
+
+.acc-ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 8px; }
+.acc-ex-pill { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid #bbf7d0; background: #f0fdf4; cursor: pointer; font-family: inherit; text-align: left; transition: transform 110ms, box-shadow 110ms, border-color 110ms; }
+.acc-ex-pill:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(15, 23, 42, .08); }
+.acc-ex-pill.is-locked { background: #f8fafc; border-color: #e2e8f0; opacity: .78; }
+.acc-ex-code { padding: 2px 7px; border-radius: 6px; background: #dbeafe; color: #1e40af; font-size: 11.5px; font-weight: 800; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.acc-ex-name { flex: 1; min-width: 0; font-size: 12px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc-ex-state { padding: 2px 7px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.acc-ex-pill.is-locked .acc-ex-state { background: #e2e8f0; color: #475569; }
+
+.mm-qdot.mm-gen { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; font-size: 13px; font-weight: 800; }
+.mm-qdot.mm-gen:hover { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+.taught-badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; font-size: 10.5px; font-weight: 800; }
+.lpp-icon-btn.is-lock { background: #fef2f2 !important; border-color: #fca5a5 !important; color: #b91c1c !important; }
+
+.hs-lock-screen { background: linear-gradient(135deg, #ffffff, #f8fafc); border: 2px dashed #cbd5e1; border-radius: 20px; padding: 48px 24px; text-align: center; margin: 28px auto; max-width: 580px; box-shadow: var(--sh-sm); }
+.hs-lock-ico { font-size: 46px; margin-bottom: 10px; }
+.gen-diag-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12.5px; }
+
+
 
 
 /* =====================================================================
@@ -2770,7 +2814,7 @@ function defState() {
   return {
     v: 2, q, lvl, done, plans: {}, rv: {}, hw, hwRes, hwDraft: {}, hwPins: {},
     fixSkip: {}, fixOrd: {}, qt: {}, as: {}, msgs, remind: {}, abs, sesDone: {}, sum: {}, extraHrs: {}, seq: 3,
-    hiddenEx: {}, routeLock: {}, repNote: {}, qErr: {}, sesNotes: {},
+    hiddenEx: {}, routeLock: {}, stuAccess: {}, customQs: {}, repNote: {}, qErr: {}, sesNotes: {},
     req: [
       { id: 'r1', to: 'gv:nam', type: 'Progress inquiry', from: 'Minh’s Parents', sid: 'S1', at: '28/10 · 20:15', text: 'Hi Mr. Nam, Minh has an Algebra Unit 2 test at school next week — could we review expanding brackets and solving equations in the next session?', status: 'open' },
       { id: 'r2', to: 'gv:nam', type: 'Extra practice', from: 'Chi Nguyen', sid: 'S2', at: '29/10 · 09:40', text: 'Could I have extra 2023–2024 Progression questions on Parallel Lines & Exterior Angles, please?', status: 'open' },
@@ -2784,6 +2828,8 @@ function loadS() {
     if (raw && raw.v === 2) {
       raw.hiddenEx = raw.hiddenEx || {};
       raw.routeLock = raw.routeLock || {};
+      raw.stuAccess = raw.stuAccess || {};
+      raw.customQs = raw.customQs || {};
       raw.repNote = raw.repNote || {};
       raw.qErr = raw.qErr || {};
       raw.sesNotes = raw.sesNotes || {};
@@ -2791,6 +2837,16 @@ function loadS() {
     }
   } catch (e) { /* ignore */ }
   return defState();
+}
+function hydrateCustomQs() {
+  Object.values((S && S.customQs) || {}).forEach((q) => {
+    if (!q || !q.id || !q.ex) return;
+    QM[q.id] = q;
+    if (BANK[q.ex]) {
+      BANK[q.ex].ai = BANK[q.ex].ai || [];
+      if (!BANK[q.ex].ai.some((x) => x.id === q.id)) BANK[q.ex].ai.push(q);
+    }
+  });
 }
 function loadEV() {
   try {
@@ -2801,6 +2857,7 @@ function loadEV() {
 }
 
 let S = loadS();
+hydrateCustomQs();
 let EV = loadEV();
 const save = () => {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
@@ -3104,7 +3161,7 @@ const AS4 = {
   yeu: { kind: 'easy', t: 'Foundations', d: 'Needs work: assign 2 Focus (Easy) questions first to pinpoint misconceptions before re-teaching.', n: 2, lv: [1, 2], btn: 'Assign 2 Focus Qs First' },
   moi: { kind: 'qt', t: 'Quick Check', d: 'No data yet: assign 3 Easy → Medium → Hard textbook questions. 3/3 → Mastered, skip lecture.', n: 3, lv: [1, 2, 3], btn: 'Assign Quick Check' },
 };
-const ASK = { adv: 'Extension · Hard', speed: 'Fluency · Timed', prac: 'Extra Practice', easy: 'Pre-lesson Foundations', qt: 'Quick Check' };
+const ASK = { adv: 'Extension · Hard', speed: 'Fluency · Timed', prac: 'Extra Practice', easy: 'Pre-lesson Foundations', qt: 'Quick Check', remedial: 'Adaptive Remedial', gen: 'Follow-up Practice' };
 const asOf = (sid) => { S.as = S.as || {}; return (S.as[sid] = S.as[sid] || []); };
 const qtOf = (sid) => (S.qt = S.qt || {})[sid] || null;
 
@@ -3942,10 +3999,13 @@ function _applyRemoteSlice(slice, parsed) {
       if (!parsed || typeof parsed !== 'object' || parsed.v !== 2) return false;
       parsed.hiddenEx = parsed.hiddenEx || {};
       parsed.routeLock = parsed.routeLock || {};
+      parsed.stuAccess = parsed.stuAccess || {};
+      parsed.customQs = parsed.customQs || {};
       parsed.repNote = parsed.repNote || {};
       parsed.qErr = parsed.qErr || {};
       parsed.sesNotes = parsed.sesNotes || {};
       S = parsed;
+      if (typeof hydrateCustomQs === 'function') hydrateCustomQs();
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
       return true;
     case 'ev':
@@ -6228,23 +6288,27 @@ function renderStudentCard(q, ctx) {
   const atts = EV.filter((e) => e.e === 'att' && e.q === q.id && e.k === ctx.k && e.src === ctx.src);
   const a = atts[atts.length - 1];
   const fk = `hs_${ctx.src}_${q.id}`, shown = ui.f['sh_' + fk];
+  const hsAcc = ui.role === 'hs' && typeof stuAccess === 'function' ? stuAccess(ui.acc.hs) : null;
+  const canAns = !hsAcc || hsAcc.openAnswers;
   let act = '';
   if (a) {
     if (a.ok == null) {
       act = `<div class="banner b" style="padding:8px 12px"><span class="small"><b>📤 Sent to teacher:</b> “${esc(a.ans || '')}”</span></div>
-        ${shown ? `<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>` : `<div style="margin-top:6px"><button class="btn sm" data-act="hsshow" data-k="${fk}">Show answer to self-check</button></div>`}`;
+        ${!canAns ? '<div class="xs mute" style="margin-top:6px">🔒 Official answers locked by teacher</div>' : shown ? `<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>` : `<div style="margin-top:6px"><button class="btn sm" data-act="hsshow" data-k="${fk}">Show answer to self-check</button></div>`}`;
     } else {
       act = `<div class="banner ${a.ok ? 'g' : 'r'}" style="padding:8px 12px"><span class="small"><b>${a.ok ? '✓ Correct' : '✗ Incorrect'}</b>${a.ans ? ` · answer: ${esc(a.ans)}` : ' · self-checked'}</span></div>
-        ${!a.ok || shown ? `<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>` : ''}`;
+        ${canAns && (!a.ok || shown) ? `<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>` : !canAns ? '<div class="xs mute" style="margin-top:6px">🔒 Official answers locked by teacher</div>' : ''}`;
     }
   } else if (q.keys && q.keys.length) {
     act = `<div class="rowline"><input class="ctl" style="flex:1" type="text" data-bind="${fk}" value="${esc(ui.f[fk] || '')}" placeholder="Enter answer"><button class="btn sm pri" data-act="hssub" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}">Submit & Check</button></div>`;
   } else {
     const typedRow = `<div class="rowline" style="margin-bottom:8px"><input class="ctl" style="flex:1;min-width:120px" type="text" data-bind="${fk}" value="${esc(ui.f[fk] || '')}" placeholder="Type working or answer for teacher…"><button class="btn sm pri" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="pending">📤 Send to Teacher</button></div>`;
-    act = shown
-      ? `${typedRow}<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>
-         <div class="rowline" style="margin-top:8px"><button class="btn sm pri" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="1">✓ I got it right</button><button class="btn sm" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="0">✗ Needs review</button></div>`
-      : `${typedRow}<button class="btn sm" data-act="hsshow" data-k="${fk}">Show answer to self-check</button>`;
+    act = !canAns
+      ? `${typedRow}<div class="xs mute">🔒 Official answers locked by teacher</div>`
+      : shown
+        ? `${typedRow}<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>
+           <div class="rowline" style="margin-top:8px"><button class="btn sm pri" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="1">✓ I got it right</button><button class="btn sm" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="0">✗ Needs review</button></div>`
+        : `${typedRow}<button class="btn sm" data-act="hsshow" data-k="${fk}">Show answer to self-check</button>`;
   }
   return `<div class="card" style="padding:14px"><div class="rowline" style="margin-bottom:8px"><b class="small">${esc(cleanQTitle(q))}</b><span class="xs mute">· ${esc(cleanQMeta(q))}</span></div>${renderQBody(q)}<div style="margin-top:10px">${act}</div></div>`;
 }
@@ -6252,6 +6316,7 @@ function renderStudentCard(q, ctx) {
 function renderStudentLiveCard(st, embed = false) {
   const lv = liveOf(st.id);
   if (!lv) return `<div class="empty">${embed ? 'No questions pushed yet.' : 'No active live lesson.'}</div>`;
+  const hsAcc = !embed && ui.role === 'hs' && typeof stuAccess === 'function' ? stuAccess(st.id) : null;
   const k = lv.k, evs = evK(k);
   const openMap = new Map();
   evs.filter((e) => e.e === 'open').forEach((e) => { openMap.delete(e.q); openMap.set(e.q, e); });
@@ -6263,19 +6328,19 @@ function renderStudentLiveCard(st, embed = false) {
   const lastPulse = evs.filter((e) => e.e === 'pulse').slice(-1)[0];
   const curPulse = lastPulse ? lastPulse.v : '';
   const statusPill = `<div class="live-stu-pill"><span class="live-dot"></span><span>Live session with <b>${esc(tName(st.teacher))}</b></span>${embed ? '<a class="btn sm ghost" href="#hs" target="_blank" rel="noopener" style="margin-left:auto;padding:2px 8px;font-size:11px">↗ Open Student Tab</a>' : ''}</div>`;
-  const pulseBar = !embed ? `<div class="hs-pulse-bar">
+  const pulseBar = !embed && (!hsAcc || hsAcc.openHints) ? `<div class="hs-pulse-bar">
     <span class="xs" style="font-weight:700;color:#475569">How is this going?</span>
     ${[['ok', '😎 Got it', 'is-ok'], ['hint', '🤔 Need a hint', 'is-hint'], ['stuck', '🆘 Stuck', 'is-stuck']].map(([pv, pl, pc]) => `<button type="button" class="hs-pulse-btn ${pc} ${curPulse === pv ? 'on' : ''}" data-act="hspulse" data-k="${esc(k)}" data-sid="${esc(st.id)}" data-v="${pv}">${pl}</button>`).join('')}
   </div>` : '';
-  const hintCard = hintEv ? `<div class="banner b" style="align-items:flex-start;flex-direction:column;gap:4px">
+  const hintCard = hintEv && (!hsAcc || hsAcc.openHints) ? `<div class="banner b" style="align-items:flex-start;flex-direction:column;gap:4px">
     <div class="xs" style="font-weight:800">💡 Hint from ${esc(tName(st.teacher))} · Ex ${esc(hintEv.ex)}</div>
     <div class="small">${hintEv.html}</div>
   </div>` : '';
-  const noteCard = nt ? (() => {
+  const noteCard = nt ? (hsAcc && !hsAcc.openTheory ? `<div class="card xs mute" style="padding:10px 12px">🔒 Interactive lesson visuals paused by teacher</div>` : (() => {
     const smartStu = typeof renderSmartLessonHtml === 'function' ? renderSmartLessonHtml(nt.ex, { compact: true }) : '';
     const les = (BANK[nt.ex] || {}).lesson || { workedHtml: '', notes: [] };
     return `<details class="sol-det card" open><summary>✨ Teacher’s Live Visual Lesson · Ex ${nt.ex}</summary><div style="margin-top:8px">${smartStu || (les.workedHtml ? `<div class="m-worked">${les.workedHtml}</div>` : '<div class="xs mute">Showing lesson summary.</div>')}</div></details>`;
-  })() : '';
+  })()) : '';
   const allStrokes = (ui.wb && ui.wb.strokes) || {};
   const syncOn = !ui.lpp || ui.lpp.syncHs;
   const activeBid = (todo[0] && todo[0].q) || (nt && `LES-${nt.ex}`) || '';
@@ -6706,6 +6771,7 @@ function renderWsMatrix() {
         }).join('')}
         ${rest > 0 ? `<button class="mm-qdot mm-more" data-act="matexp" data-k="${expK}" title="Show all ${qs.length} questions">+${rest}</button>`
           : expanded && qs.length > 4 ? `<button class="mm-qdot mm-more" data-act="matexp" data-k="${expK}">−</button>` : ''}
+        <button class="mm-qdot mm-gen" data-act="open_gen" data-ex="${ex}" data-src="${srcKey}" title="Generate adaptive follow-up questions for Ex ${ex}">∞</button>
       </div>
     </div>`;
   };
@@ -6715,6 +6781,8 @@ function renderWsMatrix() {
       const b = BANK[e.ex] || { lb: [], wb: [], prog: [], ai: [] };
       const hid = !!(S.hiddenEx || {})[e.ex];
       const gap = exHasGap(scope, e.ex);
+      const taught = EV.some((ev) => ev.ex === e.ex && (scope === 'all' || ev.sid === scope))
+        || (scope !== 'all' ? (stu(scope).last.exs || []).includes(e.ex) : STUDENTS.some((s) => (s.last.exs || []).includes(e.ex)));
       const realN = realPoolOf(e.ex).length;
       const lesN = (b.lesson && b.lesson.pages && b.lesson.pages.length) || 0;
       return `<article class="mm-card ${gap ? 'is-weak' : ''} ${hid ? 'is-hidden' : ''}">
@@ -6723,6 +6791,7 @@ function renderWsMatrix() {
             <div class="mm-title">${e.ex} · ${esc(e.en || e.vi)}</div>
             <div class="mm-sub">
               <span>${realN} textbook Qs</span>
+              ${taught ? '<span class="taught-badge">✓ Taught</span>' : ''}
               ${gap ? '<span class="gap-badge">Gap</span>' : ''}
               <button class="mm-qdot mm-les" style="width:auto;padding:0 7px;height:20px" data-act="open_lesson" data-ex="${e.ex}" title="Open LB 8 Worked Example">📘 ${lesN || 1}</button>
             </div>
@@ -6849,7 +6918,7 @@ function renderModalHtml() {
       </div>
       <div class="qm-bd">${renderLessonPaneHtml(ex, null, null)}</div>
       <div class="qm-ft">
-        ${ui.role === 'gv' ? `<button class="btn sm" data-act="prep_add_ex" data-ex="${ex}">+ Add Ex ${ex} to Lesson Plan</button>` : ui.role === 'hs' ? `<button class="btn sm" data-act="hs_rev" data-sid="${stu(ui.acc.hs).id}" data-ex="${ex}">📝 Practice Ex ${ex}</button>` : ''}
+        ${ui.role === 'gv' ? `<button class="btn sm" data-act="prep_add_ex" data-ex="${ex}">+ Add Ex ${ex} to Lesson Plan</button>` : (ui.role === 'hs' && (typeof stuAccess !== 'function' || stuAccess(ui.acc.hs).openPractice)) ? `<button class="btn sm" data-act="hs_rev" data-sid="${stu(ui.acc.hs).id}" data-ex="${ex}">📝 Practice Ex ${ex}</button>` : ''}
         <button class="btn sm pri" data-act="mclose">Close</button>
       </div>
     </div>`;
@@ -6940,8 +7009,484 @@ function renderModalHtml() {
   }
 
   if (m.type === 'sync' && typeof renderCloudSyncModal === 'function') return renderCloudSyncModal();
+  if (m.type === 'gen' && typeof renderGenModalHtml === 'function') return renderGenModalHtml();
+  if (m.type === 'access' && typeof renderAccessModalHtml === 'function') return renderAccessModalHtml();
 
   return '';
+}
+
+// === MODULE: g8_access_gen.js ===
+/* =====================================================================
+   MODULE 4B · STUDENT ACCESS / SCREEN LOCK & ADAPTIVE FOLLOW-UP GENERATOR
+   Workspace 5 (Student Access) + Adaptive Chapter Follow-Up Generator (∞)
+   ===================================================================== */
+
+const STU_ACCESS_DEF = {
+  screenLock: false,
+  lockMsg: '',
+  openRoute: true,
+  openPractice: true,
+  openTheory: true,
+  openHints: true,
+  openAnswers: true,
+  openBrowser: true,
+  roleSwitch: true,
+};
+
+const STU_ACCESS_TOGGLES = [
+  ['openRoute', 'Unlock Pathway (My Route)', 'When off, students only see Live Class & Homework'],
+  ['openPractice', 'Unlock All Practice Qs', 'Off in class: students only do teacher-picked Qs'],
+  ['openTheory', 'Interactive Lessons & Visuals', 'Hides Learn, SVG sliders & Worked Examples when off'],
+  ['openHints', 'Step-by-Step Hints & Pulse', 'Hides Socratic Hints & Understanding Pulse when off'],
+  ['openAnswers', 'Official Answers & Solutions', 'Keep off so students solve independently first'],
+  ['openBrowser', '16-Unit Map & Reports', 'Hides Grade 08 Progress Map & Full Report when off'],
+  ['roleSwitch', 'View & Account Switcher', 'Hides Teacher Studio, Parent View & account switcher on student bar'],
+];
+
+function stuAccess(sid) {
+  const id = sid || ui.acc.hs || 'S1';
+  const legacyLocked = !!(S.routeLock && S.routeLock[id]);
+  const saved = (S.stuAccess && S.stuAccess[id]) || {};
+  return {
+    ...STU_ACCESS_DEF,
+    ...(legacyLocked ? { openRoute: false } : {}),
+    ...saved,
+  };
+}
+
+function accessLockedCount(sid) {
+  const acc = stuAccess(sid);
+  let cnt = acc.screenLock ? 1 : 0;
+  STU_ACCESS_TOGGLES.forEach(([k]) => { if (!acc[k]) cnt += 1; });
+  return cnt;
+}
+
+function setStuAccess(sid, patch) {
+  S.stuAccess = S.stuAccess || {};
+  S.routeLock = S.routeLock || {};
+  const next = { ...stuAccess(sid), ...patch };
+  S.stuAccess[sid] = next;
+  S.routeLock[sid] = !next.openRoute;
+}
+
+function applyAccessTarget(patch) {
+  const ids = ui.scope === 'all' ? STUDENTS.map((s) => s.id) : [activeStudent().id];
+  ids.forEach((id) => setStuAccess(id, patch));
+  save();
+}
+
+function applyAccessPreset(preset) {
+  const presets = {
+    exam: {
+      screenLock: false, openRoute: false, openPractice: false,
+      openTheory: false, openHints: false, openAnswers: false,
+      openBrowser: false, roleSwitch: false,
+    },
+    class: {
+      screenLock: false, openRoute: true, openPractice: false,
+      openTheory: true, openHints: true, openAnswers: false,
+      openBrowser: true, roleSwitch: false,
+    },
+    self: {
+      screenLock: false, openRoute: true, openPractice: true,
+      openTheory: true, openHints: true, openAnswers: true,
+      openBrowser: true, roleSwitch: true,
+    },
+  };
+  const cfg = presets[preset];
+  if (!cfg) return;
+  if (preset === 'self') S.hiddenEx = {};
+  applyAccessTarget(cfg);
+}
+
+function detectActivePreset(acc) {
+  if (!acc.openRoute && !acc.openPractice && !acc.openTheory && !acc.openHints && !acc.openAnswers && !acc.openBrowser && !acc.roleSwitch) return 'exam';
+  if (acc.openRoute && !acc.openPractice && acc.openTheory && acc.openHints && !acc.openAnswers && acc.openBrowser && !acc.roleSwitch) return 'class';
+  if (acc.openRoute && acc.openPractice && acc.openTheory && acc.openHints && acc.openAnswers && acc.openBrowser && acc.roleSwitch) return 'self';
+  return '';
+}
+
+function renderAccessStep1Panel(acc) {
+  const preset = detectActivePreset(acc);
+  const presetsMeta = [
+    ['exam', '🔒 Exam / Quiz (Live & Homework Only)'],
+    ['class', '📘 In-Class Mode (Teacher-Assigned Only)'],
+    ['self', '🔓 Self-Study Mode (Unlock All Content & Answers)'],
+  ];
+
+  const lockBanner = acc.screenLock ? `<div class="banner a" style="margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <b>🔒 Screen Pause Active:</b> Students in scope see a paused screen right now.
+    <div class="rowline grow" style="gap:6px;min-width:260px">
+      <input id="accLockMsgInp" class="ctl" style="flex:1;padding:6px 10px" data-bind="lockMsgInput" value="${esc(ui.f.lockMsgInput != null ? ui.f.lockMsgInput : (acc.lockMsg || ''))}" placeholder="Message shown on student screen (optional)...">
+      <button class="btn sm pri" data-act="acc_lock_msg">Update Message</button>
+    </div>
+  </div>` : '';
+
+  return `<div class="acc-panel">
+    <div class="acc-presets">
+      ${presetsMeta.map(([k, lbl]) => `<button type="button" class="acc-preset-btn ${preset === k ? 'on' : ''}" data-act="acc_preset" data-v="${k}">${lbl}</button>`).join('')}
+    </div>
+    ${lockBanner}
+    <div class="acc-grid">
+      ${STU_ACCESS_TOGGLES.map(([k, title, sub]) => {
+        const on = !!acc[k];
+        return `<div class="acc-card ${on ? 'is-on' : ''}">
+          <button type="button" class="acc-sw ${on ? 'on' : ''}" role="switch" aria-checked="${on ? 'true' : 'false'}" data-act="acc_tog" data-k="${k}" title="Toggle ${esc(title)}"></button>
+          <div style="min-width:0">
+            <div class="acc-card-t">${esc(title)}</div>
+            <div class="acc-card-s">${esc(sub)}</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function renderAccessModalHtml() {
+  const st = activeStudent();
+  const scopeId = ui.scope === 'all' ? 'S1' : st.id;
+  const acc = stuAccess(scopeId);
+  const scopeLbl = ui.scope === 'all' ? 'All Class (3 Students)' : st.name;
+  return `<div class="qmodal" role="dialog" aria-modal="true" style="max-width:840px">
+    <div class="qm-hd">
+      <b>🔓 Student Access &amp; Screen Lock</b>
+      <span class="chip ${acc.screenLock ? 'r' : 'g'}">${esc(scopeLbl)}</span>
+      <span class="grow"></span>
+      <button class="btn sm ${acc.screenLock ? 'pri' : ''}" data-act="acc_lock_now">${acc.screenLock ? '🔓 Unlock Screen' : '🔒 Lock Student Screen'}</button>
+      <button class="btn sm ghost" data-act="mclose" aria-label="Close">✕</button>
+    </div>
+    <div class="qm-bd stack">
+      ${renderAccessStep1Panel(acc)}
+    </div>
+    <div class="qm-ft">
+      <button class="btn sm" data-act="acc_open_full">Open Full 16-Unit Access Controls →</button>
+      <button class="btn sm pri" data-act="mclose">Done</button>
+    </div>
+  </div>`;
+}
+
+function renderWsAccess() {
+  const st = activeStudent();
+  const scopeId = ui.scope === 'all' ? 'S1' : st.id;
+  const acc = stuAccess(scopeId);
+  const hidMap = S.hiddenEx || {};
+  const visUnits = CUR.filter((u) => u.exs.some((e) => !hidMap[e.ex])).length;
+  const visExs = EXS.filter((e) => !hidMap[e.ex]).length;
+  const scopeLbl = ui.scope === 'all' ? 'All Class (3 Students)' : `${st.name} (${st.short})`;
+
+  const head = `<div class="ws-head">
+    <div>
+      <h1>🔓 Student Access &amp; Screen Lock</h1>
+      <p class="ws-sub">Control live screen pause, feature permissions for <b>${esc(scopeLbl)}</b>, and choose which Grade 08 units &amp; exercises students can access (${visExs}/61 unlocked).</p>
+    </div>
+    <div class="rowline" style="gap:8px;flex-wrap:wrap">
+      ${ui.scope !== 'all' ? `<button class="btn sm" data-act="acc_apply_all" title="Copy ${esc(st.short)}'s permissions to all 3 students">👥 Apply to All 3 Students</button>` : ''}
+      <button class="btn sm ${acc.screenLock ? 'pri' : ''}" data-act="acc_lock_now" style="${acc.screenLock ? 'background:#dc2626;border-color:#dc2626' : ''}">${acc.screenLock ? '🔓 Unlock Screen' : '🔒 Lock Student Screen'}</button>
+    </div>
+  </div>`;
+
+  const step1 = renderAccessStep1Panel(acc);
+
+  const strandBtn = (d) => {
+    const inDom = new Set(d.units);
+    const matchesOnly = CUR.every((u) => {
+      const openAny = u.exs.some((e) => !hidMap[e.ex]);
+      return inDom.has(u.u) ? openAny : !openAny;
+    });
+    return `<button class="f-pill ${matchesOnly ? 'on' : ''}" data-act="acc_strand_only" data-dom="${d.id}">Only ${esc(d.name)} (${d.units.length} units)</button>`;
+  };
+
+  const step2Bar = `<div class="acc-step2-hd">
+    <div class="rowline" style="gap:8px;flex-wrap:wrap">
+      <b style="font-size:14.5px">Step 2: Choose Unlocked Units &amp; Exercises (${CUR.length} Units &middot; ${visUnits}/${CUR.length} active)</b>
+      <button class="f-pill ${visExs === EXS.length ? 'on' : ''}" data-act="acc_units_all" data-v="1">✓ Unlock All 16 Units</button>
+      <button class="f-pill ${visExs === 0 ? 'on' : ''}" data-act="acc_units_all" data-v="0">🔒 Lock All Units</button>
+    </div>
+    <div class="rowline" style="gap:6px;flex-wrap:wrap;margin-top:8px">
+      ${G8_DOMAINS.map(strandBtn).join('')}
+    </div>
+  </div>`;
+
+  const unitCards = CUR.map((u) => {
+    const openCnt = u.exs.filter((e) => !hidMap[e.ex]).length;
+    const unitOn = openCnt > 0;
+    const uCode = 'U' + String(u.u).padStart(2, '0');
+    return `<article class="acc-unit-card ${unitOn ? '' : 'is-locked'}">
+      <div class="acc-unit-hd">
+        <button type="button" class="acc-sw ${unitOn ? 'on' : ''}" role="switch" aria-checked="${unitOn ? 'true' : 'false'}" data-act="acc_unit_tog" data-u="${u.u}" title="Toggle Unit ${u.u}"></button>
+        <span class="acc-unit-badge">${uCode}</span>
+        <b class="acc-unit-title">Unit ${u.u} &middot; ${esc(u.en || u.vi)}</b>
+        <span class="xs mute">(${openCnt}/${u.exs.length} unlocked)</span>
+        <span class="grow"></span>
+        <button type="button" class="btn sm" data-act="open_gen_unit" data-u="${u.u}" title="Generate adaptive follow-up questions for Unit ${u.u}">∞ Follow-up Qs</button>
+        <button type="button" class="btn sm" data-act="acc_unit_set" data-u="${u.u}" data-v="1">Unlock all skills</button>
+        <button type="button" class="btn sm" data-act="acc_unit_set" data-u="${u.u}" data-v="0">Hide all skills</button>
+      </div>
+      <div class="acc-ex-grid">
+        ${u.exs.map((e) => {
+          const isOpen = !hidMap[e.ex];
+          return `<button type="button" class="acc-ex-pill ${isOpen ? 'is-open' : 'is-locked'}" data-act="acc_ex_tog" data-ex="${esc(e.ex)}" title="Click to ${isOpen ? 'lock' : 'unlock'} Ex ${esc(e.ex)}">
+            <span class="acc-ex-code">${esc(e.ex)}</span>
+            <span class="acc-ex-name">${esc(e.en || e.vi)}</span>
+            <span class="acc-ex-state">${isOpen ? 'Unlocked' : 'Locked'}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </article>`;
+  }).join('');
+
+  return `${head}${step1}${step2Bar}<div class="stack" style="gap:12px">${unitCards}</div>`;
+}
+
+// =====================================================================
+// ADAPTIVE FOLLOW-UP QUESTION GENERATOR (Chapter / Exercise History)
+// =====================================================================
+function analyzeChapterHistory(st, exList) {
+  const exSet = new Set(exList);
+  const atts = EV.filter((ev) => ev.sid === st.id && ev.e === 'att' && exSet.has(ev.ex));
+  const wrongMap = new Map();
+  let okCount = 0;
+
+  atts.forEach((ev) => {
+    if (ev.ok === true) okCount += 1;
+    else if (ev.ok === false) wrongMap.set(ev.q, { qid: ev.q, ex: ev.ex, ans: ev.ans || '' });
+  });
+
+  const hwRes = (S.hwRes || {})[st.id];
+  if (hwRes && Array.isArray(hwRes.wrong)) {
+    hwRes.wrong.forEach((qid) => {
+      const q = QM[qid];
+      if (q && exSet.has(q.ex) && !wrongMap.has(qid)) wrongMap.set(qid, { qid, ex: q.ex, ans: '' });
+    });
+  }
+  (st.last && st.last.wrongIds || []).forEach((qid) => {
+    const q = QM[qid];
+    if (q && exSet.has(q.ex) && !wrongMap.has(qid)) wrongMap.set(qid, { qid, ex: q.ex, ans: '' });
+  });
+
+  const weakExs = exList.filter((ex) => {
+    const lv = exLevel(st, ex);
+    return lv === 'yeu' || lv === 'tam' || lv === 'cham';
+  });
+  const wrongExs = [...new Set([...wrongMap.values()].map((w) => w.ex))];
+
+  return {
+    attempted: atts.length,
+    okCount,
+    wrongList: [...wrongMap.values()],
+    weakExs: wrongExs.length ? [...new Set([...wrongExs, ...weakExs])] : weakExs,
+  };
+}
+
+function buildAdaptiveFollowUp(st, exList, mode, count, seed) {
+  const diag = analyzeChapterHistory(st, exList);
+  const poolExs = (mode === 'remedial' && diag.weakExs.length) ? diag.weakExs : exList;
+  const picked = [];
+  const baseSeed = seed || 1;
+
+  if (mode === 'stretch') {
+    const attemptedIds = new Set(EV.filter((ev) => ev.sid === st.id && ev.e === 'att').map((ev) => ev.q));
+    poolExs.forEach((ex) => {
+      if (picked.length >= count) return;
+      const b = BANK[ex] || {};
+      const stretchPool = (b.prog || []).concat((b.wb || []).filter((q) => (q.lv || 1) >= 2));
+      stretchPool.forEach((q) => {
+        if (picked.length < count && !attemptedIds.has(q.id) && !picked.some((x) => x.id === q.id)) {
+          picked.push(q);
+        }
+      });
+    });
+  }
+
+  let i = 0;
+  while (picked.length < count && i < count * 3) {
+    const ex = poolExs[i % poolExs.length];
+    const chSeed = baseSeed + i * 7;
+    if (typeof buildVizChallenge === 'function') {
+      const ch = buildVizChallenge(ex, chSeed);
+      const plain = String(ch.prompt || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const id = `GEN-${ex.replace(/[^A-Za-z0-9]/g, '_')}-${chSeed}-${i + 1}`;
+      picked.push({
+        id,
+        ex,
+        src: 'gen',
+        qn: `G${picked.length + 1}`,
+        lv: mode === 'stretch' ? 3 : mode === 'remedial' ? 1 : 2,
+        min: 1.5,
+        txt: plain,
+        qHtml: `<p class="m-p">${ch.prompt}</p>`,
+        keys: ch.answerKeys && ch.answerKeys.length ? ch.answerKeys : [String(ch.displayAnswer)],
+        ans: String(ch.displayAnswer),
+        solHtml: `<p class="m-p"><b>Worked Answer:</b> ${esc(String(ch.displayAnswer))}</p>${ch.hint ? `<p class="m-p">${esc(ch.hint)}</p>` : ''}`,
+        hint: ch.hint || '',
+      });
+    }
+    i += 1;
+  }
+  return picked.slice(0, count);
+}
+
+function openGenModal({ ex = null, unit = null }) {
+  const exList = unit
+    ? ((CUR.find((u) => u.u === Number(unit)) || {}).exs || []).map((e) => e.ex)
+    : (ex ? [ex] : ['2.2']);
+  const st = activeStudent();
+  const diag = analyzeChapterHistory(st, exList);
+  const mode = diag.wrongList.length || diag.weakExs.length ? 'remedial' : 'similar';
+  const seed = Math.floor(Date.now() % 9000) + 11;
+  const count = 3;
+  ui.modal = {
+    type: 'gen',
+    ex: ex || (exList[0] || '2.2'),
+    unit: unit ? Number(unit) : null,
+    exList,
+    sid: st.id,
+    mode,
+    count,
+    seed,
+    previewQs: buildAdaptiveFollowUp(st, exList, mode, count, seed),
+  };
+  render();
+}
+
+function refreshGenPreview() {
+  const m = ui.modal;
+  if (!m || m.type !== 'gen') return;
+  const st = stu(m.sid || activeStudent().id);
+  m.previewQs = buildAdaptiveFollowUp(st, m.exList, m.mode, m.count, m.seed);
+  render();
+}
+
+function commitGeneratedBatch(targetAction) {
+  const m = ui.modal;
+  if (!m || m.type !== 'gen') return;
+  const st = stu(m.sid || activeStudent().id);
+  const batch = (m.previewQs && m.previewQs.length) ? m.previewQs : buildAdaptiveFollowUp(st, m.exList, m.mode, m.count, m.seed);
+  if (!batch.length) { toast('No follow-up questions generated.'); return; }
+
+  S.customQs = S.customQs || {};
+  batch.forEach((q) => {
+    if (q.src === 'gen') S.customQs[q.id] = q;
+  });
+  if (typeof hydrateCustomQs === 'function') hydrateCustomQs();
+
+  const labelEx = m.unit ? `U${m.unit}` : (m.ex || m.exList[0]);
+  const nx = nextSess(st);
+  const k = (ui.ov && ui.ov.key) || (nx && nx.key) || `${st.id}@${dk(NOW)}@14:30`;
+
+  if (targetAction === 'assign') {
+    const kind = m.mode === 'remedial' ? 'remedial' : m.mode === 'stretch' ? 'adv' : 'gen';
+    asOf(st.id).unshift({
+      id: 'as_' + Date.now().toString(36),
+      kind,
+      ex: labelEx,
+      qs: batch.map((q) => q.id),
+      min: Math.round(batch.length * 1.5),
+      at: Date.now(),
+    });
+    save();
+    ui.modal = null;
+    render();
+    toast(`Assigned ${batch.length} adaptive follow-up Qs (${labelEx}) to ${st.short}.`);
+    return;
+  }
+
+  const items = sessionPlan(st, k);
+  batch.forEach((q) => {
+    if (!items.some((x) => !x.t && x.q === q.id)) items.push({ q: q.id, ex: q.ex, ph: 'prac' });
+  });
+  saveSessionPlan(st, k, items, false);
+
+  if (targetAction === 'live') {
+    startLive(st.id, k);
+    ui.ov.fixv = false;
+    ui.ov.qv = batch[0].id;
+    ui.ov.ex = batch[0].ex;
+    evAdd({ e: 'open', k, sid: st.id, ex: batch[0].ex, q: batch[0].id, t: vnow(k), by: 'gv' });
+    render();
+    toast(`Pushed generated Q to ${st.short} live!`);
+    return;
+  }
+
+  save();
+  ui.modal = null;
+  ui.scope = st.id;
+  ui.ws = 'prep';
+  render();
+  toast(`Added ${batch.length} follow-up Qs to ${st.short}'s next lesson plan.`);
+}
+
+function renderGenModalHtml() {
+  const m = ui.modal;
+  if (!m || m.type !== 'gen') return '';
+  const st = stu(m.sid || activeStudent().id);
+  const exList = m.exList || [m.ex || '2.2'];
+  const diag = analyzeChapterHistory(st, exList);
+  const titleScope = m.unit
+    ? `Unit ${m.unit} · ${esc(((CUR.find((u) => u.u === m.unit) || {}).en) || '')}`
+    : `Ex ${esc(m.ex)} · ${esc(((EXM[m.ex] || {}).en) || '')}`;
+  const batch = m.previewQs || [];
+
+  const modes = [
+    ['remedial', '🎯 Remedial from Mistakes'],
+    ['similar', '🔁 Similar New Numbers'],
+    ['stretch', '🚀 Stage 8 Stretch'],
+  ];
+
+  return `<div class="qmodal" role="dialog" aria-modal="true" style="max-width:760px">
+    <div class="qm-hd">
+      <b>∞ Adaptive Follow-Up Generator</b>
+      <span class="chip b">${titleScope}</span>
+      <span class="grow"></span>
+      <button class="btn sm ghost" data-act="mclose" aria-label="Close">✕</button>
+    </div>
+    <div class="qm-bd stack">
+      <div class="rowline" style="gap:8px;flex-wrap:wrap">
+        <span class="xs mute">Target Student:</span>
+        ${STUDENTS.map((s) => `<button type="button" class="f-pill ${s.id === st.id ? 'on' : ''}" data-act="gen_stu" data-sid="${s.id}">${esc(s.short)}</button>`).join('')}
+        <span class="grow"></span>
+        <button type="button" class="btn sm" data-act="gen_reroll">↻ New Numbers</button>
+      </div>
+
+      <div class="gen-diag-bar">
+        <span><b>${esc(st.short)}'s Chapter History:</b></span>
+        <span class="chip b">Attempted: ${diag.attempted}</span>
+        <span class="chip g">Correct: ${diag.okCount}</span>
+        <span class="chip ${diag.wrongList.length ? 'r' : ''}">Wrong: ${diag.wrongList.length}</span>
+        ${diag.weakExs.length ? `<span class="xs mute">Focus skills: <b>${diag.weakExs.slice(0, 4).map((e) => 'Ex ' + e).join(', ')}</b></span>` : '<span class="xs mute">All skills steady — ready for variation or stretch.</span>'}
+      </div>
+
+      <div class="rowline" style="gap:6px;flex-wrap:wrap;justify-content:space-between">
+        <div class="rowline" style="gap:6px;flex-wrap:wrap">
+          ${modes.map(([k, lbl]) => `<button type="button" class="f-pill ${m.mode === k ? 'on' : ''}" data-act="gen_mode" data-v="${k}">${lbl}</button>`).join('')}
+        </div>
+        <div class="rowline" style="gap:4px">
+          <span class="xs mute">Count:</span>
+          ${[3, 5, 8].map((n) => `<button type="button" class="f-pill ${m.count === n ? 'on' : ''}" data-act="gen_count" data-v="${n}">${n}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="stack" style="gap:8px">
+        ${batch.map((q, idx) => `<div class="card" style="padding:12px 14px">
+          <div class="rowline" style="justify-content:space-between;margin-bottom:6px">
+            <div class="rowline" style="gap:6px">
+              <span class="chip b">Q${idx + 1} · Ex ${esc(q.ex)}</span>
+              <span class="chip ${q.src === 'gen' ? 'g' : 'a'}">${q.src === 'gen' ? 'Generated Auto-Check' : esc(q.src.toUpperCase())}</span>
+            </div>
+            <span class="xs mute">Answer: <b>${esc(q.ans || (q.keys && q.keys[0]) || 'Open')}</b></span>
+          </div>
+          <div class="small">${q.qHtml || `<p class="m-p">${esc(q.txt)}</p>`}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="qm-ft" style="gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn sm pri" data-act="gen_commit" data-target="assign">📤 Assign to ${esc(st.short)}</button>
+      <button type="button" class="btn sm" data-act="gen_commit" data-target="prep">➕ Add to Next Lesson</button>
+      <button type="button" class="btn sm" data-act="gen_commit" data-target="live">🎬 Push Live Now</button>
+      <span class="grow"></span>
+      <button type="button" class="btn sm" data-act="mclose">Close</button>
+    </div>
+  </div>`;
 }
 
 // === MODULE: g8_portals.js ===
@@ -6958,26 +7503,31 @@ function renderTop() {
 
   if (ui.role !== 'gv') {
     const opts = ui.role === 'hs' ? STUDENTS.map((s) => [s.id, s.name]) : Object.entries(PARENTS).map(([k, v]) => [k, v.name]);
+    const hsAcc = ui.role === 'hs' && typeof stuAccess === 'function' ? stuAccess(ui.acc.hs) : null;
+    const canSwitch = !hsAcc || hsAcc.roleSwitch;
+    const curName = ui.role === 'hs' ? stu(ui.acc.hs).name : ((PARENTS[ui.acc.ph] || PARENTS.P1).name);
     $('#topbar').innerHTML = `<div class="tch-hd-in"><div class="tch-r1">
       <div class="tch-brand"><b>Grade 08</b><span>${ui.role === 'hs' ? 'Student' : 'Parent'}</span></div>
-      <select class="scope-sel" data-act="acc_change" aria-label="Account">
+      ${canSwitch ? `<select class="scope-sel" data-act="acc_change" aria-label="Account">
         ${opts.map(([k, l]) => `<option value="${k}" ${ui.acc[ui.role] === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}
-      </select>
+      </select>` : `<span class="hd-pill" style="cursor:default">${esc(curName)}</span>`}
       <span class="hd-pill" id="cloudSyncBtn" style="cursor:default;pointer-events:none">${typeof cloudBadgeHtml === 'function' ? cloudBadgeHtml() : ''}</span>
       <span class="grow"></span>
-      <button class="hd-pill ${ui.role === 'hs' ? 'white' : ''}" data-act="role" data-v="hs">Student View</button>
+      ${canSwitch ? `<button class="hd-pill ${ui.role === 'hs' ? 'white' : ''}" data-act="role" data-v="hs">Student View</button>
       <button class="hd-pill ${ui.role === 'ph' ? 'white' : ''}" data-act="role" data-v="ph">Parent View</button>
-      <button class="hd-pill white" data-act="role" data-v="gv">← Teacher Studio</button>
+      <button class="hd-pill white" data-act="role" data-v="gv">← Teacher Studio</button>` : ''}
     </div></div>`;
     return;
   }
 
   const st = activeStudent(), nx = nextSess(st), lv = liveOf(st.id);
+  const accCnt = typeof accessLockedCount === 'function' ? accessLockedCount(ui.scope === 'all' ? 'S1' : st.id) : 0;
   const wsList = [
     ['matrix', '📚 Resource Bank (61 Ex)'],
     ['prep', '🧩 Lesson Prep'],
     ['btvn', '📝 Homework'],
     ['report', '📈 Reports'],
+    ['access', accCnt ? `🔒 Student Access (${accCnt})` : '🔓 Student Access'],
   ];
 
   $('#topbar').innerHTML = `<div class="tch-hd-in">
@@ -7005,11 +7555,14 @@ function renderTop() {
   </div>`;
 }
 
-function renderLessonTileBtn(st, e, lockHidden = true) {
+function renderLessonTileBtn(st, e, lockHidden = true, allowOpen = true) {
   const locked = lockHidden && !!(S.hiddenEx || {})[e.ex];
   const tone = LVL[exLevel(st, e.ex)][1];
   if (locked) {
     return `<button type="button" class="mtile mtile-btn t-${tone}" disabled title="Locked by teacher">🔒 ${esc(e.ex)}</button>`;
+  }
+  if (!allowOpen) {
+    return `<span class="mtile t-${tone}" title="Lessons locked by teacher">${esc(e.ex)}</span>`;
   }
   const name = e.en || e.vi || '';
   return `<button type="button" class="mtile mtile-btn t-${tone}" data-act="open_lesson" data-ex="${esc(e.ex)}" title="Open Lesson Ex ${esc(e.ex)} · ${esc(name)}">${esc(e.ex)}</button>`;
@@ -7020,26 +7573,46 @@ function renderLessonTileBtn(st, e, lockHidden = true) {
 // =====================================================================
 function renderHs() {
   const st = stu(ui.acc.hs), lv = liveOf(st.id), nx = nextSess(st), hw = S.hw[st.id], hwr = S.hwRes[st.id], T = tName(st.teacher);
+  const acc = typeof stuAccess === 'function' ? stuAccess(st.id) : { screenLock: false, lockMsg: '', openRoute: true, openPractice: true, openTheory: true, openHints: true, openAnswers: true, openBrowser: true, roleSwitch: true };
+  if (acc.screenLock) {
+    const customMsg = (acc.lockMsg || '').trim() || 'Please focus on the main board. Your screen will unlock automatically when your teacher resumes.';
+    return `<div class="portal-wrap ${ui.big ? '' : 'phone-mode'}">
+      <div class="hs-lock-screen">
+        <div class="hs-lock-ico">🔒</div>
+        <h2>Screen Paused by ${esc(T)}</h2>
+        <p class="small mute" style="max-width:460px;margin:8px auto 14px">${esc(customMsg)}</p>
+        <span class="chip b">Waiting for teacher to unlock...</span>
+      </div>
+    </div>`;
+  }
+
   const doneN = exReadyCount(st), plan = nx ? sessionPlan(st, nx.key) : [];
   const planExs = [...new Set(plan.map((x) => x.ex))];
   const rem = nx ? (S.remind || {})[nx.key] : '';
-  const locked = !!(S.routeLock || {})[st.id];
   const visibleUnits = ui.hsAllUnits ? CUR : CUR.slice(0, 5);
 
   const head = `<div class="ws-head">
-    <div><h1>Hi ${esc(st.short)}</h1><p class="ws-sub">${lv ? `Live lesson in progress with ${esc(T)}` : nx ? `Next lesson: ${fd(nx.d)} at ${ft(nx.d)} with ${esc(T)}` : 'Grade 08 Student Portal'}${locked ? ' · 🔒 Focused on next lesson only' : ''}</p></div>
+    <div><h1>Hi ${esc(st.short)}</h1><p class="ws-sub">${lv ? `Live lesson in progress with ${esc(T)}` : nx ? `Next lesson: ${fd(nx.d)} at ${ft(nx.d)} with ${esc(T)}` : 'Grade 08 Student Portal'}${!acc.openRoute ? ' · 🔒 Focus mode: Live & Homework only' : ''}</p></div>
     <button class="btn sm" data-act="size">${ui.big ? '🖥 Wide Screen' : '📱 Mobile Layout'}</button>
   </div>`;
 
   const hero = lv ? renderStudentLiveCard(st, false)
+    : !acc.openRoute ? `<div class="hero-card">
+      <div class="sb-kicker">FOCUS MODE ACTIVE</div>
+      <h2 style="font-size:21px;margin:4px 0">Waiting for ${esc(T)} to Start Live Session</h2>
+      <div class="small mute">${nx ? `Next lesson: ${fd(nx.d)} · ${ft(nx.d)}` : 'Only Live Class and assigned Homework are currently unlocked.'}</div>
+      ${rem ? `<div class="banner b" style="margin-top:12px">📌 <b>Note from ${esc(T)}:</b> ${esc(rem)}</div>` : ''}
+    </div>`
     : nx ? `<div class="hero-card">
       <div class="sb-kicker">NEXT LESSON</div>
       <h2 style="font-size:22px;margin:4px 0">${fd(nx.d)} · ${ft(nx.d)}</h2>
       <div class="small mute">${esc(T)} · Cambridge Grade 08 (90 mins)</div>
-      ${planExs.length ? `<div class="rowline" style="margin-top:10px;gap:6px">${planExs.map((ex) => `<button type="button" class="chip b chip-btn" data-act="open_lesson" data-ex="${esc(ex)}" title="Open Interactive Lesson Ex ${esc(ex)}">📘 Ex ${esc(ex)} · ${esc(EXM[ex].en || EXM[ex].vi)}</button>`).join('')}</div>` : ''}
+      ${planExs.length ? `<div class="rowline" style="margin-top:10px;gap:6px">${planExs.map((ex) => acc.openTheory
+        ? `<button type="button" class="chip b chip-btn" data-act="open_lesson" data-ex="${esc(ex)}" title="Open Interactive Lesson Ex ${esc(ex)}">📘 Ex ${esc(ex)} · ${esc(EXM[ex].en || EXM[ex].vi)}</button>`
+        : `<span class="chip b">Ex ${esc(ex)} · ${esc(EXM[ex].en || EXM[ex].vi)}</span>`).join('')}</div>` : ''}
       ${rem ? `<div class="banner b" style="margin-top:12px">📌 <b>Note from ${esc(T)}:</b> ${esc(rem)}</div>` : ''}
       <div class="rowline" style="margin-top:12px;gap:8px">
-        ${planExs.length ? `<button class="btn sm pri" data-act="open_lesson" data-ex="${esc(planExs[0])}">📘 Open Lesson Ex ${esc(planExs[0])}</button>` : ''}
+        ${planExs.length && acc.openTheory ? `<button class="btn sm pri" data-act="open_lesson" data-ex="${esc(planExs[0])}">📘 Open Lesson Ex ${esc(planExs[0])}</button>` : ''}
         <button class="btn sm" data-act="absent" data-sid="${st.id}" data-role="hs">Request Absence</button>
       </div>
     </div>` : '';
@@ -7057,26 +7630,26 @@ function renderHs() {
     ${!hw ? '<div class="empty" style="margin-top:10px">No homework assigned.</div>' : `<div class="rowline" style="margin-top:10px"><div class="grow small"><b>${hw.qs.length} Qs</b> · ${hw.exs.map((e) => `Ex ${e}`).join(', ')}</div><button class="btn pri" data-act="hs_hw" data-sid="${st.id}">${hwr ? 'Review' : 'Start Homework'}</button></div>`}
   </div>`;
 
-  const mapCard = `<div class="card stack"><div class="rowline" style="justify-content:space-between"><h3>Grade 08 Progress &amp; Lessons</h3><span class="chip g">${doneN}/61 Mastered</span></div>
+  const mapCard = acc.openRoute && acc.openBrowser ? `<div class="card stack"><div class="rowline" style="justify-content:space-between"><h3>Grade 08 Progress &amp; Lessons</h3><span class="chip g">${doneN}/61 Mastered</span></div>
     <div class="bar lg"><i class="f1" style="width:${pct(doneN, 61)}%"></i></div>
-    <div class="xs mute">Click any exercise below to open its interactive visual lesson and practice.</div>
-    ${visibleUnits.map((u) => `<div><div class="xs mute" style="margin-bottom:4px">Unit ${u.u}. ${esc(u.en || u.vi)}</div><div class="tiles">${u.exs.map((e) => renderLessonTileBtn(st, e, true)).join('')}</div></div>`).join('')}
+    <div class="xs mute">${acc.openTheory ? 'Click any exercise below to open its interactive visual lesson and practice.' : 'Interactive lessons are currently locked by your teacher.'}</div>
+    ${visibleUnits.map((u) => `<div><div class="xs mute" style="margin-bottom:4px">Unit ${u.u}. ${esc(u.en || u.vi)}</div><div class="tiles">${u.exs.map((e) => renderLessonTileBtn(st, e, true, acc.openTheory)).join('')}</div></div>`).join('')}
     <div class="rowline" style="gap:8px;flex-wrap:wrap">
       <button class="btn sm pri" data-act="hs_all_units">${ui.hsAllUnits ? 'Show Fewer Units (1–5)' : 'Browse All 16 Units (61 Lessons)'}</button>
       <button class="btn sm" data-act="hs_rep" data-sid="${st.id}" data-role="hs">View Full Progress Report (16 Units) →</button>
     </div>
-  </div>`;
+  </div>` : '';
 
   const learnedExs = [...new Set(EV.filter((e) => e.sid === st.id && e.e === 'open' && e.ex).map((e) => e.ex).concat(st.last.exs))];
-  const learnedCard = `<div class="card stack"><h3>Recently Studied</h3>
-    ${learnedExs.map((ex) => `<div class="bk-item"><div class="grow small"><b>Ex ${ex} · ${esc(EXM[ex].en || EXM[ex].vi)}</b><div class="xs mute">${esc(exLevelInfo(st, ex).why)}</div></div><button class="btn sm" data-act="open_lesson" data-ex="${ex}">📘 Lesson</button><button class="btn sm" data-act="hs_rev" data-sid="${st.id}" data-ex="${ex}">Revise</button></div>`).join('')}
-  </div>`;
+  const learnedCard = acc.openRoute && (acc.openTheory || acc.openPractice) ? `<div class="card stack"><h3>Recently Studied</h3>
+    ${learnedExs.map((ex) => `<div class="bk-item"><div class="grow small"><b>Ex ${ex} · ${esc(EXM[ex].en || EXM[ex].vi)}</b><div class="xs mute">${esc(exLevelInfo(st, ex).why)}</div></div>${acc.openTheory ? `<button class="btn sm" data-act="open_lesson" data-ex="${ex}">📘 Lesson</button>` : ''}${acc.openPractice ? `<button class="btn sm" data-act="hs_rev" data-sid="${st.id}" data-ex="${ex}">Revise</button>` : ''}</div>`).join('')}
+  </div>` : '';
 
-  const askCard = `<div class="card stack"><h3>Message ${esc(T)}</h3>
+  const askCard = acc.openRoute ? `<div class="card stack"><h3>Message ${esc(T)}</h3>
     <select class="ctl" data-bind="askType"><option>Question help</option><option>Extra practice</option><option>Other</option></select>
     <textarea class="ctl" data-bind="ask" placeholder="Which LB 8 / WB 8 question would you like help with?">${esc(ui.f.ask || '')}</textarea>
     <button class="btn pri" data-act="hs_ask" data-sid="${st.id}">Send Message</button>
-  </div>`;
+  </div>` : '';
 
   return `<div class="portal-wrap ${ui.big ? '' : 'phone-mode'}">${head}<div class="portal-grid"><div class="stack">${hero}${qtCard}${asCard}${hwCard}${mapCard}</div><div class="stack">${learnedCard}${askCard}</div></div></div>`;
 }
@@ -7251,7 +7824,7 @@ function render() {
   else if (ui.role === 'ph') $('#root').innerHTML = renderPh();
   else {
     const ws = ui.ws || 'matrix';
-    const body = ws === 'prep' ? renderWsPrep() : ws === 'btvn' ? renderWsBtvn() : ws === 'report' ? renderWsReport() : renderWsMatrix();
+    const body = ws === 'prep' ? renderWsPrep() : ws === 'btvn' ? renderWsBtvn() : ws === 'report' ? renderWsReport() : ws === 'access' && typeof renderWsAccess === 'function' ? renderWsAccess() : renderWsMatrix();
     $('#root').innerHTML = `<main class="tch-page">${body}</main>`;
   }
   renderModal();
@@ -7368,7 +7941,12 @@ document.addEventListener('click', (e) => {
 
     // Modals & Quick Actions
     case 'qopen': ui.modal = { type: 'q', qid: d.q }; render(); break;
-    case 'open_lesson': closeD(true); ui.modal = { type: 'lesson', ex: d.ex }; render(); break;
+    case 'open_lesson': {
+      if (ui.role === 'hs' && typeof stuAccess === 'function' && !stuAccess(ui.acc.hs).openTheory) {
+        toast('Lessons are locked by your teacher.'); break;
+      }
+      closeD(true); ui.modal = { type: 'lesson', ex: d.ex }; render(); break;
+    }
     case 'open_cal': ui.modal = { type: 'cal' }; render(); break;
     case 'open_inbox': ui.modal = { type: 'inbox' }; render(); break;
     case 'open_quickteach': ui.modal = { type: 'quickteach' }; render(); break;
@@ -7720,9 +8298,40 @@ document.addEventListener('click', (e) => {
     case 'hs_hw': openD(hwDrawerG8(d.sid)); break;
     case 'hs_qt': openD(qtDrawerG8(d.sid)); break;
     case 'hs_as': openD(asDrawerG8(d.sid, d.id)); break;
-    case 'hs_rev': ui.modal = null; render(); openD(revDrawerG8(d.sid, d.ex)); break;
+    case 'hs_rev': {
+      if (ui.role === 'hs' && typeof stuAccess === 'function' && !stuAccess(ui.acc.hs).openPractice) {
+        toast('Free practice is locked by your teacher.'); break;
+      }
+      ui.modal = null; render(); openD(revDrawerG8(d.sid, d.ex)); break;
+    }
     case 'hs_all_units': ui.hsAllUnits = !ui.hsAllUnits; render(); break;
-    case 'hs_rep': openD(studentReportDrawer(d.sid, d.role)); break;
+    case 'hs_rep': {
+      if (ui.role === 'hs' && typeof stuAccess === 'function' && !stuAccess(ui.acc.hs).openBrowser) {
+        toast('Progress report browser is locked by your teacher.'); break;
+      }
+      openD(studentReportDrawer(d.sid, d.role)); break;
+    }
+
+    // Student Access & Screen Lock + Adaptive Follow-up Generator
+    case 'acc_preset': if (typeof applyAccessPreset === 'function') { applyAccessPreset(d.v); render(); toast('Updated student access preset.'); } break;
+    case 'acc_tog': if (typeof applyAccessTarget === 'function') { const id = ui.scope === 'all' ? 'S1' : activeStudent().id; const cur = stuAccess(id); applyAccessTarget({ [d.k]: !cur[d.k] }); render(); } break;
+    case 'acc_lock_now': if (typeof applyAccessTarget === 'function') { const id = ui.scope === 'all' ? 'S1' : activeStudent().id; const cur = stuAccess(id); applyAccessTarget({ screenLock: !cur.screenLock }); render(); toast(!cur.screenLock ? 'Student screen locked.' : 'Student screen unlocked.'); } break;
+    case 'acc_lock_msg': if (typeof applyAccessTarget === 'function') { const inp = document.getElementById('accLockMsgInp'); const msg = inp ? inp.value.trim() : ''; ui.f.lockMsgInput = msg; applyAccessTarget({ lockMsg: msg }); render(); toast('Lock screen message updated.'); } break;
+    case 'acc_apply_all': if (typeof setStuAccess === 'function') { const cur = stuAccess(activeStudent().id); STUDENTS.forEach((s) => setStuAccess(s.id, cur)); save(); render(); toast('Applied permissions to all 3 students.'); } break;
+    case 'acc_units_all': { const openAll = d.v === '1'; EXS.forEach((x) => { if (openAll) delete S.hiddenEx[x.ex]; else S.hiddenEx[x.ex] = true; }); save(); render(); break; }
+    case 'acc_strand_only': { const dom = G8_DOMAINS.find((x) => x.id === d.dom); if (dom) { const uSet = new Set(dom.units); EXS.forEach((x) => { if (uSet.has(x.u)) delete S.hiddenEx[x.ex]; else S.hiddenEx[x.ex] = true; }); save(); render(); } break; }
+    case 'acc_unit_tog': { const u = CUR.find((x) => x.u === Number(d.u)); if (u) { const anyOpen = u.exs.some((e) => !S.hiddenEx[e.ex]); u.exs.forEach((e) => { if (anyOpen) S.hiddenEx[e.ex] = true; else delete S.hiddenEx[e.ex]; }); save(); render(); } break; }
+    case 'acc_unit_set': { const u = CUR.find((x) => x.u === Number(d.u)); const openU = d.v === '1'; if (u) { u.exs.forEach((e) => { if (openU) delete S.hiddenEx[e.ex]; else S.hiddenEx[e.ex] = true; }); save(); render(); } break; }
+    case 'acc_ex_tog': { if (S.hiddenEx[d.ex]) delete S.hiddenEx[d.ex]; else S.hiddenEx[d.ex] = true; save(); render(); break; }
+    case 'live_open_access': ui.modal = { type: 'access' }; render(); break;
+    case 'acc_open_full': ui.modal = null; ui.focus = null; ui.ws = 'access'; render(); break;
+    case 'open_gen': if (typeof openGenModal === 'function') openGenModal({ ex: d.ex }); break;
+    case 'open_gen_unit': if (typeof openGenModal === 'function') openGenModal({ unit: d.u }); break;
+    case 'gen_stu': if (ui.modal && ui.modal.type === 'gen' && typeof refreshGenPreview === 'function') { ui.modal.sid = d.sid; refreshGenPreview(); } break;
+    case 'gen_mode': if (ui.modal && ui.modal.type === 'gen' && typeof refreshGenPreview === 'function') { ui.modal.mode = d.v; refreshGenPreview(); } break;
+    case 'gen_count': if (ui.modal && ui.modal.type === 'gen' && typeof refreshGenPreview === 'function') { ui.modal.count = Number(d.v) || 3; refreshGenPreview(); } break;
+    case 'gen_reroll': if (ui.modal && ui.modal.type === 'gen' && typeof refreshGenPreview === 'function') { ui.modal.seed = (ui.modal.seed || 11) + 29; refreshGenPreview(); } break;
+    case 'gen_commit': if (typeof commitGeneratedBatch === 'function') commitGeneratedBatch(d.target || 'assign'); break;
     case 'absent': openD(absentDrawer(d.sid, d.role)); break;
     case 'absPick': ui.f.absKey = el.value; paintD(); break;
     case 'absSend': {
@@ -7746,7 +8355,12 @@ document.addEventListener('click', (e) => {
       S.req.unshift({ id: 'r' + (++S.seq), to: 'gv:' + std.teacher, type: ui.f.askType || 'Question help', from: std.name, sid: d.sid, at: 'Just now', text: t, status: 'open' });
       ui.f.ask = ''; save(); render(); toast(`Sent to ${tName(std.teacher)}.`); break;
     }
-    case 'hsshow': ui.f['sh_' + d.k] = true; paintD(); renderFocusStage(); if (ui.role === 'hs') render(); break;
+    case 'hsshow': {
+      if (ui.role === 'hs' && typeof stuAccess === 'function' && !stuAccess(ui.acc.hs).openAnswers) {
+        toast('Official answers are locked by your teacher.'); break;
+      }
+      ui.f['sh_' + d.k] = true; paintD(); renderFocusStage(); if (ui.role === 'hs') render(); break;
+    }
     case 'hssub': {
       const targetSid = (d.k && d.k.includes('@') && !d.k.includes('#') ? d.k.split('@')[0] : null) || stu(ui.acc.hs).id;
       const q = QM[d.q], fk = `hs_${d.src}_${d.q}`, ans = ui.f[fk] || '', ok = q && checkAns(ans, q.keys);
@@ -8170,7 +8784,7 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('resize', () => requestAnimationFrame(drawMatchLines));
 window.addEventListener('storage', (e) => {
   if (!e || !e.key) return;
-  if (e.key === KEY) S = loadS();
+  if (e.key === KEY) { S = loadS(); if (typeof hydrateCustomQs === 'function') hydrateCustomQs(); }
   else if (e.key === EVKEY) EV = loadEV();
   else if (e.key === MATCHKEY) ui.matchState = loadMatchState();
   else if (e.key === WBKEY) { if (ui.wb) ui.wb.strokes = loadWbStrokes(); }
@@ -8576,6 +9190,7 @@ function renderLppBar(st, key, ctx) {
       <button class="lpp-icon-btn warn" data-act="lpp_chap" title="Quick-insert topic during lesson">⚡ Teach More</button>
       <button class="lpp-icon-btn ${ui.wb && ui.wb.over ? 'on' : ''}" data-act="wb_over" title="Annotate directly on the question">✍️ Annotate</button>
       <button class="lpp-icon-btn ${ui.ov.proj ? 'on' : ''}" data-act="g8proj" title="Projector Mode (hide teacher notes & answers, key P)">${ui.ov.proj ? '✓ Projected' : '🖥 Project'}</button>
+      ${(() => { const sid = (ui.ov && ui.ov.sid) || 'S1'; const acc = typeof stuAccess === 'function' ? stuAccess(sid) : null; const cnt = typeof accessLockedCount === 'function' ? accessLockedCount(sid) : 0; return `<button class="lpp-icon-btn ${cnt ? 'is-lock' : ''}" data-act="live_open_access" title="Student Screen Lock & Feature Access">${acc && acc.screenLock ? '🔒 Screen Locked' : cnt ? `🔒 Access (${cnt})` : '🔓 Access'}</button>`; })()}
       <button class="lpp-icon-btn ${L.dock ? 'on' : ''}" data-act="lpp_dock_tog" title="Toggle Dot-Grid Board & Student Dock">📺 Board</button>
       <button class="lpp-icon-btn is-end" data-act="g8close" title="Exit Live Stage (keeps progress)">✕</button>
     </div>
