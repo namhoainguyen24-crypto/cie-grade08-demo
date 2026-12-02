@@ -1519,6 +1519,25 @@ table.mx tr:last-child td { border-bottom: 0; }
 .hs-lock-ico { font-size: 46px; margin-bottom: 10px; }
 .gen-diag-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12.5px; }
 
+.mm-qdot.is-qlock { background: #f1f5f9 !important; color: #94a3b8 !important; border: 1px dashed #cbd5e1 !important; opacity: .75; font-size: 10.5px; }
+.mm-qdot.is-qlock:disabled { cursor: not-allowed; }
+.mm-pill.is-lock-row { border: 1px dashed #93c5fd; cursor: pointer; font-family: inherit; }
+.mm-pill.is-lock-row:hover { filter: brightness(.95); }
+
+.acc-ex-item { display: flex; align-items: stretch; gap: 4px; }
+.acc-ex-item .acc-ex-pill { flex: 1; min-width: 0; }
+.acc-ex-item.is-partial .acc-ex-pill { border-color: #fde68a; background: #fffbeb; }
+.acc-ex-item.is-partial .acc-ex-state { background: #fef3c7; color: #92400e; }
+.acc-ex-qs-btn { padding: 0 9px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.acc-ex-qs-btn:hover, .acc-ex-qs-btn.on { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.acc-q-tray { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #cbd5e1; }
+.acc-q-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.acc-q-pill { min-width: 34px; height: 28px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 110ms var(--ease); }
+.acc-q-pill.is-open { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+.acc-q-pill.is-open:hover { background: #dcfce7; }
+.acc-q-pill.is-locked { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; }
+
+
 
 
 
@@ -2814,7 +2833,7 @@ function defState() {
   return {
     v: 2, q, lvl, done, plans: {}, rv: {}, hw, hwRes, hwDraft: {}, hwPins: {},
     fixSkip: {}, fixOrd: {}, qt: {}, as: {}, msgs, remind: {}, abs, sesDone: {}, sum: {}, extraHrs: {}, seq: 3,
-    hiddenEx: {}, routeLock: {}, stuAccess: {}, customQs: {}, repNote: {}, qErr: {}, sesNotes: {},
+    hiddenEx: {}, hiddenExStu: {}, hiddenQStu: {}, routeLock: {}, stuAccess: {}, customQs: {}, repNote: {}, qErr: {}, sesNotes: {},
     req: [
       { id: 'r1', to: 'gv:nam', type: 'Progress inquiry', from: 'Minh’s Parents', sid: 'S1', at: '28/10 · 20:15', text: 'Hi Mr. Nam, Minh has an Algebra Unit 2 test at school next week — could we review expanding brackets and solving equations in the next session?', status: 'open' },
       { id: 'r2', to: 'gv:nam', type: 'Extra practice', from: 'Chi Nguyen', sid: 'S2', at: '29/10 · 09:40', text: 'Could I have extra 2023–2024 Progression questions on Parallel Lines & Exterior Angles, please?', status: 'open' },
@@ -2827,6 +2846,8 @@ function loadS() {
     const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (raw && raw.v === 2) {
       raw.hiddenEx = raw.hiddenEx || {};
+      raw.hiddenExStu = raw.hiddenExStu || {};
+      raw.hiddenQStu = raw.hiddenQStu || {};
       raw.routeLock = raw.routeLock || {};
       raw.stuAccess = raw.stuAccess || {};
       raw.customQs = raw.customQs || {};
@@ -2909,7 +2930,10 @@ const ui = {
   ws: 'matrix',       // 'matrix' | 'prep' | 'btvn' | 'report'
   matSub: 'grid',     // 'grid' | 'papers'
   scope: 'S1',        // 'all' | 'S1' | 'S2' | 'S3'
-  fMat: { dom: 'all', unit: 0, onlyGap: false, onlyHid: false, showAi: false, q: '', exp: {} },
+  fMat: { dom: 'all', unit: 0, onlyGap: false, onlyHid: false, showAi: false, lockMode: false, q: '', exp: {} },
+  hsTab: 'home',
+  hsMat: { dom: 'all', unit: 0, q: '', exp: {} },
+  accExpEx: null,
   fPrep: { dom: 'all', unit: 0, mode: 'all', q: '' },
   btvnForm: { sid: 'S1', title: 'WB 8 · Homework Practice', due: '2026-11-02', lockAns: true, unit: 2, ex: '2.3', src: 'wb', lv: 0, qs: [] },
   repSub: 'stu',      // 'stu' | 'class'
@@ -3998,6 +4022,8 @@ function _applyRemoteSlice(slice, parsed) {
     case 'state':
       if (!parsed || typeof parsed !== 'object' || parsed.v !== 2) return false;
       parsed.hiddenEx = parsed.hiddenEx || {};
+      parsed.hiddenExStu = parsed.hiddenExStu || {};
+      parsed.hiddenQStu = parsed.hiddenQStu || {};
       parsed.routeLock = parsed.routeLock || {};
       parsed.stuAccess = parsed.stuAccess || {};
       parsed.customQs = parsed.customQs || {};
@@ -6285,6 +6311,9 @@ function renderWsBtvn() {
 // FOCUS STAGE · LIVE TEACHING & POST-SESSION SUMMARY
 // =====================================================================
 function renderStudentCard(q, ctx) {
+  if (ui.role === 'hs' && typeof isQHiddenFor === 'function' && isQHiddenFor(ui.acc.hs, q.id)) {
+    return `<div class="card" style="padding:12px 14px;background:#f8fafc;border-style:dashed"><div class="rowline"><span class="chip">🔒 Locked</span><b class="small mute">${esc(cleanQTitle(q))}</b><span class="xs mute">— Locked by your teacher</span></div></div>`;
+  }
   const atts = EV.filter((e) => e.e === 'att' && e.q === q.id && e.k === ctx.k && e.src === ctx.src);
   const a = atts[atts.length - 1];
   const fk = `hs_${ctx.src}_${q.id}`, shown = ui.f['sh_' + fk];
@@ -6719,14 +6748,16 @@ function renderWsMatrix() {
   const qStr = (F.q || '').trim().toLowerCase();
   const matchSearch = (e) => !qStr || (`Ex ${e.ex} ${e.vi} ${e.en} ${e.uVi} ${e.s8.join(' ')} ${e.kt.join(' ')}`).toLowerCase().includes(qStr);
   const gapCnt = EXS.filter((e) => exHasGap(scope, e.ex)).length;
-  const hidCnt = EXS.filter((e) => !!(S.hiddenEx || {})[e.ex]).length;
+  const exHid = (ex) => typeof isExHiddenFor === 'function' ? isExHiddenFor(scope, ex) : !!(S.hiddenEx || {})[ex];
+  const hidCnt = EXS.filter((e) => exHid(e.ex)).length;
   const visCnt = EXS.length - hidCnt;
+  const scopeLbl = scope === 'all' ? 'Class' : esc(stu(scope).short);
 
   const shown = EXS.filter((e) => {
     if (F.dom !== 'all' && domainOfUnit(e.u).id !== F.dom) return false;
     if (F.unit && e.u !== F.unit) return false;
     if (F.onlyGap && !exHasGap(scope, e.ex)) return false;
-    if (F.onlyHid && !(S.hiddenEx || {})[e.ex]) return false;
+    if (F.onlyHid && !exHid(e.ex)) return false;
     return matchSearch(e);
   });
 
@@ -6740,6 +6771,7 @@ function renderWsMatrix() {
       <button class="f-pill" data-act="mat_visall" data-v="1">👁 Show All</button>
       <button class="f-pill" data-act="mat_visall" data-v="0">🔒 Hide All</button>
       <button class="f-pill ${F.showAi ? 'ai-on' : ''}" data-act="mat_ai">🤖 Extra Practice: ${F.showAi ? 'Shown' : 'Hidden'}</button>
+      <button class="f-pill ${F.lockMode ? 'warn on' : ''}" data-act="mat_lockmode" title="Click individual question pills or row labels to lock/unlock them for ${scopeLbl}">${F.lockMode ? `🔒 Lock/Unlock Qs (${scopeLbl}): ON` : '🔓 Lock Individual Qs'}</button>
     </div>
     <div class="rowline">
       <select class="f-select" data-act="mat_unit_sel" aria-label="Filter Unit">
@@ -6762,12 +6794,17 @@ function renderWsMatrix() {
     const expK = `${ex}|${srcKey}`, expanded = !!(F.exp && F.exp[expK]);
     const showList = expanded ? qs : qs.slice(0, 4);
     const rest = qs.length - showList.length;
+    const rowPill = F.lockMode
+      ? `<button type="button" class="mm-pill p${pCls} is-lock-row" data-act="mat_row_lock" data-ex="${ex}" data-src="${srcKey}" title="Click to lock/unlock all ${esc(lbl)} questions"><i></i>${esc(lbl)} (${qs.length})</button>`
+      : `<span class="mm-pill p${pCls}"><i></i>${esc(lbl)} (${qs.length})</span>`;
     return `<div class="mm-row">
-      <span class="mm-pill p${pCls}"><i></i>${esc(lbl)} (${qs.length})</span>
+      ${rowPill}
       <div class="mm-dots">
         ${showList.map((q, idx) => {
           const stCls = qStatusDot(scope, q);
-          return `<button class="mm-qdot ${stCls ? 'is-' + stCls : ''}" data-act="qopen" data-q="${q.id}" title="${esc(cleanQTitle(q))}">${q.qn || (idx + 1)}</button>`;
+          const qLocked = typeof isQHiddenFor === 'function' ? isQHiddenFor(scope, q.id) : false;
+          const tip = F.lockMode ? `${cleanQTitle(q)} — click to ${qLocked ? 'unlock' : 'lock'}` : `${cleanQTitle(q)} (right-click to ${qLocked ? 'unlock' : 'lock'})`;
+          return `<button class="mm-qdot ${stCls ? 'is-' + stCls : ''} ${qLocked ? 'is-qlock' : ''}" data-act="${F.lockMode ? 'q_tog_lock' : 'qopen'}" data-q="${q.id}" title="${esc(tip)}">${qLocked ? '🔒' : ''}${q.qn || (idx + 1)}</button>`;
         }).join('')}
         ${rest > 0 ? `<button class="mm-qdot mm-more" data-act="matexp" data-k="${expK}" title="Show all ${qs.length} questions">+${rest}</button>`
           : expanded && qs.length > 4 ? `<button class="mm-qdot mm-more" data-act="matexp" data-k="${expK}">−</button>` : ''}
@@ -6779,7 +6816,9 @@ function renderWsMatrix() {
   const grid = `<div class="mm-grid">
     ${shown.map((e) => {
       const b = BANK[e.ex] || { lb: [], wb: [], prog: [], ai: [] };
-      const hid = !!(S.hiddenEx || {})[e.ex];
+      const hid = exHid(e.ex);
+      const qc = typeof exQCountsFor === 'function' ? exQCountsFor(scope, e.ex) : { total: 0, open: 0, locked: 0 };
+      const partial = !hid && qc.locked > 0;
       const gap = exHasGap(scope, e.ex);
       const taught = EV.some((ev) => ev.ex === e.ex && (scope === 'all' || ev.sid === scope))
         || (scope !== 'all' ? (stu(scope).last.exs || []).includes(e.ex) : STUDENTS.some((s) => (s.last.exs || []).includes(e.ex)));
@@ -6796,7 +6835,7 @@ function renderWsMatrix() {
               <button class="mm-qdot mm-les" style="width:auto;padding:0 7px;height:20px" data-act="open_lesson" data-ex="${e.ex}" title="Open LB 8 Worked Example">📘 ${lesN || 1}</button>
             </div>
           </div>
-          <button class="vis-chip ${hid ? 'off' : ''}" data-act="mat_vis" data-ex="${e.ex}">${hid ? '🔒 Hidden' : '👁 Visible'}</button>
+          <button class="vis-chip ${hid ? 'off' : ''}" data-act="mat_vis" data-ex="${e.ex}">${hid ? '🔒 Hidden' : partial ? `👁 ${qc.open}/${qc.total}` : '👁 Visible'}</button>
         </div>
         <div class="mm-rows">
           ${dotsRow(e.ex, 'lb', 'LB 8', 0, b.lb || [])}
@@ -6883,11 +6922,14 @@ function renderModalHtml() {
     const q = QM[m.qid];
     if (!q) return '';
     const exObj = EXM[q.ex] || {};
+    const qLocked = typeof isQHiddenFor === 'function' ? isQHiddenFor(ui.scope, q.id) : false;
+    const scopeLbl = ui.scope === 'all' ? 'Class' : esc(stu(ui.scope).short);
     return `<div class="qmodal" role="dialog" aria-modal="true">
       <div class="qm-hd">
         <b>${esc(cleanQTitle(q))}</b>
         <span class="chip b">${LV4[Math.min(3, q.lv || 1)]}${q.mk ? ` · ${q.mk} pts` : ''}</span>
         <span class="grow"></span>
+        <button class="btn sm ${qLocked ? '' : 'pri'}" data-act="q_tog_lock" data-q="${q.id}" title="Lock or unlock this question for ${scopeLbl}">${qLocked ? `🔒 Locked (${scopeLbl})` : `🔓 Unlocked (${scopeLbl})`}</button>
         <button class="btn sm pri" data-act="qteach" data-q="${q.id}">⚡ Present Live</button>
         <button class="btn sm" data-act="q_to_prep" data-q="${q.id}">+ Add to Lesson Plan</button>
         <button class="btn sm" data-act="q_to_btvn" data-q="${q.id}">+ Add to Homework</button>
@@ -7075,6 +7117,123 @@ function applyAccessTarget(patch) {
   save();
 }
 
+function allQsOfEx(ex) {
+  const b = BANK[ex] || {};
+  return (b.lb || []).concat(b.wb || [], b.prog || [], b.ai || []);
+}
+
+function isExHiddenFor(scope, ex) {
+  const globalHid = !!(S.hiddenEx && S.hiddenEx[ex]);
+  if (scope === 'all') {
+    return STUDENTS.every((s) => !!((S.hiddenExStu && S.hiddenExStu[s.id] && S.hiddenExStu[s.id][ex]) || globalHid));
+  }
+  const sid = scope || 'S1';
+  return !!(globalHid || (S.hiddenExStu && S.hiddenExStu[sid] && S.hiddenExStu[sid][ex]));
+}
+
+function setExHiddenFor(scope, ex, hidden) {
+  S.hiddenEx = S.hiddenEx || {};
+  S.hiddenExStu = S.hiddenExStu || {};
+  if (scope === 'all') {
+    if (hidden) S.hiddenEx[ex] = true;
+    else delete S.hiddenEx[ex];
+    STUDENTS.forEach((s) => {
+      S.hiddenExStu[s.id] = S.hiddenExStu[s.id] || {};
+      if (hidden) S.hiddenExStu[s.id][ex] = true;
+      else delete S.hiddenExStu[s.id][ex];
+    });
+    return;
+  }
+  const sid = scope || 'S1';
+  if (!hidden && S.hiddenEx[ex]) {
+    STUDENTS.forEach((s) => {
+      if (s.id !== sid) {
+        S.hiddenExStu[s.id] = S.hiddenExStu[s.id] || {};
+        S.hiddenExStu[s.id][ex] = true;
+      }
+    });
+    delete S.hiddenEx[ex];
+  }
+  S.hiddenExStu[sid] = S.hiddenExStu[sid] || {};
+  if (hidden) S.hiddenExStu[sid][ex] = true;
+  else delete S.hiddenExStu[sid][ex];
+}
+
+function isQHiddenFor(scope, qid) {
+  const q = QM[qid];
+  if (!q) return false;
+  if (scope === 'all') return STUDENTS.every((s) => isQHiddenFor(s.id, qid));
+  const sid = scope || 'S1';
+  if (isExHiddenFor(sid, q.ex)) return true;
+  return !!(S.hiddenQStu && S.hiddenQStu[sid] && S.hiddenQStu[sid][qid]);
+}
+
+function exQCountsFor(scope, ex) {
+  const all = allQsOfEx(ex);
+  let locked = 0;
+  all.forEach((q) => { if (isQHiddenFor(scope, q.id)) locked += 1; });
+  return { total: all.length, open: all.length - locked, locked };
+}
+
+function toggleQLockFor(scope, qid) {
+  const q = QM[qid];
+  if (!q) return;
+  const shouldLock = !isQHiddenFor(scope, qid);
+  const targets = scope === 'all' ? STUDENTS.map((s) => s.id) : [scope || 'S1'];
+  S.hiddenQStu = S.hiddenQStu || {};
+  targets.forEach((sid) => {
+    S.hiddenQStu[sid] = S.hiddenQStu[sid] || {};
+    if (!shouldLock && isExHiddenFor(sid, q.ex)) {
+      setExHiddenFor(sid, q.ex, false);
+      allQsOfEx(q.ex).forEach((x) => {
+        if (x.id !== qid) S.hiddenQStu[sid][x.id] = true;
+        else delete S.hiddenQStu[sid][qid];
+      });
+    } else if (shouldLock) {
+      S.hiddenQStu[sid][qid] = true;
+    } else {
+      delete S.hiddenQStu[sid][qid];
+    }
+  });
+  save();
+}
+
+function setExQLocksFor(scope, ex, unlockAll) {
+  const targets = scope === 'all' ? STUDENTS.map((s) => s.id) : [scope || 'S1'];
+  S.hiddenQStu = S.hiddenQStu || {};
+  targets.forEach((sid) => {
+    setExHiddenFor(sid, ex, false);
+    S.hiddenQStu[sid] = S.hiddenQStu[sid] || {};
+    allQsOfEx(ex).forEach((q) => {
+      if (unlockAll) delete S.hiddenQStu[sid][q.id];
+      else S.hiddenQStu[sid][q.id] = true;
+    });
+  });
+  save();
+}
+
+function toggleRowQLocksFor(scope, ex, qs) {
+  if (!qs || !qs.length) return;
+  const allLocked = qs.every((q) => isQHiddenFor(scope, q.id));
+  const rowIds = new Set(qs.map((q) => q.id));
+  const targets = scope === 'all' ? STUDENTS.map((s) => s.id) : [scope || 'S1'];
+  S.hiddenQStu = S.hiddenQStu || {};
+  targets.forEach((sid) => {
+    S.hiddenQStu[sid] = S.hiddenQStu[sid] || {};
+    if (allLocked && isExHiddenFor(sid, ex)) {
+      setExHiddenFor(sid, ex, false);
+      allQsOfEx(ex).forEach((x) => {
+        if (!rowIds.has(x.id)) S.hiddenQStu[sid][x.id] = true;
+      });
+    }
+    qs.forEach((q) => {
+      if (allLocked) delete S.hiddenQStu[sid][q.id];
+      else S.hiddenQStu[sid][q.id] = true;
+    });
+  });
+  save();
+}
+
 function applyAccessPreset(preset) {
   const presets = {
     exam: {
@@ -7095,7 +7254,14 @@ function applyAccessPreset(preset) {
   };
   const cfg = presets[preset];
   if (!cfg) return;
-  if (preset === 'self') S.hiddenEx = {};
+  if (preset === 'self') {
+    const ids = ui.scope === 'all' ? STUDENTS.map((s) => s.id) : [activeStudent().id];
+    S.hiddenExStu = S.hiddenExStu || {};
+    S.hiddenQStu = S.hiddenQStu || {};
+    if (ui.scope === 'all') S.hiddenEx = {};
+    else EXS.forEach((x) => setExHiddenFor(ids[0], x.ex, false));
+    ids.forEach((id) => { S.hiddenExStu[id] = {}; S.hiddenQStu[id] = {}; });
+  }
   applyAccessTarget(cfg);
 }
 
@@ -7165,22 +7331,55 @@ function renderAccessModalHtml() {
   </div>`;
 }
 
+function renderAccessQTray(scope, ex) {
+  const b = BANK[ex] || {};
+  const qc = exQCountsFor(scope, ex);
+  const sources = [
+    ['LB 8', b.lb || []],
+    ['WB 8', b.wb || []],
+    ['Progression', b.prog || []],
+    ['Generated', b.ai || []],
+  ].filter(([, list]) => list.length > 0);
+  const title = (EXM[ex] && (EXM[ex].en || EXM[ex].vi)) || '';
+  return `<div class="acc-q-tray">
+    <div class="rowline" style="justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+      <b class="small">Ex ${esc(ex)} &middot; ${esc(title)} <span class="xs mute">(${qc.open}/${qc.total} questions unlocked)</span></b>
+      <div class="rowline" style="gap:6px">
+        <button type="button" class="btn sm" data-act="acc_ex_qall" data-ex="${esc(ex)}" data-v="1">✓ Unlock all Qs</button>
+        <button type="button" class="btn sm" data-act="acc_ex_qall" data-ex="${esc(ex)}" data-v="0">🔒 Lock all Qs</button>
+        <button type="button" class="btn sm ghost" data-act="acc_ex_expand" data-ex="${esc(ex)}">✕</button>
+      </div>
+    </div>
+    <div class="stack" style="gap:6px">
+      ${sources.map(([lbl, qs]) => `<div class="acc-q-row">
+        <span class="xs mute" style="min-width:86px;font-weight:700">${esc(lbl)} (${qs.length})</span>
+        <div class="tiles">
+          ${qs.map((q, idx) => {
+            const locked = isQHiddenFor(scope, q.id);
+            return `<button type="button" class="acc-q-pill ${locked ? 'is-locked' : 'is-open'}" data-act="q_tog_lock" data-q="${esc(q.id)}" title="${esc(cleanQTitle(q))} — click to ${locked ? 'unlock' : 'lock'}">${locked ? '🔒 ' : ''}${esc(q.qn || (idx + 1))}</button>`;
+          }).join('')}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
 function renderWsAccess() {
   const st = activeStudent();
-  const scopeId = ui.scope === 'all' ? 'S1' : st.id;
+  const scope = ui.scope;
+  const scopeId = scope === 'all' ? 'S1' : st.id;
   const acc = stuAccess(scopeId);
-  const hidMap = S.hiddenEx || {};
-  const visUnits = CUR.filter((u) => u.exs.some((e) => !hidMap[e.ex])).length;
-  const visExs = EXS.filter((e) => !hidMap[e.ex]).length;
-  const scopeLbl = ui.scope === 'all' ? 'All Class (3 Students)' : `${st.name} (${st.short})`;
+  const visUnits = CUR.filter((u) => u.exs.some((e) => !isExHiddenFor(scope, e.ex))).length;
+  const visExs = EXS.filter((e) => !isExHiddenFor(scope, e.ex)).length;
+  const scopeLbl = scope === 'all' ? 'All Class (3 Students)' : `${st.name} (${st.short})`;
 
   const head = `<div class="ws-head">
     <div>
       <h1>🔓 Student Access &amp; Screen Lock</h1>
-      <p class="ws-sub">Control live screen pause, feature permissions for <b>${esc(scopeLbl)}</b>, and choose which Grade 08 units &amp; exercises students can access (${visExs}/61 unlocked).</p>
+      <p class="ws-sub">Control live screen pause, feature permissions for <b>${esc(scopeLbl)}</b>, and lock/unlock units, exercises, or individual questions (${visExs}/61 exercises open).</p>
     </div>
     <div class="rowline" style="gap:8px;flex-wrap:wrap">
-      ${ui.scope !== 'all' ? `<button class="btn sm" data-act="acc_apply_all" title="Copy ${esc(st.short)}'s permissions to all 3 students">👥 Apply to All 3 Students</button>` : ''}
+      ${scope !== 'all' ? `<button class="btn sm" data-act="acc_apply_all" title="Copy ${esc(st.short)}'s permissions to all 3 students">👥 Apply to All 3 Students</button>` : ''}
       <button class="btn sm ${acc.screenLock ? 'pri' : ''}" data-act="acc_lock_now" style="${acc.screenLock ? 'background:#dc2626;border-color:#dc2626' : ''}">${acc.screenLock ? '🔓 Unlock Screen' : '🔒 Lock Student Screen'}</button>
     </div>
   </div>`;
@@ -7190,7 +7389,7 @@ function renderWsAccess() {
   const strandBtn = (d) => {
     const inDom = new Set(d.units);
     const matchesOnly = CUR.every((u) => {
-      const openAny = u.exs.some((e) => !hidMap[e.ex]);
+      const openAny = u.exs.some((e) => !isExHiddenFor(scope, e.ex));
       return inDom.has(u.u) ? openAny : !openAny;
     });
     return `<button class="f-pill ${matchesOnly ? 'on' : ''}" data-act="acc_strand_only" data-dom="${d.id}">Only ${esc(d.name)} (${d.units.length} units)</button>`;
@@ -7198,7 +7397,7 @@ function renderWsAccess() {
 
   const step2Bar = `<div class="acc-step2-hd">
     <div class="rowline" style="gap:8px;flex-wrap:wrap">
-      <b style="font-size:14.5px">Step 2: Choose Unlocked Units &amp; Exercises (${CUR.length} Units &middot; ${visUnits}/${CUR.length} active)</b>
+      <b style="font-size:14.5px">Step 2: Choose Unlocked Units, Exercises &amp; Questions (${CUR.length} Units &middot; ${visUnits}/${CUR.length} active)</b>
       <button class="f-pill ${visExs === EXS.length ? 'on' : ''}" data-act="acc_units_all" data-v="1">✓ Unlock All 16 Units</button>
       <button class="f-pill ${visExs === 0 ? 'on' : ''}" data-act="acc_units_all" data-v="0">🔒 Lock All Units</button>
     </div>
@@ -7208,9 +7407,10 @@ function renderWsAccess() {
   </div>`;
 
   const unitCards = CUR.map((u) => {
-    const openCnt = u.exs.filter((e) => !hidMap[e.ex]).length;
+    const openCnt = u.exs.filter((e) => !isExHiddenFor(scope, e.ex)).length;
     const unitOn = openCnt > 0;
     const uCode = 'U' + String(u.u).padStart(2, '0');
+    const expInUnit = u.exs.find((e) => e.ex === ui.accExpEx);
     return `<article class="acc-unit-card ${unitOn ? '' : 'is-locked'}">
       <div class="acc-unit-hd">
         <button type="button" class="acc-sw ${unitOn ? 'on' : ''}" role="switch" aria-checked="${unitOn ? 'true' : 'false'}" data-act="acc_unit_tog" data-u="${u.u}" title="Toggle Unit ${u.u}"></button>
@@ -7224,14 +7424,22 @@ function renderWsAccess() {
       </div>
       <div class="acc-ex-grid">
         ${u.exs.map((e) => {
-          const isOpen = !hidMap[e.ex];
-          return `<button type="button" class="acc-ex-pill ${isOpen ? 'is-open' : 'is-locked'}" data-act="acc_ex_tog" data-ex="${esc(e.ex)}" title="Click to ${isOpen ? 'lock' : 'unlock'} Ex ${esc(e.ex)}">
-            <span class="acc-ex-code">${esc(e.ex)}</span>
-            <span class="acc-ex-name">${esc(e.en || e.vi)}</span>
-            <span class="acc-ex-state">${isOpen ? 'Unlocked' : 'Locked'}</span>
-          </button>`;
+          const isOpen = !isExHiddenFor(scope, e.ex);
+          const qc = exQCountsFor(scope, e.ex);
+          const partial = isOpen && qc.locked > 0;
+          const isExp = ui.accExpEx === e.ex;
+          const stateLbl = !isOpen ? 'Locked' : partial ? `${qc.open}/${qc.total}` : 'Unlocked';
+          return `<div class="acc-ex-item ${isOpen ? 'is-open' : 'is-locked'} ${partial ? 'is-partial' : ''}">
+            <button type="button" class="acc-ex-pill ${isOpen ? 'is-open' : 'is-locked'}" data-act="acc_ex_tog" data-ex="${esc(e.ex)}" title="Click to ${isOpen ? 'lock' : 'unlock'} Ex ${esc(e.ex)}">
+              <span class="acc-ex-code">${esc(e.ex)}</span>
+              <span class="acc-ex-name">${esc(e.en || e.vi)}</span>
+              <span class="acc-ex-state">${stateLbl}</span>
+            </button>
+            <button type="button" class="acc-ex-qs-btn ${isExp ? 'on' : ''}" data-act="acc_ex_expand" data-ex="${esc(e.ex)}" title="Lock/unlock individual questions in Ex ${esc(e.ex)}">Qs ${qc.open}/${qc.total} ▾</button>
+          </div>`;
         }).join('')}
       </div>
+      ${expInUnit ? renderAccessQTray(scope, expInUnit.ex) : ''}
     </article>`;
   }).join('');
 
@@ -7556,7 +7764,7 @@ function renderTop() {
 }
 
 function renderLessonTileBtn(st, e, lockHidden = true, allowOpen = true) {
-  const locked = lockHidden && !!(S.hiddenEx || {})[e.ex];
+  const locked = lockHidden && (typeof isExHiddenFor === 'function' ? isExHiddenFor(st.id, e.ex) : !!(S.hiddenEx || {})[e.ex]);
   const tone = LVL[exLevel(st, e.ex)][1];
   if (locked) {
     return `<button type="button" class="mtile mtile-btn t-${tone}" disabled title="Locked by teacher">🔒 ${esc(e.ex)}</button>`;
@@ -7566,6 +7774,90 @@ function renderLessonTileBtn(st, e, lockHidden = true, allowOpen = true) {
   }
   const name = e.en || e.vi || '';
   return `<button type="button" class="mtile mtile-btn t-${tone}" data-act="open_lesson" data-ex="${esc(e.ex)}" title="Open Lesson Ex ${esc(e.ex)} · ${esc(name)}">${esc(e.ex)}</button>`;
+}
+
+function renderHsBank(st, acc) {
+  const F = ui.hsMat || (ui.hsMat = { dom: 'all', unit: 0, q: '', exp: {} });
+  const qStr = (F.q || '').trim().toLowerCase();
+  const matchSearch = (e) => !qStr || (`Ex ${e.ex} ${e.vi} ${e.en} ${e.uVi} ${e.s8.join(' ')} ${e.kt.join(' ')}`).toLowerCase().includes(qStr);
+  const exHid = (ex) => typeof isExHiddenFor === 'function' ? isExHiddenFor(st.id, ex) : !!(S.hiddenEx || {})[ex];
+  const qHid = (qid) => typeof isQHiddenFor === 'function' ? isQHiddenFor(st.id, qid) : false;
+  const visCnt = EXS.filter((e) => !exHid(e.ex)).length;
+
+  const shown = EXS.filter((e) => {
+    if (F.dom !== 'all' && domainOfUnit(e.u).id !== F.dom) return false;
+    if (F.unit && e.u !== F.unit) return false;
+    return matchSearch(e);
+  });
+
+  const bar = `<div class="glass-bar">
+    <div class="rowline">
+      <button class="f-pill ${F.dom === 'all' ? 'on' : ''}" data-act="hs_matdom" data-v="all">All (61 Ex)</button>
+      ${G8_DOMAINS.map((d) => `<button class="f-pill ${F.dom === d.id ? 'on' : ''}" data-act="hs_matdom" data-v="${d.id}">${esc(d.name)}</button>`).join('')}
+    </div>
+    <div class="rowline">
+      <select class="f-select" data-act="hs_mat_unit_sel" aria-label="Filter Unit">
+        <option value="0" ${!F.unit ? 'selected' : ''}>All 16 Units</option>
+        ${CUR.map((u) => `<option value="${u.u}" ${F.unit === u.u ? 'selected' : ''}>Unit ${u.u} · ${esc(u.en || u.vi)}</option>`).join('')}
+      </select>
+      <span class="small mute">Unlocked for ${esc(st.short)}: <b style="color:var(--ink)">${visCnt}/61 exercises</b></span>
+      <span class="grow"></span>
+      <input class="f-search" id="hsMatQ" type="search" value="${esc(F.q || '')}" placeholder="Search exercises (e.g. 2.2, brackets)…">
+    </div>
+  </div>`;
+
+  const dotsRow = (ex, srcKey, lbl, pCls, qs) => {
+    if (!qs.length) return '';
+    const expK = `${ex}|${srcKey}`, expanded = !!(F.exp && F.exp[expK]);
+    const showList = expanded ? qs : qs.slice(0, 4);
+    const rest = qs.length - showList.length;
+    return `<div class="mm-row">
+      <span class="mm-pill p${pCls}"><i></i>${esc(lbl)} (${qs.length})</span>
+      <div class="mm-dots">
+        ${showList.map((q, idx) => {
+          const locked = qHid(q.id);
+          if (locked) {
+            return `<button type="button" class="mm-qdot is-qlock" disabled data-q="${esc(q.id)}" title="${esc(cleanQTitle(q))} — Locked by teacher">🔒${q.qn || (idx + 1)}</button>`;
+          }
+          const stCls = qStatusDot(st.id, q);
+          return `<button type="button" class="mm-qdot ${stCls ? 'is-' + stCls : ''}" data-act="hs_qopen" data-q="${esc(q.id)}" title="${esc(cleanQTitle(q))}">${q.qn || (idx + 1)}</button>`;
+        }).join('')}
+        ${rest > 0 ? `<button type="button" class="mm-qdot mm-more" data-act="hs_matexp" data-k="${expK}" title="Show all ${qs.length} questions">+${rest}</button>`
+          : expanded && qs.length > 4 ? `<button type="button" class="mm-qdot mm-more" data-act="hs_matexp" data-k="${expK}">−</button>` : ''}
+      </div>
+    </div>`;
+  };
+
+  const grid = `<div class="mm-grid">
+    ${shown.map((e) => {
+      const b = BANK[e.ex] || { lb: [], wb: [], prog: [], ai: [] };
+      const hid = exHid(e.ex);
+      const qc = typeof exQCountsFor === 'function' ? exQCountsFor(st.id, e.ex) : { total: 0, open: 0, locked: 0 };
+      const allQs = (b.lb || []).concat(b.wb || [], b.prog || [], b.ai || []);
+      const openN = qc.total ? qc.open : allQs.filter((q) => !qHid(q.id)).length;
+      const totN = qc.total || allQs.length;
+      return `<article class="mm-card ${hid ? 'is-hidden' : ''}">
+        <div class="mm-head">
+          <div style="min-width:0">
+            <div class="mm-title">${e.ex} · ${esc(e.en || e.vi)}</div>
+            <div class="mm-sub">
+              <span>${openN}/${totN} unlocked</span>
+              ${!hid && acc.openTheory ? `<button type="button" class="mm-qdot mm-les" style="width:auto;padding:0 7px;height:20px" data-act="open_lesson" data-ex="${esc(e.ex)}" title="Open Lesson Ex ${esc(e.ex)}">📘 Lesson</button>` : ''}
+            </div>
+          </div>
+          <span class="vis-chip ${hid ? 'off' : ''}" style="cursor:default">${hid ? '🔒 Locked' : `🔓 ${openN}/${totN}`}</span>
+        </div>
+        ${hid ? '<div class="xs mute" style="padding:10px 2px">🔒 This exercise is locked by your teacher.</div>' : `<div class="mm-rows">
+          ${dotsRow(e.ex, 'lb', 'LB 8', 0, b.lb || [])}
+          ${dotsRow(e.ex, 'wb', 'WB 8', 1, b.wb || [])}
+          ${dotsRow(e.ex, 'prog', 'Progression', 2, b.prog || [])}
+          ${(b.ai && b.ai.length) ? dotsRow(e.ex, 'ai', 'Practice', 3, b.ai || []) : ''}
+        </div>`}
+      </article>`;
+    }).join('') || '<div class="empty" style="grid-column:1/-1">No exercises match the selected filters.</div>'}
+  </div>`;
+
+  return bar + grid;
 }
 
 // =====================================================================
@@ -7586,6 +7878,8 @@ function renderHs() {
     </div>`;
   }
 
+  const canBank = acc.openRoute && acc.openBrowser;
+  const hsTab = canBank && ui.hsTab === 'bank' ? 'bank' : 'home';
   const doneN = exReadyCount(st), plan = nx ? sessionPlan(st, nx.key) : [];
   const planExs = [...new Set(plan.map((x) => x.ex))];
   const rem = nx ? (S.remind || {})[nx.key] : '';
@@ -7593,8 +7887,15 @@ function renderHs() {
 
   const head = `<div class="ws-head">
     <div><h1>Hi ${esc(st.short)}</h1><p class="ws-sub">${lv ? `Live lesson in progress with ${esc(T)}` : nx ? `Next lesson: ${fd(nx.d)} at ${ft(nx.d)} with ${esc(T)}` : 'Grade 08 Student Portal'}${!acc.openRoute ? ' · 🔒 Focus mode: Live & Homework only' : ''}</p></div>
-    <button class="btn sm" data-act="size">${ui.big ? '🖥 Wide Screen' : '📱 Mobile Layout'}</button>
+    <div class="rowline" style="gap:8px;flex-wrap:wrap">
+      ${canBank ? `<div class="seg-cap"><button type="button" class="${hsTab === 'home' ? 'on' : ''}" data-act="hs_tab" data-v="home">🏠 Home &amp; Live</button><button type="button" class="${hsTab === 'bank' ? 'on' : ''}" data-act="hs_tab" data-v="bank">📚 Question Bank (61 Ex)</button></div>` : ''}
+      <button class="btn sm" data-act="size">${ui.big ? '🖥 Wide Screen' : '📱 Mobile Layout'}</button>
+    </div>
   </div>`;
+
+  if (hsTab === 'bank') {
+    return `<div class="portal-wrap ${ui.big ? '' : 'phone-mode'}">${head}${renderHsBank(st, acc)}</div>`;
+  }
 
   const hero = lv ? renderStudentLiveCard(st, false)
     : !acc.openRoute ? `<div class="hero-card">
@@ -7636,6 +7937,7 @@ function renderHs() {
     ${visibleUnits.map((u) => `<div><div class="xs mute" style="margin-bottom:4px">Unit ${u.u}. ${esc(u.en || u.vi)}</div><div class="tiles">${u.exs.map((e) => renderLessonTileBtn(st, e, true, acc.openTheory)).join('')}</div></div>`).join('')}
     <div class="rowline" style="gap:8px;flex-wrap:wrap">
       <button class="btn sm pri" data-act="hs_all_units">${ui.hsAllUnits ? 'Show Fewer Units (1–5)' : 'Browse All 16 Units (61 Lessons)'}</button>
+      <button class="btn sm" data-act="hs_tab" data-v="bank">📚 Question Bank (61 Ex)</button>
       <button class="btn sm" data-act="hs_rep" data-sid="${st.id}" data-role="hs">View Full Progress Report (16 Units) →</button>
     </div>
   </div>` : '';
@@ -7762,9 +8064,37 @@ function asDrawerG8(sid, id) {
   });
 }
 function revDrawerG8(sid, ex) {
-  const b = BANK[ex] || {}, qs = (b.lb || []).slice(0, 4).concat((b.wb || []).slice(0, 2)).map((q) => q.id);
+  const b = BANK[ex] || {};
+  const all = typeof allQsOfEx === 'function' ? allQsOfEx(ex) : (b.lb || []).concat(b.wb || [], b.prog || [], b.ai || []);
+  const qHid = (qid) => typeof isQHiddenFor === 'function' ? isQHiddenFor(sid, qid) : false;
+  const unlocked = all.filter((q) => !qHid(q.id));
+  const lockedCnt = all.length - unlocked.length;
+  const qs = lockedCnt > 0
+    ? unlocked.map((q) => q.id)
+    : (b.lb || []).slice(0, 4).concat((b.wb || []).slice(0, 2), (b.ai || [])).map((q) => q.id);
   ui.ctx = { k: 'tu@' + sid, src: 'tu', t0: Date.now() };
-  return () => ({ title: `Revision · Ex ${ex} ${EXM[ex].en || EXM[ex].vi}`, body: `<div class="stack">${qs.map((qid) => QM[qid] ? renderStudentCard(QM[qid], { k: 'tu@' + sid, src: 'tu' }) : '').join('')}</div>`, foot: `<button class="btn" data-act="open_lesson" data-ex="${esc(ex)}">📘 Interactive Lesson</button><button class="btn pri" data-act="close">Done</button>` });
+  return () => ({
+    title: `Revision · Ex ${ex} ${EXM[ex].en || EXM[ex].vi}`,
+    body: `<div class="stack">${lockedCnt > 0 ? `<div class="banner b small">🔓 Teacher unlocked <b>${unlocked.length}/${all.length}</b> questions in Ex ${esc(ex)}.</div>` : ''}${qs.length ? qs.map((qid) => QM[qid] ? renderStudentCard(QM[qid], { k: 'tu@' + sid, src: 'tu' }) : '').join('') : `<div class="empty">🔒 All questions in Ex ${esc(ex)} are currently locked by your teacher.</div>`}</div>`,
+    foot: `<button class="btn" data-act="open_lesson" data-ex="${esc(ex)}">📘 Interactive Lesson</button><button class="btn pri" data-act="close">Done</button>`,
+  });
+}
+
+function hsSingleQDrawer(sid, qid) {
+  const q = QM[qid];
+  if (!q) return () => ({ title: 'Question', body: '<div class="empty">Question not found.</div>', foot: '<button class="btn pri" data-act="close">Close</button>' });
+  const all = typeof allQsOfEx === 'function' ? allQsOfEx(q.ex) : [];
+  const qHid = (id) => typeof isQHiddenFor === 'function' ? isQHiddenFor(sid, id) : false;
+  const unlocked = all.filter((x) => !qHid(x.id));
+  const idx = unlocked.findIndex((x) => x.id === qid);
+  const prevQ = idx > 0 ? unlocked[idx - 1] : null;
+  const nextQ = idx >= 0 && idx < unlocked.length - 1 ? unlocked[idx + 1] : null;
+  ui.ctx = { k: 'tu@' + sid, src: 'tu', t0: Date.now() };
+  return () => ({
+    title: cleanQTitle(q),
+    body: `<div class="stack">${renderStudentCard(q, { k: 'tu@' + sid, src: 'tu' })}</div>`,
+    foot: `${prevQ ? `<button class="btn" data-act="hs_qopen" data-q="${esc(prevQ.id)}">‹ Previous Q</button>` : ''}${nextQ ? `<button class="btn" data-act="hs_qopen" data-q="${esc(nextQ.id)}">Next Q ›</button>` : ''}<span class="grow"></span><button class="btn pri" data-act="close">Done</button>`,
+  });
 }
 
 // =====================================================================
@@ -7935,9 +8265,45 @@ document.addEventListener('click', (e) => {
     case 'mat_gap': ui.fMat.onlyGap = !ui.fMat.onlyGap; render(); break;
     case 'mat_hid': ui.fMat.onlyHid = !ui.fMat.onlyHid; render(); break;
     case 'mat_ai': ui.fMat.showAi = !ui.fMat.showAi; render(); break;
-    case 'mat_vis': S.hiddenEx[d.ex] = !S.hiddenEx[d.ex]; save(); render(); break;
-    case 'mat_visall': { const hide = d.v === '0'; EXS.forEach((x) => { if (hide) S.hiddenEx[x.ex] = true; else delete S.hiddenEx[x.ex]; }); save(); render(); break; }
+    case 'mat_lockmode': ui.fMat.lockMode = !ui.fMat.lockMode; render(); break;
+    case 'mat_vis': if (typeof setExHiddenFor === 'function') setExHiddenFor(ui.scope, d.ex, !isExHiddenFor(ui.scope, d.ex)); else S.hiddenEx[d.ex] = !S.hiddenEx[d.ex]; save(); render(); break;
+    case 'mat_visall': {
+      const hide = d.v === '0';
+      if (typeof setExHiddenFor === 'function') {
+        EXS.forEach((x) => setExHiddenFor(ui.scope, x.ex, hide));
+        if (!hide) {
+          const ids = ui.scope === 'all' ? STUDENTS.map((s) => s.id) : [ui.scope];
+          S.hiddenQStu = S.hiddenQStu || {};
+          ids.forEach((id) => { S.hiddenQStu[id] = {}; });
+        }
+      } else {
+        EXS.forEach((x) => { if (hide) S.hiddenEx[x.ex] = true; else delete S.hiddenEx[x.ex]; });
+      }
+      save(); render(); break;
+    }
+    case 'mat_row_lock': {
+      const qs = ((BANK[d.ex] || {})[d.src] || []);
+      if (typeof toggleRowQLocksFor === 'function') toggleRowQLocksFor(ui.scope, d.ex, qs);
+      render(); break;
+    }
+    case 'q_tog_lock': {
+      if (typeof toggleQLockFor === 'function') toggleQLockFor(ui.scope, d.q);
+      render();
+      if (ui.dfn) paintD();
+      break;
+    }
     case 'matexp': ui.fMat.exp[d.k] = !ui.fMat.exp[d.k]; render(); break;
+    case 'hs_tab': ui.hsTab = d.v || 'home'; render(); break;
+    case 'hs_matdom': (ui.hsMat = ui.hsMat || {}).dom = d.v; render(); break;
+    case 'hs_matexp': { const hm = ui.hsMat = ui.hsMat || { exp: {} }; hm.exp = hm.exp || {}; hm.exp[d.k] = !hm.exp[d.k]; render(); break; }
+    case 'hs_qopen': {
+      const sid = ui.acc.hs || 'S1';
+      if (typeof isQHiddenFor === 'function' && isQHiddenFor(sid, d.q)) {
+        toast('This question is locked by your teacher.'); break;
+      }
+      openD(hsSingleQDrawer(sid, d.q));
+      break;
+    }
 
     // Modals & Quick Actions
     case 'qopen': ui.modal = { type: 'q', qid: d.q }; render(); break;
@@ -8260,6 +8626,7 @@ document.addEventListener('click', (e) => {
     }
     case 'g8viewq': if (!e.target.closest('button')) { V.qv = d.q; V.ex = d.ex; V.ltab = 'q'; V.sol = false; render(); } break;
     case 'g8openq': {
+      if (typeof isQHiddenFor === 'function' && isQHiddenFor(st.id, d.q) && typeof toggleQLockFor === 'function') toggleQLockFor(st.id, d.q);
       if (!evK(V.key).some((x) => x.e === 'ex' && x.ex === d.ex)) evAdd({ e: 'ex', k: V.key, sid: st.id, ex: d.ex, t: vnow(V.key), by: 'gv' });
       const alreadyOpen = evK(V.key).some((x) => x.e === 'open' && x.q === d.q);
       if (!alreadyOpen) evAdd({ e: 'open', k: V.key, sid: st.id, ex: d.ex, q: d.q, t: vnow(V.key), by: 'gv' });
@@ -8318,11 +8685,50 @@ document.addEventListener('click', (e) => {
     case 'acc_lock_now': if (typeof applyAccessTarget === 'function') { const id = ui.scope === 'all' ? 'S1' : activeStudent().id; const cur = stuAccess(id); applyAccessTarget({ screenLock: !cur.screenLock }); render(); toast(!cur.screenLock ? 'Student screen locked.' : 'Student screen unlocked.'); } break;
     case 'acc_lock_msg': if (typeof applyAccessTarget === 'function') { const inp = document.getElementById('accLockMsgInp'); const msg = inp ? inp.value.trim() : ''; ui.f.lockMsgInput = msg; applyAccessTarget({ lockMsg: msg }); render(); toast('Lock screen message updated.'); } break;
     case 'acc_apply_all': if (typeof setStuAccess === 'function') { const cur = stuAccess(activeStudent().id); STUDENTS.forEach((s) => setStuAccess(s.id, cur)); save(); render(); toast('Applied permissions to all 3 students.'); } break;
-    case 'acc_units_all': { const openAll = d.v === '1'; EXS.forEach((x) => { if (openAll) delete S.hiddenEx[x.ex]; else S.hiddenEx[x.ex] = true; }); save(); render(); break; }
-    case 'acc_strand_only': { const dom = G8_DOMAINS.find((x) => x.id === d.dom); if (dom) { const uSet = new Set(dom.units); EXS.forEach((x) => { if (uSet.has(x.u)) delete S.hiddenEx[x.ex]; else S.hiddenEx[x.ex] = true; }); save(); render(); } break; }
-    case 'acc_unit_tog': { const u = CUR.find((x) => x.u === Number(d.u)); if (u) { const anyOpen = u.exs.some((e) => !S.hiddenEx[e.ex]); u.exs.forEach((e) => { if (anyOpen) S.hiddenEx[e.ex] = true; else delete S.hiddenEx[e.ex]; }); save(); render(); } break; }
-    case 'acc_unit_set': { const u = CUR.find((x) => x.u === Number(d.u)); const openU = d.v === '1'; if (u) { u.exs.forEach((e) => { if (openU) delete S.hiddenEx[e.ex]; else S.hiddenEx[e.ex] = true; }); save(); render(); } break; }
-    case 'acc_ex_tog': { if (S.hiddenEx[d.ex]) delete S.hiddenEx[d.ex]; else S.hiddenEx[d.ex] = true; save(); render(); break; }
+    case 'acc_units_all': {
+      const openAll = d.v === '1';
+      if (typeof setExHiddenFor === 'function') {
+        EXS.forEach((x) => setExHiddenFor(ui.scope, x.ex, !openAll));
+        if (openAll) {
+          const ids = ui.scope === 'all' ? STUDENTS.map((s) => s.id) : [ui.scope];
+          S.hiddenQStu = S.hiddenQStu || {};
+          ids.forEach((id) => { S.hiddenQStu[id] = {}; });
+        }
+      }
+      save(); render(); break;
+    }
+    case 'acc_strand_only': {
+      const dom = G8_DOMAINS.find((x) => x.id === d.dom);
+      if (dom && typeof setExHiddenFor === 'function') {
+        const uSet = new Set(dom.units);
+        EXS.forEach((x) => setExHiddenFor(ui.scope, x.ex, !uSet.has(x.u)));
+      }
+      save(); render(); break;
+    }
+    case 'acc_unit_tog': {
+      const u = CUR.find((x) => x.u === Number(d.u));
+      if (u && typeof isExHiddenFor === 'function') {
+        const anyOpen = u.exs.some((e) => !isExHiddenFor(ui.scope, e.ex));
+        u.exs.forEach((e) => setExHiddenFor(ui.scope, e.ex, anyOpen));
+        save(); render();
+      }
+      break;
+    }
+    case 'acc_unit_set': {
+      const u = CUR.find((x) => x.u === Number(d.u));
+      const openU = d.v === '1';
+      if (u && typeof setExHiddenFor === 'function') {
+        u.exs.forEach((e) => {
+          setExHiddenFor(ui.scope, e.ex, !openU);
+          if (openU && typeof setExQLocksFor === 'function') setExQLocksFor(ui.scope, e.ex, true);
+        });
+        save(); render();
+      }
+      break;
+    }
+    case 'acc_ex_tog': if (typeof setExHiddenFor === 'function') { setExHiddenFor(ui.scope, d.ex, !isExHiddenFor(ui.scope, d.ex)); save(); render(); } break;
+    case 'acc_ex_expand': ui.accExpEx = ui.accExpEx === d.ex ? null : d.ex; render(); break;
+    case 'acc_ex_qall': if (typeof setExQLocksFor === 'function') { setExQLocksFor(ui.scope, d.ex, d.v === '1'); render(); } break;
     case 'live_open_access': ui.modal = { type: 'access' }; render(); break;
     case 'acc_open_full': ui.modal = null; ui.focus = null; ui.ws = 'access'; render(); break;
     case 'open_gen': if (typeof openGenModal === 'function') openGenModal({ ex: d.ex }); break;
@@ -8620,6 +9026,7 @@ document.addEventListener('change', (e) => {
   if (act === 'acc_change') { ui.acc[ui.role] = el.value; render(); }
   else if (act === 'scope_sel') { ui.scope = el.value; ui.ov.key = null; render(); }
   else if (act === 'mat_unit_sel') { ui.fMat.unit = +el.value; render(); }
+  else if (act === 'hs_mat_unit_sel') { (ui.hsMat = ui.hsMat || {}).unit = +el.value; render(); }
   else if (act === 'prep_unit_sel') { ui.fPrep.unit = +el.value; render(); }
   else if (act === 'paper_yr_idx') { ui.paperSel = +el.value; render(); }
   else if (act === 'prep_ses_sel') { ui.ov.key = el.value; render(); }
@@ -8740,6 +9147,7 @@ document.addEventListener('input', (e) => {
     return;
   }
   if (e.target.id === 'matQ') { ui.fMat.q = e.target.value; render(); const i = $('#matQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } return; }
+  if (e.target.id === 'hsMatQ') { (ui.hsMat = ui.hsMat || {}).q = e.target.value; render(); const i = $('#hsMatQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } return; }
   if (e.target.id === 'prepQ') { ui.fPrep.q = e.target.value; render(); const i = $('#prepQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } return; }
   if (e.target.id === 'paperQ') { ui.paperQ = e.target.value; render(); const i = $('#paperQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } return; }
   const b = e.target.dataset && e.target.dataset.bind;
@@ -8782,6 +9190,14 @@ window.addEventListener('keydown', (e) => {
   }
 });
 window.addEventListener('resize', () => requestAnimationFrame(drawMatchLines));
+document.addEventListener('contextmenu', (e) => {
+  if (ui.role !== 'gv') return;
+  const dot = e.target.closest('.mm-qdot[data-q]');
+  if (!dot || typeof toggleQLockFor !== 'function') return;
+  e.preventDefault();
+  toggleQLockFor(ui.scope, dot.dataset.q);
+  render();
+});
 window.addEventListener('storage', (e) => {
   if (!e || !e.key) return;
   if (e.key === KEY) { S = loadS(); if (typeof hydrateCustomQs === 'function') hydrateCustomQs(); }
