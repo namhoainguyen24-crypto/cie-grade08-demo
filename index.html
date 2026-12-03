@@ -1832,6 +1832,105 @@ i.v { font-family: var(--math); font-style: italic; }
   .acc-unit-pills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* ---------------- 1-CLICK END-OF-LESSON WRAP-UP SHELL ---------------- */
+.focus-body.is-wrap-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(64% 52% at 14% 6%, rgba(59, 130, 246, 0.08), transparent 65%),
+    #f2f5fb;
+}
+.wrap-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 14px;
+  overflow: hidden;
+}
+.wrap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.wrap-card {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wrap-card.wrap-hw-card {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.wrap-hw-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+  margin-top: 4px;
+}
+.wrap-hw-item {
+  cursor: pointer;
+  padding: 8px 10px;
+  align-items: center;
+}
+.wrap-ex-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.wrap-ex-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.seg-cap.is-mini { padding: 2px; }
+.seg-cap.is-mini button { padding: 4px 9px; font-size: 11.5px; }
+.wrap-opt-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+}
+.wrap-msg-box {
+  min-height: 82px;
+  height: 86px;
+  resize: vertical;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+@media (max-width: 1024px) {
+  .focus-body.is-wrap-body { overflow-y: auto; }
+  .wrap-shell { grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .wrap-col, .wrap-card.wrap-hw-card { overflow: visible; }
+}
+
 
 
 
@@ -1846,8 +1945,10 @@ i.v { font-family: var(--math); font-style: italic; }
 .focus-stage {
   position: fixed;
   inset: 0;
-  z-index: 70;
-  background: transparent;
+  z-index: 9500;
+  background: #f2f5fb;
+  display: flex;
+  flex-direction: column;
 }
 .focus-stage[hidden] { display: none; }
 
@@ -1932,6 +2033,14 @@ i.v { font-family: var(--math); font-style: italic; }
   border-color: rgba(245, 158, 11, 0.38);
   color: #b45309;
 }
+.lpp-icon-btn.is-wrap {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: #059669;
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+}
+.lpp-icon-btn.is-wrap:hover { background: linear-gradient(135deg, #059669, #047857); color: #ffffff; }
 .lpp-icon-btn.is-end {
   background: linear-gradient(180deg, #fff1f2, #ffe4e6);
   border-color: rgba(244, 63, 94, 0.4);
@@ -2427,6 +2536,41 @@ i.v { font-family: var(--math); font-style: italic; }
 .lpp-note .etag.on { opacity: 1; }
 .lpp-note.is-fix { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
 
+/* 1-Click Next Best Action Smart Bar */
+.lpp-nba {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 11px;
+  border-radius: 12px;
+  font-size: 12px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+}
+.lpp-nba.is-warn { background: linear-gradient(90deg, #fff1f2, #fff7ed); border-color: #fda4af; color: #9f1239; }
+.lpp-nba.is-up { background: linear-gradient(90deg, #ecfdf5, #eff6ff); border-color: #86efac; color: #065f46; }
+.lpp-nba.is-pulse { background: linear-gradient(90deg, #fefce8, #fff7ed); border-color: #fde047; color: #854d0e; }
+.lpp-nba.is-wb { background: #f8fafc; border-color: #c7d2fe; color: #3730a3; }
+.lpp-nba-txt { flex: 1 1 200px; min-width: 0; }
+.lpp-nba-acts { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.lpp-nba-btn {
+  height: 27px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #1e293b;
+  font: 700 11.5px/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lpp-nba-btn:hover { background: #f1f5f9; }
+.lpp-nba-btn.pri { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: #1d4ed8; color: #ffffff; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25); }
+.lpp-nba-btn.ok { background: linear-gradient(135deg, #16a34a, #15803d); border-color: #15803d; color: #ffffff; box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25); }
+
 /* Learn card styles (THEORY / EXAMPLE / numbered steps) */
 .lpp-learn-box { display: flex; flex-direction: column; gap: 10px; font-family: var(--math-font); font-size: 17px; color: #162a47; }
 .lpp-step-card > div:last-child > div:first-child { font-family: var(--sans); }
@@ -2482,17 +2626,24 @@ i.v { font-family: var(--math); font-style: italic; }
 }
 .lpp-q-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .lpp-pill-btn {
-  height: 32px;
-  padding: 0 13px;
+  height: 30px;
+  padding: 0 11px;
   border-radius: 999px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
   color: #1e293b;
-  font: 700 12.5px/1 var(--sans);
+  font: 700 12px/1 var(--sans);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+.lpp-pill-btn.is-sub {
+  height: 28px;
+  padding: 0 9px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11.5px;
 }
 .lpp-pill-btn:hover { border-color: #60a5fa; color: #1d4ed8; background: #f8fafc; }
 .lpp-pill-btn.pri { background: linear-gradient(135deg, #3b82f6, #2563eb); border-color: #2563eb; color: #ffffff; }
@@ -7247,6 +7398,260 @@ function checkAns(input, keys) {
   });
 }
 
+// Auto-key extractor, whiteboard question classifier, mistake diagnostic & 1-Click Wrap-up builder
+function extractAutoKeys(q) {
+  if (!q) return [];
+  if (Array.isArray(q.keys) && q.keys.length) return q.keys.filter((k) => String(k || '').trim());
+  const raw = String(q.ans || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!raw || raw.length > 28) return [];
+  if (/\b[a-d]\s*\)|[;]|accept|allow|or\s+equivalent|diagram|tree/i.test(raw)) return [];
+  const words = raw.split(/\s+/).filter(Boolean);
+  if (words.length > 3) return [];
+  return [raw];
+}
+
+function isWhiteboardQuestion(q) {
+  if (!q) return false;
+  if (extractAutoKeys(q).length) return false;
+  if (typeof parseMatchQuestion === 'function' && parseMatchQuestion(q)) return false;
+  const plain = String(q.txt || q.qHtml || '').replace(/<[^>]+>/g, ' ');
+  return /\b(draw|sketch|construct|factor tree|compare with a partner|explain why|show that|diagram|grid|shade|plot)\b/i.test(plain);
+}
+
+function _parseNumAns(s) {
+  const str = String(s || '').replace(/[−–]/g, '-').replace(/,/g, '.').trim();
+  if (!str) return null;
+  let m = str.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if (m && +m[3]) {
+    const sign = +m[1] < 0 || m[1].startsWith('-') ? -1 : 1;
+    return sign * (Math.abs(+m[1]) + (+m[2]) / (+m[3]));
+  }
+  m = str.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+  if (m && +m[2]) return (+m[1]) / (+m[2]);
+  if (/^-?\d+(?:\.\d+)?$/.test(str)) {
+    const n = Number(str);
+    return Number.isNaN(n) ? null : n;
+  }
+  return null;
+}
+
+function diagnoseStudentMistake(q, stuAns) {
+  const keys = extractAutoKeys(q);
+  if (!keys.length) return { autoGraded: false, ok: null, errorTag: null, reason: '' };
+  if (checkAns(stuAns, keys)) {
+    return { autoGraded: true, ok: true, errorTag: null, reason: 'Matches answer key' };
+  }
+  const ip = String(stuAns || '').trim();
+  if (!ip || ip === '?') {
+    return { autoGraded: true, ok: false, errorTag: 'Missing working steps', reason: 'Blank or incomplete answer' };
+  }
+  const nStu = _parseNumAns(ip);
+  if (nStu != null) {
+    for (const k of keys) {
+      const nKey = _parseNumAns(k);
+      if (nKey == null) continue;
+      if (Math.abs(nStu + nKey) < 1e-4 && Math.abs(nKey) > 1e-6) {
+        return { autoGraded: true, ok: false, errorTag: 'Sign error (±)', reason: 'Opposite sign' };
+      }
+      if (
+        Math.abs(nStu - nKey) <= Math.max(3, Math.abs(nKey) * 0.25)
+        || Math.abs(nStu * 10 - nKey) < 1e-4
+        || Math.abs(nStu - nKey * 10) < 1e-4
+        || Math.abs(nStu * 100 - nKey) < 1e-4
+        || Math.abs(nStu - nKey * 100) < 1e-4
+      ) {
+        return { autoGraded: true, ok: false, errorTag: 'Arithmetic slip', reason: 'Close numeric / place-value slip' };
+      }
+    }
+  }
+  const normBase = (s) => String(s || '').toLowerCase().replace(/[−–+\s]/g, '').replace(/[×·]/g, '*').replace(/²/g, '^2').replace(/³/g, '^3').replace(/\*(?=[a-z(])/g, '');
+  const ipBase = normBase(ip);
+  if (ipBase && keys.some((k) => normBase(k) === ipBase)) {
+    return { autoGraded: true, ok: false, errorTag: 'Sign error (±)', reason: 'Sign mismatch in expression' };
+  }
+  const qTxt = String((q && (q.txt || q.qHtml)) || '').replace(/<[^>]+>/g, ' ');
+  if (/\b(round|decimal|significant|nearest|simplify|simplest|integer|between|units)\b/i.test(qTxt)) {
+    return { autoGraded: true, ok: false, errorTag: 'Missed condition', reason: 'Check rounding or form condition' };
+  }
+  return { autoGraded: true, ok: false, errorTag: 'Wrong rule / formula', reason: 'Method or formula mismatch' };
+}
+
+function applyAutoDiagEffects(sid, q, diag) {
+  if (!diag || diag.ok !== false || !q || !q.id) return;
+  const tag = diag.errorTag || 'Wrong rule / formula';
+  S.qErr = S.qErr || {};
+  S.qErr[q.id] = S.qErr[q.id] || [];
+  if (!S.qErr[q.id].includes(tag)) S.qErr[q.id].push(tag);
+  if (sid) {
+    S.hwPins = S.hwPins || {};
+    S.hwPins[sid] = S.hwPins[sid] || [];
+    if (!S.hwPins[sid].includes(q.id)) S.hwPins[sid].push(q.id);
+  }
+  save();
+}
+
+function buildAutoWrapUpBundle(st, key, forceRegen = false) {
+  const V = ui.ov || {};
+  const ses = sesByKey(key);
+  const items = sessionPlan(st, key);
+  const evs = evK(key);
+  const o = realInfo(st, { key, d: ses.d });
+  const s0 = startOf(key);
+  const totMin = s0 ? Math.min(90, Math.max(5, mm4(vnow(key) - s0.t))) : 60;
+
+  const attsMap = {};
+  evs.forEach((e) => { if (e.e === 'att' || e.e === 'mark') attsMap[e.q] = e; });
+  const classIds = new Set([
+    ...items.filter((x) => !x.t).map((x) => x.q),
+    ...evs.filter((e) => e.q).map((e) => e.q),
+  ]);
+  const missedEvents = Object.values(attsMap).filter((e) => e.ok === false);
+  const missedIds = missedEvents.map((e) => e.q);
+  const touchedExs = [...new Set([
+    ...items.map((x) => x.ex),
+    ...evs.filter((e) => e.ex && EXM[e.ex]).map((e) => e.ex),
+  ])].filter((ex) => EXM[ex]);
+  const exList = touchedExs.length ? touchedExs : [(items[0] && items[0].ex) || (S.q[st.id] && S.q[st.id][0]) || '2.3'];
+
+  // Infer topic outcomes automatically unless teacher edited them manually
+  V.out = V.out || {};
+  exList.forEach((ex) => {
+    if (V.out[ex]) return;
+    const rel = Object.values(attsMap).filter((e) => {
+      const q = QM[e.q];
+      return ((q && q.ex) || e.ex) === ex && e.ok != null;
+    });
+    const wCnt = rel.filter((e) => e.ok === false).length;
+    if (!rel.length) V.out[ex] = 'done';
+    else if (wCnt && (rel.length - wCnt) / rel.length < 0.6) V.out[ex] = 'weak';
+    else if (wCnt) V.out[ex] = 'part';
+    else V.out[ex] = 'done';
+  });
+
+  // Build or reuse personalized number-swapped HW for this session
+  S.hwDraft = S.hwDraft || {};
+  const existing = S.hwDraft[st.id];
+  let hwIds = [];
+  let hwReasons = {};
+  if (!forceRegen && existing && existing.wrapKey === key && Array.isArray(existing.qs) && existing.qs.length) {
+    hwIds = existing.qs.filter((id) => QM[id]);
+    hwReasons = existing.reasons || {};
+  }
+  if (!hwIds.length) {
+    const pins = ((S.hwPins || {})[st.id] || []).slice();
+    const targetIds = [...new Set([...missedIds, ...pins])].filter((id) => QM[id]);
+    const avoidTexts = [...classIds].map((id) => String((QM[id] && QM[id].txt) || '').toLowerCase()).filter(Boolean);
+    const seen = new Set();
+
+    targetIds.slice(0, 4).forEach((tid) => {
+      const tQ = QM[tid];
+      if (!tQ || !window.G8_GEN) return;
+      let genQ = typeof window.G8_GEN.generateSimilar === 'function'
+        ? window.G8_GEN.generateSimilar(tQ, avoidTexts)
+        : null;
+      if (!genQ && typeof window.G8_GEN.generateOne === 'function') {
+        genQ = window.G8_GEN.generateOne(tQ.ex, { lv: tQ.lv || 2, avoid: avoidTexts });
+      }
+      if (genQ && genQ.id) {
+        registerCustomQuestion(genQ);
+        avoidTexts.push(String(genQ.txt || '').toLowerCase());
+        if (!seen.has(genQ.id)) {
+          seen.add(genQ.id);
+          hwIds.push(genQ.id);
+          hwReasons[genQ.id] = `🎲 New numbers (missed Ex ${tQ.ex})`;
+        }
+      }
+    });
+
+    // If no misses yet, still generate 2 fresh number-swapped consolidation Qs from today's topics
+    if (hwIds.length < 2 && window.G8_GEN && typeof window.G8_GEN.generateBatch === 'function') {
+      exList.slice(0, 2).forEach((ex) => {
+        if (hwIds.length >= 3) return;
+        const batch = window.G8_GEN.generateBatch(ex, 1, { lv: 2, avoid: avoidTexts }) || [];
+        batch.forEach((genQ) => {
+          if (genQ && genQ.id && !seen.has(genQ.id)) {
+            registerCustomQuestion(genQ);
+            avoidTexts.push(String(genQ.txt || '').toLowerCase());
+            seen.add(genQ.id);
+            hwIds.push(genQ.id);
+            hwReasons[genQ.id] = `🎲 Fresh drill (Ex ${ex})`;
+          }
+        });
+      });
+    }
+
+    // Top up to 6 Qs with unattempted WB 8 consolidation items
+    const wbFallback = autoHomeworkWB(st, exList, items, V.hwBand || null).filter((id) => !classIds.has(id) && !seen.has(id));
+    wbFallback.forEach((id) => {
+      if (hwIds.length < 6 && QM[id]) {
+        seen.add(id);
+        hwIds.push(id);
+        hwReasons[id] = `📗 WB 8 · Ex ${QM[id].ex}`;
+      }
+    });
+
+    S.hwDraft[st.id] = { key, wrapKey: key, qs: hwIds.slice(), reasons: hwReasons };
+    if (typeof save === 'function') save();
+  }
+
+  // Build auto-scheduled Next Lesson plan
+  const nx = nextAfter(st, ses);
+  const weakExs = exList.filter((ex) => ['weak', 'part'].includes(V.out[ex] || 'done') || missedIds.some((id) => QM[id] && QM[id].ex === ex));
+  const nextItems = [];
+  weakExs.forEach((ex) => {
+    nextItems.push({ t: 1, ex, min: 8 });
+    const pool = ((BANK[ex] || {}).ai || []).concat((BANK[ex] || {}).wb || []);
+    pool.filter((q) => !classIds.has(q.id)).slice(0, 2).forEach((q) => {
+      nextItems.push({ q: q.id, ex, ph: 'warm', rev: 1 });
+    });
+  });
+  const qList = (S.q[st.id] || []).slice();
+  const nextEx = qList.find((ex) => !exList.includes(ex)) || SYL.find((ex) => !exList.includes(ex) && exLevel(st, ex) !== 'vung');
+  if (nextEx) {
+    buildExerciseBlock(st, nextEx, 'normal').forEach((x) => {
+      if (x.t ? !nextItems.some((y) => y.t && y.ex === x.ex) : !nextItems.some((y) => !y.t && y.q === x.q)) {
+        nextItems.push(x);
+      }
+    });
+  }
+
+  const touchedIds = [...new Set([...classIds, ...fixListOf(st).map((f) => f.id)])];
+  const errSummary = [...new Set([
+    ...touchedIds.flatMap((id) => (S.qErr && S.qErr[id]) || []),
+    ...missedEvents.map((e) => e.diagTag).filter(Boolean),
+  ])];
+  const sesNote = ((S.sesNotes && S.sesNotes[key]) || '').trim();
+  const hwSel = hwIds.filter((id) => !(V.hwOff && V.hwOff[id]));
+  const genHwCnt = hwSel.filter((id) => hwReasons[id] && hwReasons[id].includes('New numbers')).length;
+
+  const strongExs = exList.filter((ex) => (V.out[ex] || 'done') === 'done');
+  const nextExs = [...new Set(nextItems.map((x) => x.ex))];
+  const summaryLines = [
+    `${fds(ses.d)} Lesson Report — ${st.name}: Covered ${exList.map((e) => `Ex ${e}`).join(', ')} (${totMin} mins, ${o.cls.ok}/${o.cls.n} correct in class).`,
+    strongExs.length ? `Strengths: Solid progress in ${strongExs.map((e) => `Ex ${e}`).join(', ')}.` : '',
+    errSummary.length ? `Key focus areas: ${errSummary.join(', ')}.` : '',
+    hwSel.length ? `Assigned ${hwSel.length} personalized homework Qs${genHwCnt ? ` (${genHwCnt} tailored number-swapped drills from missed items)` : ''}${nx ? `, due ${fds(nx.d)}` : ''}.` : '',
+    nx && nextExs.length ? `Next lesson (${fds(nx.d)}): ${nextExs.map((e) => `Ex ${e}`).join(', ')}.` : '',
+    sesNote ? `Teacher note: ${sesNote}` : '',
+  ].filter(Boolean);
+
+  return {
+    ses,
+    o,
+    totMin,
+    exList,
+    hwIds,
+    hwSel,
+    hwReasons,
+    errSummary,
+    sesNote,
+    missedEvents,
+    nextPlan: { nextSes: nx, items: nextItems, weakExs, nextExs },
+    accessPreset: { unlockExs: exList, openAnswers: false, openPractice: true, openRoute: true, openHints: true },
+    autoMsg: summaryLines.join(' '),
+  };
+}
+
 // Shared between Lesson Logs and Session Details
 function spdLabel(sec, exp) {
   const r = sec / Math.max(1, exp), d = Math.round(Math.abs(sec - exp));
@@ -9704,17 +10109,19 @@ function renderStudentCard(q, ctx) {
   const fk = `hs_${ctx.src}_${q.id}`, shown = ui.f['sh_' + fk];
   const hsAcc = ui.role === 'hs' && typeof stuAccess === 'function' ? stuAccess(ui.acc.hs) : null;
   const canAns = !hsAcc || hsAcc.openAnswers;
+  const autoKeys = typeof extractAutoKeys === 'function' ? extractAutoKeys(q) : (q.keys || []);
   let act = '';
   if (a) {
     if (a.ok == null) {
       act = `<div class="banner b" style="padding:8px 12px"><span class="small"><b>📤 Sent to teacher:</b> “${esc(a.ans || '')}”</span></div>
         ${!canAns ? '<div class="xs mute" style="margin-top:6px">🔒 Official answers locked by teacher</div>' : shown ? `<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>` : `<div style="margin-top:6px"><button class="btn sm" data-act="hsshow" data-k="${fk}">Show answer to self-check</button></div>`}`;
     } else {
-      act = `<div class="banner ${a.ok ? 'g' : 'r'}" style="padding:8px 12px"><span class="small"><b>${a.ok ? '✓ Correct' : '✗ Incorrect'}</b>${a.ans ? ` · answer: ${esc(a.ans)}` : ' · self-checked'}</span></div>
+      const tagBadge = !a.ok && a.diagTag ? ` · <span class="chip r" style="font-size:10.5px">🏷 ${esc(a.diagTag)}</span>` : '';
+      act = `<div class="banner ${a.ok ? 'g' : 'r'}" style="padding:8px 12px"><span class="small"><b>${a.ok ? '✓ Correct' : '✗ Incorrect'}</b>${a.ans ? ` · answer: ${esc(a.ans)}` : ' · self-checked'}${tagBadge}</span></div>
         ${canAns && (!a.ok || shown) ? `<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>` : !canAns ? '<div class="xs mute" style="margin-top:6px">🔒 Official answers locked by teacher</div>' : ''}`;
     }
-  } else if (q.keys && q.keys.length) {
-    act = `<div class="rowline"><input class="ctl" style="flex:1" type="text" data-bind="${fk}" value="${esc(ui.f[fk] || '')}" placeholder="Enter answer"><button class="btn sm pri" data-act="hssub" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}">Submit & Check</button></div>`;
+  } else if (autoKeys && autoKeys.length) {
+    act = `<div class="rowline"><input class="ctl" style="flex:1" type="text" data-bind="${fk}" value="${esc(ui.f[fk] || '')}" placeholder="Enter answer (auto-graded)…"><button class="btn sm pri" data-act="hssub" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}">Submit & Check</button></div>`;
   } else {
     const typedRow = `<div class="rowline" style="margin-bottom:8px"><input class="ctl" style="flex:1;min-width:120px" type="text" data-bind="${fk}" value="${esc(ui.f[fk] || '')}" placeholder="Type working or answer for teacher…"><button class="btn sm pri" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="pending">📤 Send to Teacher</button></div>`;
     act = !canAns
@@ -10087,34 +10494,114 @@ function renderLessonPaneHtml(ex, liveKey, noteOn, withOverCanvas = false) {
 }
 
 function renderFocusSum(st, key) {
-  const V = ui.ov, ses = sesByKey(key), items = sessionPlan(st, key), exList = [...new Set(items.map((x) => x.ex))];
-  const o = realInfo(st, { key, d: ses.d }), prev = prev4(st);
-  const s0 = startOf(key), totMin = s0 ? Math.min(90, mm4(vnow(key) - s0.t)) : 60;
-  const hwList = (S.hwDraft[st.id] && S.hwDraft[st.id].qs.length) ? S.hwDraft[st.id].qs : autoHomeworkWB(st, exList, items);
+  const V = ui.ov;
+  V.wrapOpts = V.wrapOpts || { scheduleNext: true, applyAccess: true };
+  const bundle = typeof buildAutoWrapUpBundle === 'function' ? buildAutoWrapUpBundle(st, key, false) : null;
+  const ses = bundle ? bundle.ses : sesByKey(key);
+  const exList = bundle ? bundle.exList : [...new Set(sessionPlan(st, key).map((x) => x.ex))];
+  const o = bundle ? bundle.o : realInfo(st, { key, d: ses.d });
+  const totMin = bundle ? bundle.totMin : 60;
+  const hwList = bundle ? bundle.hwIds : ((S.hwDraft[st.id] && S.hwDraft[st.id].qs) || []);
+  const hwReasons = (bundle && bundle.hwReasons) || {};
   const hwSel = hwList.filter((id) => !V.hwOff[id]);
-  const touchedIds = [...new Set([...items.filter((x) => !x.t).map((x) => x.q), ...fixListOf(st).map((f) => f.id)])];
-  const errSummary = [...new Set(touchedIds.flatMap((id) => (S.qErr && S.qErr[id]) || []))];
-  const sesNote = ((S.sesNotes && S.sesNotes[key]) || '').trim();
-  const noteBit = [errSummary.length ? `Note: ${errSummary.join(', ')}` : '', sesNote].filter(Boolean).join('. ');
-  const autoMsg = `${fds(ses.d)} session: ${st.short} covered ${exList.map((e) => `Ex ${e}`).join(', ')} (${totMin} mins), ${o.cls.ok}/${o.cls.n} correct.${hwSel.length ? ` Assigned ${hwSel.length} WB 8 homework Qs.` : ''}${noteBit ? ` ${noteBit}.` : ''}`;
+  const errSummary = bundle ? bundle.errSummary : [];
+  const sesNote = bundle ? bundle.sesNote : ((S.sesNotes && S.sesNotes[key]) || '').trim();
+  const nextPlan = (bundle && bundle.nextPlan) || { nextSes: nextAfter(st, ses), items: [], weakExs: [], nextExs: [] };
+  const autoMsg = (bundle && bundle.autoMsg) || `${fds(ses.d)} session: ${st.short} covered ${exList.map((e) => `Ex ${e}`).join(', ')} (${totMin} mins), ${o.cls.ok}/${o.cls.n} correct.`;
   if (!V.msgEdited) ui.f.g8msg = autoMsg;
+
+  const genCount = hwSel.filter((id) => hwReasons[id] && hwReasons[id].includes('New numbers')).length;
 
   return `<header class="tch-hd"><div class="tch-hd-in"><div class="tch-r1">
     <button class="hd-pill" data-act="g8backlive">← Back to Live</button>
-    <b>Wrap-up · ${esc(st.short)} · ${fd(ses.d)}</b><span class="grow"></span>
-    <button class="hd-cta" data-act="g8confirm">✓ Confirm · Assign HW & Notify Parent</button>
+    <b>✨ 1-Click End-of-Lesson Wrap-up · ${esc(st.short)} · ${fd(ses.d)}</b>
+    <span class="grow"></span>
+    <button class="hd-cta" data-act="g8confirm">✅ 1-Click Confirm & Send All (HW + Next Plan + Report)</button>
   </div></div></header>
-  <div class="focus-body"><div class="sum-wrap">
-    <div class="card"><h2>Summary: ${totMin} mins · ${o.cls.ok}/${o.cls.n} correct</h2><div style="margin-top:12px">${briefHtml(st, o, prev)}</div>
-      ${(errSummary.length || sesNote) ? `<div class="banner a" style="margin-top:12px"><div>${errSummary.length ? `<div><b>🏷 Errors tagged in session:</b> ${esc(errSummary.join(' · '))}</div>` : ''}${sesNote ? `<div class="small"><b>📝 Teacher note:</b> ${esc(sesNote)}</div>` : ''}</div></div>` : ''}
+  <div class="focus-body is-wrap-body"><div class="wrap-shell">
+    <div class="wrap-col">
+      <div class="card wrap-card">
+        <div class="rowline" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <h3 style="margin:0">📊 Session Summary & Mastery</h3>
+          <div class="rowline" style="gap:6px">
+            <span class="chip b">${totMin} mins</span>
+            <span class="chip ${o.cls.n && o.cls.ok === o.cls.n ? 'g' : o.cls.n && o.cls.ok < o.cls.n ? 'a' : 'b'}">${o.cls.ok}/${o.cls.n} correct</span>
+          </div>
+        </div>
+        ${errSummary.length ? `<div class="rowline" style="gap:5px;flex-wrap:wrap;margin-top:6px"><span class="xs" style="font-weight:700;color:#be123c">🏷 Auto-Tagged Errors:</span>${errSummary.map((t) => `<span class="chip r">${esc(t)}</span>`).join('')}</div>` : ''}
+        ${sesNote ? `<div class="xs mute" style="margin-top:4px"><b>📝 Note:</b> ${esc(sesNote)}</div>` : ''}
+        <div class="wrap-ex-list">
+          ${exList.map((ex) => {
+            const v = V.out[ex] || 'done';
+            return `<div class="wrap-ex-row">
+              <div style="min-width:0;flex:1"><b class="small">Ex ${esc(ex)}</b> <span class="xs mute">· ${esc((EXM[ex] && (EXM[ex].en || EXM[ex].vi)) || '')}</span></div>
+              <div class="seg-cap is-mini">
+                <button data-act="g8out" data-ex="${ex}" data-v="done" class="${v === 'done' ? 'on' : ''}">Mastered</button>
+                <button data-act="g8out" data-ex="${ex}" data-v="part" class="${v === 'part' ? 'on' : ''}">Developing</button>
+                <button data-act="g8out" data-ex="${ex}" data-v="weak" class="${v === 'weak' ? 'on' : ''}">Review</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="card wrap-card">
+        <h3 style="margin:0 0 6px">🗓 Next Lesson & Student Access Auto-Setup</h3>
+        <label class="wrap-opt-row">
+          <input type="checkbox" data-act="g8wrap_opt" data-k="scheduleNext" ${V.wrapOpts.scheduleNext !== false ? 'checked' : ''}>
+          <div style="flex:1;min-width:0">
+            <div class="small"><b>Auto-schedule Next Lesson</b> ${nextPlan.nextSes ? `<span class="xs mute">(${fd(nextPlan.nextSes.d)} · ${ft(nextPlan.nextSes.d)})</span>` : ''}</div>
+            <div class="rowline" style="gap:4px;flex-wrap:wrap;margin-top:4px">
+              ${nextPlan.weakExs.map((ex) => `<span class="chip a">Warm-up: Ex ${esc(ex)}</span>`).join('')}
+              ${nextPlan.nextExs.filter((ex) => !nextPlan.weakExs.includes(ex)).slice(0, 3).map((ex) => `<span class="chip b">Next: Ex ${esc(ex)}</span>`).join('')}
+              ${!nextPlan.nextExs.length ? '<span class="xs mute">No upcoming topics queued</span>' : ''}
+            </div>
+          </div>
+        </label>
+        <label class="wrap-opt-row" style="margin-top:6px">
+          <input type="checkbox" data-act="g8wrap_opt" data-k="applyAccess" ${V.wrapOpts.applyAccess !== false ? 'checked' : ''}>
+          <div style="flex:1;min-width:0">
+            <div class="small"><b>Auto-set Student Access after class</b></div>
+            <div class="xs mute">Unlock ${exList.map((e) => `Ex ${e}`).join(', ')} · Lock official answers until HW submitted</div>
+          </div>
+        </label>
+      </div>
     </div>
-    <div class="card"><h3>Topic Outcomes</h3><div class="tablewrap" style="margin-top:10px"><table class="mx"><thead><tr><th>Exercise</th><th>Outcome</th></tr></thead><tbody>
-      ${exList.map((ex) => { const v = V.out[ex] || 'done'; return `<tr><td><b>Ex ${ex}</b> · ${esc(EXM[ex].en || EXM[ex].vi)}</td><td><div class="seg-cap"><button data-act="g8out" data-ex="${ex}" data-v="done" class="${v === 'done' ? 'on' : ''}">Mastered</button><button data-act="g8out" data-ex="${ex}" data-v="part" class="${v === 'part' ? 'on' : ''}">In progress</button><button data-act="g8out" data-ex="${ex}" data-v="weak" class="${v === 'weak' ? 'on' : ''}">Needs review</button></div></td></tr>`; }).join('')}
-    </tbody></table></div></div>
-    <div class="card"><h3>Workbook 8 Homework (${hwSel.length} Qs)</h3><div class="stack" style="margin-top:10px;gap:6px">
-      ${hwList.map((id) => { const q = QM[id]; return q ? `<label class="bk-item"><input type="checkbox" data-act="g8hwchk" data-id="${id}" ${V.hwOff[id] ? '' : 'checked'}><span>${esc(cleanQTitle(q))}</span></label>` : ''; }).join('')}
-    </div></div>
-    <div class="card"><h3>Message to Parents</h3><textarea class="ctl" data-bind="g8msg" style="margin-top:8px">${esc(ui.f.g8msg || autoMsg)}</textarea></div>
+
+    <div class="wrap-col">
+      <div class="card wrap-card wrap-hw-card">
+        <div class="rowline" style="justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <div>
+            <h3 style="margin:0">📝 Personalized Number-Swapped HW (${hwSel.length} Qs)</h3>
+            <div class="xs mute">${genCount ? `${genCount} freshly swapped from today’s misses · 0 class duplicates` : 'Tailored from today’s covered exercises & WB 8'}</div>
+          </div>
+          <button class="btn sm" data-act="g8wrap_regen" title="Re-roll fresh numbers for homework">🎲 Regenerate</button>
+        </div>
+        <div class="wrap-hw-list">
+          ${hwList.map((id) => {
+            const q = QM[id]; if (!q) return '';
+            const rsn = hwReasons[id] || (q.src === 'ai' ? '🎲 New numbers' : '📗 WB 8');
+            const isGen = rsn.includes('New numbers') || rsn.includes('Fresh') || q.src === 'ai';
+            return `<label class="bk-item wrap-hw-item">
+              <input type="checkbox" data-act="g8hwchk" data-id="${id}" ${V.hwOff[id] ? '' : 'checked'}>
+              <div style="flex:1;min-width:0">
+                <div class="small"><b>${esc(cleanQTitle(q))}</b></div>
+                <div class="xs mute" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((q.txt || '').replace(/<[^>]+>/g, ' ').slice(0, 72))}</div>
+              </div>
+              <span class="chip ${isGen ? 'b' : 'g'}">${esc(rsn)}</span>
+            </label>`;
+          }).join('') || '<div class="xs mute">No homework questions generated yet.</div>'}
+        </div>
+      </div>
+
+      <div class="card wrap-card">
+        <div class="rowline" style="justify-content:space-between;margin-bottom:4px">
+          <h3 style="margin:0">👨‍👩‍👧 Auto-Drafted Parent Progress Report</h3>
+          <span class="chip g">Posts to #ph & Reports</span>
+        </div>
+        <textarea class="ctl wrap-msg-box" data-bind="g8msg">${esc(ui.f.g8msg || autoMsg)}</textarea>
+      </div>
+    </div>
   </div></div>`;
 }
 
@@ -12183,30 +12670,93 @@ document.addEventListener('click', (e) => {
       toast(alreadyOpen ? `Updated ${st.short}’s live board.` : `Pushed ${QM[d.q] ? cleanQTitle(QM[d.q]) : d.q} to ${st.short}’s screen.`);
       render(); break;
     }
-    case 'g8mark': evAdd({ e: 'mark', k: V.key, sid: st.id, ex: d.ex, q: d.q, ok: d.v === '1', t: vnow(V.key), by: 'gv' }); render(); break;
+    case 'g8mark': {
+      const ok = d.v === '1';
+      evAdd({ e: 'mark', k: V.key, sid: st.id, ex: d.ex, q: d.q, ok, t: vnow(V.key), by: 'gv' });
+      if (!ok && d.q) {
+        S.hwPins = S.hwPins || {};
+        S.hwPins[st.id] = S.hwPins[st.id] || [];
+        if (!S.hwPins[st.id].includes(d.q)) S.hwPins[st.id].push(d.q);
+        save();
+      }
+      render(); break;
+    }
     case 'g8sol': V.sol = !V.sol; render(); break;
     case 'g8side': V.side = !V.side; render(); break;
     case 'g8proj': V.proj = !V.proj; render(); break;
     case 'g8skip': evAdd({ e: 'skip', k: V.key, sid: st.id, min: 5, t: vnow(V.key), by: 'gv' }); render(); break;
-    case 'g8end': evAdd({ e: 'end', k: V.key, sid: st.id, t: vnow(V.key), by: 'gv' }); ui.focus = 'sum'; V.msgEdited = false; render(); break;
+    case 'g8end': {
+      evAdd({ e: 'end', k: V.key, sid: st.id, t: vnow(V.key), by: 'gv' });
+      ui.focus = 'sum';
+      V.msgEdited = false;
+      V.out = {};
+      V.hwOff = {};
+      V.wrapOpts = { scheduleNext: true, applyAccess: true };
+      if (S.hwDraft && S.hwDraft[st.id] && S.hwDraft[st.id].wrapKey !== V.key) delete S.hwDraft[st.id];
+      render(); break;
+    }
     case 'g8backlive': EV = EV.filter((x) => !(x.e === 'end' && x.k === V.key)); evSave(); ui.focus = 'live'; render(); break;
     case 'g8out': V.out[d.ex] = d.v; render(); break;
     case 'g8hwchk': V.hwOff[d.id] = !el.checked; render(); break;
+    case 'g8wrap_opt': V.wrapOpts = V.wrapOpts || {}; V.wrapOpts[d.k] = !!el.checked; render(); break;
+    case 'g8wrap_regen': {
+      if (typeof buildAutoWrapUpBundle === 'function') {
+        buildAutoWrapUpBundle(st, V.key, true);
+        V.hwOff = {};
+        if (!V.msgEdited) ui.f.g8msg = '';
+        toast('Regenerated fresh number-swapped homework questions!');
+        render();
+      }
+      break;
+    }
     case 'g8confirm': {
-      const k = V.key, items = sessionPlan(st, k), exList = [...new Set(items.map((x) => x.ex))];
-      const o = realInfo(st, { key: k, d: sesByKey(k).d });
-      exList.forEach((ex) => { const out = V.out[ex] || 'done'; if (out === 'done') { S.done[st.id][ex] = true; S.lvl[st.id][ex] = 'vung'; } else S.lvl[st.id][ex] = out === 'part' ? 'tam' : 'yeu'; });
-      const hwBase = (S.hwDraft[st.id] && S.hwDraft[st.id].qs.length) ? S.hwDraft[st.id].qs : autoHomeworkWB(st, exList, items);
+      const k = V.key;
+      const wrapOpts = V.wrapOpts || { scheduleNext: true, applyAccess: true };
+      const bundle = typeof buildAutoWrapUpBundle === 'function' ? buildAutoWrapUpBundle(st, k, false) : null;
+      const items = sessionPlan(st, k);
+      const exList = bundle ? bundle.exList : [...new Set(items.map((x) => x.ex))];
+      const o = bundle ? bundle.o : realInfo(st, { key: k, d: sesByKey(k).d });
+
+      exList.forEach((ex) => {
+        const out = V.out[ex] || 'done';
+        if (out === 'done') { S.done[st.id][ex] = true; S.lvl[st.id][ex] = 'vung'; }
+        else S.lvl[st.id][ex] = out === 'part' ? 'tam' : 'yeu';
+      });
+
+      const hwBase = bundle ? bundle.hwIds : ((S.hwDraft[st.id] && S.hwDraft[st.id].qs.length) ? S.hwDraft[st.id].qs : autoHomeworkWB(st, exList, items));
       const hwSel = hwBase.filter((id) => !V.hwOff[id]);
-      const nx = nextAfter(st, sesByKey(k));
-      if (hwSel.length) { S.hw[st.id] = { k, exs: exList, due: nx ? dk(nx.d) : dk(sesByKey(k).d), qs: hwSel }; delete S.hwRes[st.id]; evAdd({ e: 'hw', k, sid: st.id, n: hwSel.length, t: vnow(k), by: 'gv' }); }
+      const nx = (bundle && bundle.nextPlan && bundle.nextPlan.nextSes) || nextAfter(st, sesByKey(k));
+      if (hwSel.length) {
+        S.hw[st.id] = { k, exs: exList, due: nx ? dk(nx.d) : dk(sesByKey(k).d), qs: hwSel };
+        delete S.hwRes[st.id];
+        if (S.hwPins && S.hwPins[st.id]) S.hwPins[st.id] = [];
+        evAdd({ e: 'hw', k, sid: st.id, n: hwSel.length, t: vnow(k), by: 'gv' });
+      }
+
+      if (wrapOpts.scheduleNext !== false && bundle && bundle.nextPlan && bundle.nextPlan.nextSes && bundle.nextPlan.items.length) {
+        saveSessionPlan(st, bundle.nextPlan.nextSes.key, bundle.nextPlan.items, false);
+      }
+
+      if (wrapOpts.applyAccess !== false && typeof setStuAccess === 'function') {
+        if (typeof setExHiddenFor === 'function') exList.forEach((ex) => setExHiddenFor(st.id, ex, false));
+        setStuAccess(st.id, { openAnswers: false, openPractice: true, openRoute: true, openHints: true });
+      }
+
       const msg = (ui.f.g8msg || '').trim();
       const sesNote = ((S.sesNotes && S.sesNotes[k]) || '').trim();
-      S.msgs[st.id] = S.msgs[st.id] || []; S.msgs[st.id].unshift({ d: dk(sesByKey(k).d), text: msg, from: tName(st.teacher) });
+      S.msgs[st.id] = S.msgs[st.id] || [];
+      S.msgs[st.id].unshift({ d: dk(sesByKey(k).d), text: msg, from: tName(st.teacher) });
+      S.repNote = S.repNote || {};
+      S.repNote[st.id] = msg;
       S.sum[k] = { line: `${exList.map((e) => 'Ex ' + e).join(', ')} · ${o.cls.ok}/${o.cls.n} correct`, msg, note: sesNote };
-      S.sesDone[k] = true; S.extraHrs[st.id] = (S.extraHrs[st.id] || 0) + 1.5;
-      save(); ui.focus = null; ui.ws = 'report'; render();
-      toast(`Lesson wrapped up & ${hwSel.length} WB 8 homework Qs sent to ${st.short}.`); break;
+      S.sesDone[k] = true;
+      S.extraHrs[st.id] = (S.extraHrs[st.id] || 0) + 1.5;
+      save();
+      ui.focus = null;
+      ui.ws = 'report';
+      render();
+      toast(`All done! Sent ${hwSel.length} personalized HW Qs, scheduled Next Lesson & updated Parent Report.`);
+      break;
     }
 
     // Student & Parent Drawers
@@ -12317,20 +12867,34 @@ document.addEventListener('click', (e) => {
     }
     case 'hssub': {
       const targetSid = (d.k && d.k.includes('@') && !d.k.includes('#') ? d.k.split('@')[0] : null) || stu(ui.acc.hs).id;
-      const q = QM[d.q], fk = `hs_${d.src}_${d.q}`, ans = ui.f[fk] || '', ok = q && checkAns(ans, q.keys);
-      evAdd({ e: 'att', k: d.k, sid: targetSid, ex: d.ex, q: d.q, ok, ans, src: d.src, sec: 28, t: Date.now(), by: 'hs' });
+      const q = QM[d.q], fk = `hs_${d.src}_${d.q}`, ans = ui.f[fk] || '';
+      const diag = typeof diagnoseStudentMistake === 'function' ? diagnoseStudentMistake(q, ans) : { autoGraded: !!(q && q.keys && q.keys.length), ok: !!(q && checkAns(ans, q.keys)), errorTag: 'Wrong rule / formula' };
+      const ok = !!diag.ok;
+      evAdd({ e: 'att', k: d.k, sid: targetSid, ex: d.ex, q: d.q, ok, ans, diagTag: (!ok && diag.errorTag) ? diag.errorTag : '', src: d.src, sec: 28, t: Date.now(), by: 'hs' });
+      if (!ok && typeof applyAutoDiagEffects === 'function') applyAutoDiagEffects(targetSid, q, diag);
       paintD(); render(); break;
     }
     case 'hsself': {
       const targetSid = (d.k && d.k.includes('@') && !d.k.includes('#') ? d.k.split('@')[0] : null) || stu(ui.acc.hs).id;
-      const fk = `hs_${d.src}_${d.q}`;
+      const q = QM[d.q], fk = `hs_${d.src}_${d.q}`;
       if (d.v === 'pending') {
         const ans = (ui.f[fk] || '').trim();
         if (!ans) { toast('Please enter an answer before sending to your teacher.'); break; }
-        evAdd({ e: 'att', k: d.k, sid: targetSid, ex: d.ex, q: d.q, ok: null, ans, src: d.src, sec: 30, t: Date.now(), by: 'hs' });
-        toast('Sent answer to teacher.');
+        const diag = typeof diagnoseStudentMistake === 'function' ? diagnoseStudentMistake(q, ans) : { autoGraded: false, ok: null, errorTag: '' };
+        if (diag.autoGraded) {
+          evAdd({ e: 'att', k: d.k, sid: targetSid, ex: d.ex, q: d.q, ok: diag.ok, ans, diagTag: (!diag.ok && diag.errorTag) ? diag.errorTag : '', auto: true, src: d.src, sec: 30, t: Date.now(), by: 'hs' });
+          if (!diag.ok && typeof applyAutoDiagEffects === 'function') applyAutoDiagEffects(targetSid, q, diag);
+          toast(diag.ok ? 'Auto-graded: ✓ Correct!' : `Auto-graded: ✗ Incorrect (${diag.errorTag})`);
+        } else {
+          evAdd({ e: 'att', k: d.k, sid: targetSid, ex: d.ex, q: d.q, ok: null, ans, src: d.src, sec: 30, t: Date.now(), by: 'hs' });
+          toast('Sent answer to teacher.');
+        }
       } else {
-        evAdd({ e: 'att', k: d.k, sid: targetSid, ex: d.ex, q: d.q, ok: d.v === '1', src: d.src, self: true, sec: 40, t: Date.now(), by: 'hs' });
+        const ok = d.v === '1';
+        evAdd({ e: 'att', k: d.k, sid: targetSid, ex: d.ex, q: d.q, ok, src: d.src, self: true, sec: 40, t: Date.now(), by: 'hs' });
+        if (!ok && q && typeof applyAutoDiagEffects === 'function') {
+          applyAutoDiagEffects(targetSid, q, { ok: false, errorTag: 'Wrong rule / formula' });
+        }
       }
       paintD(); render(); break;
     }
@@ -12814,7 +13378,9 @@ function ensureLppState() {
       revOpen: false,
       stageTab: 'auto', // 'auto' | 'learn' | 'lb' | 'wb' | 'prog'
       adhocQ: null,
-      autoPush: false,
+      autoPush: true,
+      autoPilot: true,
+      tagsOpen: false,
       hintOpen: false,
       hintStep: 1,
       wbExp: false,
@@ -12824,6 +13390,23 @@ function ensureLppState() {
     };
   }
   return ui.lpp;
+}
+
+function computeLiveStreak(evs) {
+  const byQ = new Map();
+  (evs || []).forEach((e) => {
+    if ((e.e === 'att' || e.e === 'mark') && e.ok != null && e.q) {
+      byQ.delete(e.q);
+      byQ.set(e.q, !!e.ok);
+    }
+  });
+  const vals = [...byQ.values()];
+  let streak = 0;
+  for (let i = vals.length - 1; i >= 0; i--) {
+    if (vals[i]) streak += 1;
+    else break;
+  }
+  return streak;
 }
 
 function lppCountdownLeftSec() {
@@ -13172,6 +13755,7 @@ function renderLppBar(st, key, ctx) {
       <button class="lpp-icon-btn ${L.revOpen ? 'on' : ''}" data-act="lpp_rev" title="Session Review & Wrap-up">
         📋 Review${gradedCnt ? `<span class="lpp-rev-cnt">${gradedCnt}</span>` : ''}
       </button>
+      <button class="lpp-icon-btn is-wrap" data-act="g8end" title="1-Click End-of-Lesson Wrap-up (HW + Next Plan + Parent Report)">✓ Wrap Up</button>
       <button class="lpp-icon-btn warn" data-act="lpp_chap" title="Quick-insert topic during lesson">⚡ Teach More</button>
       <button class="lpp-icon-btn ${ui.wb && ui.wb.over ? 'on' : ''}" data-act="wb_over" title="Annotate directly on the question">✍️ Annotate</button>
       <button class="lpp-icon-btn ${ui.ov.proj ? 'on' : ''}" data-act="g8proj" title="Projector Mode (hide teacher notes & answers, key P)">${ui.ov.proj ? '✓ Projected' : '🖥 Project'}</button>
@@ -13253,7 +13837,7 @@ function lppAutoSyncCurrent(st, key) {
   const { ex, sTab, aq } = resolveLppStageTarget(curSlide);
   if (sTab === 'learn') {
     EV = EV.filter((x) => !(x.e === 'note' && x.k === key && x.ex === ex));
-    evAdd({ e: 'note', k: key, sid: st.id, ex, t: vnow(key), by: 'gv' });
+    evAdd({ e: 'note', k: key, sid: st.id, ex, auto: true, t: vnow(key), by: 'gv' });
   } else if (aq) {
     if (typeof isQHiddenFor === 'function' && isQHiddenFor(st.id, aq.id) && typeof toggleQLockFor === 'function') {
       toggleQLockFor(st.id, aq.id);
@@ -13261,8 +13845,9 @@ function lppAutoSyncCurrent(st, key) {
     if (!evK(key).some((x) => x.e === 'ex' && x.ex === aq.ex)) {
       EV.push({ e: 'ex', k: key, sid: st.id, ex: aq.ex, t: vnow(key), by: 'gv' });
     }
-    EV = EV.filter((x) => !(x.e === 'open' && x.k === key && x.q === aq.id));
-    evAdd({ e: 'open', k: key, sid: st.id, ex: aq.ex, q: aq.id, t: vnow(key), by: 'gv' });
+    const gradedQs = new Set(evK(key).filter((e) => (e.e === 'att' || e.e === 'mark') && e.q).map((e) => e.q));
+    EV = EV.filter((x) => !(x.e === 'open' && x.k === key && (x.q === aq.id || (x.auto && !gradedQs.has(x.q)))));
+    evAdd({ e: 'open', k: key, sid: st.id, ex: aq.ex, q: aq.id, auto: true, t: vnow(key), by: 'gv' });
   }
 }
 
@@ -13322,6 +13907,50 @@ function renderLppStage(st, key, ctx) {
   const stageOverlayId = sTab === 'learn' ? `LES-${ex}@over` : `${aq ? aq.id : 'Q'}@over`;
   const overStrokes = ((wb.strokes || {})[stageOverlayId] || []).length;
 
+  const evsAll = evK(key);
+  const streak = computeLiveStreak(evsAll);
+  const autoGradable = !!(aq && typeof extractAutoKeys === 'function' && extractAutoKeys(aq).length);
+  const isWbQ = !!(aq && typeof isWhiteboardQuestion === 'function' && isWhiteboardQuestion(aq));
+  const lastPulse = evsAll.filter((e) => e.e === 'pulse').slice(-1)[0];
+
+  let nbaHtml = '';
+  if (sTab !== 'learn' && aq) {
+    if (curRes && curRes.ok === false) {
+      nbaHtml = `<div class="lpp-nba is-warn tchr-only">
+        <div class="lpp-nba-txt"><b>⚡ Auto-Pilot:</b> ${errTags.length ? `Tagged <b>${esc(errTags[0])}</b>` : 'Marked Incorrect'} · 📌 Pinned for HW</div>
+        <div class="lpp-nba-acts">
+          <button class="lpp-nba-btn pri" data-act="lpp_nba_remediate" data-q="${esc(aq.id)}" data-ex="${esc(ex)}">💡 Send Hint + New Numbers</button>
+          <button class="lpp-nba-btn" data-act="g8sendhint" data-ex="${esc(ex)}" data-q="${esc(aq.id)}">📤 Hint Only</button>
+        </div>
+      </div>`;
+    } else if (curRes && curRes.ok === true && streak >= 2) {
+      nbaHtml = `<div class="lpp-nba is-up tchr-only">
+        <div class="lpp-nba-txt"><b>🔥 ${streak}-in-a-row Correct!</b> Ready to level up ${esc(st.short)}</div>
+        <div class="lpp-nba-acts">
+          <button class="lpp-nba-btn ok" data-act="lpp_nba_stepup" data-q="${esc(aq.id)}" data-ex="${esc(ex)}">🚀 Step Up Difficulty</button>
+          ${curIdx + 1 < slides.length ? `<button class="lpp-nba-btn" data-act="g8nav" data-dir="1">⏭ Next Slide</button>` : ''}
+        </div>
+      </div>`;
+    } else if (!curRes && lastPulse && (lastPulse.v === 'stuck' || lastPulse.v === 'hint')) {
+      nbaHtml = `<div class="lpp-nba is-pulse tchr-only">
+        <div class="lpp-nba-txt"><b>${lastPulse.v === 'stuck' ? '🆘' : '🤔'} ${esc(st.short)}</b> signaled “${lastPulse.v === 'stuck' ? 'Stuck!' : 'Need a hint'}”</div>
+        <div class="lpp-nba-acts">
+          <button class="lpp-nba-btn pri" data-act="g8sendhint" data-ex="${esc(ex)}" data-q="${esc(aq.id)}">📤 Send Hint S1</button>
+          <button class="lpp-nba-btn" data-act="lpp_nba_remediate" data-q="${esc(aq.id)}" data-ex="${esc(ex)}">🎲 Easier Numbers</button>
+        </div>
+      </div>`;
+    } else if (!curRes && isWbQ) {
+      nbaHtml = `<div class="lpp-nba is-wb tchr-only">
+        <div class="lpp-nba-txt"><b>✍️ Whiteboard / Discussion Q</b> — demonstrate directly or mark ✓ / ✗ below</div>
+        <div class="lpp-nba-acts">
+          <button class="lpp-nba-btn" data-act="wb_over">${wb.over ? '✓ Annotating' : '✍️ Annotate on Q'}</button>
+        </div>
+      </div>`;
+    }
+  }
+
+  const showAllTags = !!(L.tagsOpen || (curRes && curRes.ok === false));
+
   const mainBody = sTab === 'learn'
     ? renderLearnBodyHtml(ex)
     : (aq ? `<div class="live-q-zoom" style="font-size:${(V.zoom || 100) / 100}em">${renderQBody(aq)}</div>` : '<div class="empty">No questions in this source.</div>');
@@ -13330,7 +13959,7 @@ function renderLppStage(st, key, ctx) {
     ${stagePool.map((q, di) => `<button class="lpp-sdot ${aq && q.id === aq.id ? 'on' : opIds.has(q.id) ? 'is-open' : ''}" data-act="lpp_src_pick" data-q="${q.id}" data-ex="${q.ex}">${q.qn || (di + 1)}</button>`).join('')}
   </div>` : '';
 
-  const solBtnTxt = showSol ? '🙈 Hide Answer' : '👁 Show Answer';
+  const solBtnTxt = showSol ? '🙈 Hide' : '👁 Answer';
   const footLeft = sTab === 'learn'
     ? `<button class="lpp-pill-btn pri" data-act="g8projnote" data-ex="${ex}">📡 Share Lesson with ${esc(st.short)}</button>
        <button class="lpp-pill-btn" data-act="g8sendhint" data-ex="${ex}" data-q="${aq ? aq.id : ''}">📤 Send Key Hint</button>
@@ -13339,14 +13968,15 @@ function renderLppStage(st, key, ctx) {
       ? `<button class="lpp-pill-btn ${fixDone.has(curSlide.id) ? 'ok' : 'pri'}" data-act="g8fixdone" data-q="${curSlide.id}">${fixDone.has(curSlide.id) ? '✓ Reviewed' : '✓ Mark Reviewed'}</button>
          <button class="lpp-pill-btn ${L.hintOpen ? 'pri' : ''}" data-act="lpp_hint_tog">💡 Hint</button>
          <button class="lpp-pill-btn ${showSol ? 'pri' : ''}" data-act="g8sol">${solBtnTxt}</button>
-         <button class="lpp-pill-btn" data-act="g8simq" data-q="${aq ? aq.id : ''}" data-ex="${ex}">＋ Similar</button>`
+         <button class="lpp-pill-btn" data-act="lpp_gen_similar" data-q="${aq ? aq.id : ''}" data-ex="${ex}" title="Generate similar question with new numbers">🎲 New Numbers</button>
+         <button class="lpp-pill-btn is-sub" data-act="g8simq" data-q="${aq ? aq.id : ''}" data-ex="${ex}">＋ Similar</button>`
       : `<button class="lpp-pill-btn ${curRes && curRes.ok === true ? 'ok' : ''}" data-act="g8mark" data-q="${aq ? aq.id : ''}" data-ex="${ex}" data-v="1">✓ Correct</button>
          <button class="lpp-pill-btn ${curRes && curRes.ok === false ? 'bad' : ''}" data-act="g8mark" data-q="${aq ? aq.id : ''}" data-ex="${ex}" data-v="0">✗ Incorrect</button>
          <button class="lpp-pill-btn ${L.hintOpen ? 'pri' : ''}" data-act="lpp_hint_tog">💡 Hint</button>
          <button class="lpp-pill-btn ${showSol ? 'pri' : ''}" data-act="g8sol">${solBtnTxt}</button>
-         ${isAdhocQ && aq && !inPlanIds.has(aq.id) ? `<button class="lpp-pill-btn pri" data-act="g8addliveq" data-q="${aq.id}" data-ex="${ex}">＋ Add to Session</button>` : `<button class="lpp-pill-btn" data-act="g8simq" data-q="${aq ? aq.id : ''}" data-ex="${ex}">＋ Similar</button>`}
-         <button class="lpp-pill-btn" data-act="g8swapq" data-q="${aq ? aq.id : ''}" data-ex="${ex}">↻ Swap</button>
-         <button class="lpp-pill-btn" data-act="lpp_gen_similar" data-q="${aq ? aq.id : ''}" data-ex="${ex}" title="Generate similar question with new numbers">🎲 New Numbers</button>`;
+         <button class="lpp-pill-btn" data-act="lpp_gen_similar" data-q="${aq ? aq.id : ''}" data-ex="${ex}" title="Generate similar question with new numbers">🎲 New Numbers</button>
+         ${isAdhocQ && aq && !inPlanIds.has(aq.id) ? `<button class="lpp-pill-btn pri" data-act="g8addliveq" data-q="${aq.id}" data-ex="${ex}">＋ Session</button>` : `<button class="lpp-pill-btn is-sub" data-act="g8simq" data-q="${aq ? aq.id : ''}" data-ex="${ex}" title="Insert textbook similar question">＋ Sim</button>`}
+         <button class="lpp-pill-btn is-sub" data-act="g8swapq" data-q="${aq ? aq.id : ''}" data-ex="${ex}" title="Swap to another question">↻</button>`;
 
   const overToolsBar = wb.over ? `<div class="lpp-stu-status tchr-only" style="background:#eff6ff;border-color:#93c5fd">
     <span class="xs" style="font-weight:700;color:#1d4ed8">✍️ Annotating directly on the question</span>
@@ -13386,16 +14016,23 @@ function renderLppStage(st, key, ctx) {
     </div>
 
     <div class="lpp-note ${curSlide.kind === 'fix' ? 'is-fix' : ''} tchr-only">
-      <div>${noteTxt}</div>
-      ${aq ? `<div class="rowline" style="gap:4px">
-        <span class="xs" style="font-weight:700">🏷 Tags:</span>
+      <div class="rowline" style="justify-content:space-between;gap:6px;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px">${noteTxt}</div>
+        ${aq ? `<div class="rowline" style="gap:4px">
+          ${!showAllTags ? errTags.map((tag) => `<button class="err-pill on" data-act="g8errtag" data-q="${aq.id}" data-tag="${esc(tag)}">✓ ${esc(tag)}</button>`).join('') : ''}
+          <button class="err-pill" data-act="lpp_tags_tog" title="Show / hide error diagnostic tags">${showAllTags ? '🏷 Tags ▴' : '🏷 + Tag'}</button>
+        </div>` : ''}
+      </div>
+      ${aq && showAllTags ? `<div class="rowline" style="gap:4px;flex-wrap:wrap">
         ${ERROR_TAGS.map((tag) => `<button class="err-pill ${errTags.includes(tag) ? 'on' : ''}" data-act="g8errtag" data-q="${aq.id}" data-tag="${esc(tag)}">${errTags.includes(tag) ? '✓ ' : ''}${esc(tag)}</button>`).join('')}
       </div>` : ''}
     </div>
 
+    ${nbaHtml}
+
     ${overToolsBar}
 
-    ${curRes && curRes.ans ? `<div class="banner b tchr-only" style="padding:8px 12px"><span class="small">💬 <b>${esc(st.short)} submitted:</b> “${esc(curRes.ans)}”</span></div>` : ''}
+    ${curRes && curRes.ans ? `<div class="banner ${curRes.ok === false ? 'a' : curRes.ok === true ? 'g' : 'b'} tchr-only" style="padding:7px 11px"><span class="small">💬 <b>${esc(st.short)} submitted:</b> “${esc(curRes.ans)}”${curRes.ok === true ? ' · <b class="okt">✓ Auto-graded Correct</b>' : curRes.ok === false ? ` · <b class="warnt">✗ Auto-graded Incorrect</b>${curRes.diagTag ? ` · 🏷 <b>${esc(curRes.diagTag)}</b>` : ''}` : ''}</span></div>` : ''}
 
     <div class="live-q-annot-wrap ${wb.over ? 'wb-over-active' : ''}">
       ${mainBody}
@@ -13430,6 +14067,7 @@ function renderLppStage(st, key, ctx) {
         <button class="btn sm" data-act="g8zoom" data-v="-10" title="Decrease font size">A−</button>
         <button class="btn sm" data-act="g8zoom" data-v="10" title="Increase font size">A+</button>
         <span class="chip b">Ex ${esc(ex)}</span>
+        ${aq && autoGradable ? '<span class="chip g" title="Automatically graded when submitted">⚡ Auto</span>' : ''}
         ${aq ? `<span class="chip ${aq.lv === 1 ? 'g' : aq.lv === 3 ? 'r' : 'a'}">${LV4[Math.min(3, aq.lv || 1)]}</span>` : ''}
       </div>
     </div>
@@ -13864,6 +14502,70 @@ document.addEventListener('click', (e) => {
       lppAutoSyncCurrent(st, key);
       toast(`Generated new numbers (${cleanQTitle(newQ)}).`);
       render();
+      break;
+    }
+    case 'lpp_tags_tog': {
+      L.tagsOpen = !L.tagsOpen;
+      render();
+      break;
+    }
+    case 'lpp_nba_remediate': {
+      const ex = d.ex || ui.ov.ex || '2.3';
+      const srcQ = d.q ? QM[d.q] : null;
+      // 1. Auto-send Hint S1 to Student
+      const notes = ((BANK[ex] || {}).lesson || {}).notes || [];
+      const n0 = notes[pickLessonNoteIdx(ex)] || notes[0] || {};
+      const stp = (n0.steps || [])[0];
+      const hintHtml = [
+        n0.key ? `<b>${n0.key}</b>` : `<b>Focus Ex ${esc(ex)}:</b> ${esc((EXM[ex] || {}).en || (EXM[ex] || {}).vi || '')}`,
+        stp ? `<div>S1: ${stp[0]} ${stp[2] || ''}</div>` : '',
+      ].filter(Boolean).join('');
+      evAdd({ e: 'hint', k: key, sid: st.id, ex, q: d.q || '', html: hintHtml, t: vnow(key), by: 'gv' });
+
+      // 2. Generate number-swapped similar Q & mirror live to student
+      if (window.G8_GEN) {
+        const avoid = ((BANK[ex] || {}).ai || []).concat(srcQ ? [srcQ] : []).map((x) => String(x.txt || '').toLowerCase());
+        let newQ = typeof window.G8_GEN.generateSimilar === 'function' ? window.G8_GEN.generateSimilar(srcQ || { ex, txt: '' }, avoid) : null;
+        if (!newQ && typeof window.G8_GEN.generateOne === 'function') newQ = window.G8_GEN.generateOne(ex, { lv: Math.max(1, (srcQ && srcQ.lv ? srcQ.lv : 2) - 1), avoid });
+        if (newQ && typeof registerCustomQuestion === 'function') {
+          registerCustomQuestion(newQ);
+          L.stageTab = 'ai';
+          L.adhocQ = newQ.id;
+          ui.ov.sol = false;
+          EV = EV.filter((x) => !(x.e === 'open' && x.k === key && x.q === newQ.id));
+          evAdd({ e: 'open', k: key, sid: st.id, ex, q: newQ.id, auto: true, t: vnow(key), by: 'gv' });
+        }
+      }
+      L.dock = true;
+      L.dockTab = 'stu';
+      toast(`Auto-Pilot: Sent Hint S1 + pushed number-swapped follow-up to ${st.short}.`);
+      render();
+      break;
+    }
+    case 'lpp_nba_stepup': {
+      const ex = d.ex || ui.ov.ex || '2.3';
+      const srcQ = d.q ? QM[d.q] : null;
+      const curLv = (srcQ && srcQ.lv) || 1;
+      const attempted = new Set(evK(key).filter((e) => e.e === 'att' || e.e === 'mark').map((e) => e.q));
+      const b = BANK[ex] || {};
+      const progPick = (b.prog || []).find((q) => !attempted.has(q.id) && q.id !== d.q);
+      const hardPick = (b.wb || []).concat(b.lb || [], b.ai || []).find((q) => !attempted.has(q.id) && (q.lv || 1) > curLv);
+      let nextQ = progPick || hardPick || null;
+      if (!nextQ && window.G8_GEN && typeof window.G8_GEN.generateOne === 'function') {
+        nextQ = window.G8_GEN.generateOne(ex, { lv: 3 });
+        if (nextQ && typeof registerCustomQuestion === 'function') registerCustomQuestion(nextQ);
+      }
+      if (nextQ) {
+        L.stageTab = typeof srcTabOfQ === 'function' ? srcTabOfQ(nextQ) : 'prog';
+        L.adhocQ = nextQ.id;
+        ui.ov.sol = false;
+        EV = EV.filter((x) => !(x.e === 'open' && x.k === key && x.q === nextQ.id));
+        evAdd({ e: 'open', k: key, sid: st.id, ex: nextQ.ex, q: nextQ.id, auto: true, t: vnow(key), by: 'gv' });
+        toast(`Stepped up to ${cleanQTitle(nextQ)}!`);
+        render();
+      } else {
+        toast('All harder questions in this exercise completed!');
+      }
       break;
     }
     case 'g8ins':
