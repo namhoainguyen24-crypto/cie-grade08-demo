@@ -6138,7 +6138,7 @@ G['KT0580-7.1-05'][2]=()=>{const k=pk([2,3,4,0.5,1.5,2.5]),l=pk([2,4,6,8,10,12])
         last = it;
         const low = it.txt.toLowerCase();
         if (avoidSet.has(low)) continue;
-        if (preferNeg && !/[−-]\s*\d/.test(low) && t < 10) continue;
+        if (preferNeg && !/=\s*[−-]\d|\([−-]\d/.test(low) && t < 10) continue;
         if (srcBigNums.length && srcBigNums.every(n => new RegExp('\\b' + n + '\\b').test(low))) continue;
         return it;
       }
@@ -6151,7 +6151,7 @@ G['KT0580-7.1-05'][2]=()=>{const k=pk([2,3,4,0.5,1.5,2.5]),l=pk([2,4,6,8,10,12])
         (G[sk] || []).forEach((_, ti) => {
           if (negSk != null) return;
           const probe = _getProbeForTemplate(sk, ti);
-          if (probe && /[−-]\s*\d/.test(probe)) { negSk = sk; negTi = ti; }
+          if (probe && /=\s*[−-]\d|\([−-]\d/.test(probe)) { negSk = sk; negTi = ti; }
         });
       });
       if (negSk != null) return _pickDiff({ skill: negSk, tmplIdx: negTi });
