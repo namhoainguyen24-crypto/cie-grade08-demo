@@ -6004,11 +6004,23 @@ G['KT0580-7.1-05'][2]=()=>{const k=pk([2,3,4,0.5,1.5,2.5]),l=pk([2,4,6,8,10,12])
     );
   }
 
+  // Easy (lv=1) linear negative substitution warm-ups for Ex 2.2 (keeps remediation at source difficulty)
+  WARM['KT0580-2.1-02'] = [
+    () => { const k = ri(3, 9), v = ri(2, 6), ans = -k * v; return Q.num(`Use the formula *H* = *kv* to work out the value of *H* when *k* = ${k} and *v* = ${fm(-v)}.`, ans, `*H* = ${k} × (${fm(-v)}) = ${fm(ans)}.`); },
+    () => { const a = ri(2, 6), p = ri(2, 6), b = ri(2, 12), ans = -a * p + b; return Q.num(`Work out ${a}*p* + ${b} when *p* = ${fm(-p)}.`, ans, `${a} × (${fm(-p)}) + ${b} = ${fm(-a * p)} + ${b} = ${fm(ans)}.`); },
+  ];
+
   const EX_SKILLS = {"1.1": ["KT0580-1.1-02", "KT0580-1.1-03", "KT0580-1.1-04", "KT0580-1.1-05", "KT0580-1.1-06", "KT0580-1.1-07"], "1.2": ["KT0580-1.6-02"], "1.3": ["KT0580-1.1-09", "KT0580-1.3-01", "KT0580-1.3-02"], "1.4": ["KT0580-1.7-01"], "2.1": ["KT0580-2.1-01"], "2.2": ["KT0580-2.1-02", "KT0580-2.5-04"], "2.3": ["KT0580-2.2-01", "KT0580-2.2-02", "KT0580-2.4-01"], "2.4": ["KT0580-2.2-05"], "2.5": ["KT0580-2.5-01", "KT0580-2.5-02"], "2.6": ["KT0580-2.6-01", "KT0580-2.6-02"], "3.1": ["KT0580-1.16-02", "KT0580-1.6-01"], "3.2": ["KT0580-1.9-01", "KT0580-1.9-02", "KT0580-1.9-03"], "4.1": ["KT0580-1.5-01", "KT0580-1.5-02"], "4.2": ["KT0580-1.6-01", "KT0580-1.16-01"], "4.3": ["KT0580-1.6-01"], "4.4": ["KT0580-1.6-03", "KT0580-1.14-01", "KT0580-1.6-01"], "5.1": ["KT0580-4.6-02"], "5.2": ["KT0580-4.6-01"], "5.3": ["KT0580-4.2-01", "KT0580-4.2-02", "KT0580-4.2-04"], "6.1": ["KT0580-9.1-01", "KT0580-9.1-02"], "6.2": ["KT0580-9.1-01"], "7.1": ["KT0580-1.4-01", "KT0580-1.4-03", "KT0580-1.4-04"], "7.2": ["KT0580-1.5-01"], "7.3": ["KT0580-1.4-02", "KT0580-1.6-04", "KT0580-1.1-08"], "7.4": ["KT0580-1.6-04"], "7.5": ["KT0580-1.6-04"], "7.6": ["KT0580-1.6-04"], "8.1": ["KT0580-4.1-02", "KT0580-4.2-03", "KT0580-4.5-01", "KT0580-4.5-02"], "8.2": ["KT0580-4.1-03", "KT0580-5.3-01"], "8.3": ["KT0580-4.2-03"], "9.1": ["KT0580-2.7-01"], "9.2": ["KT0580-2.7-02", "KT0580-2.7-03", "KT0580-2.7-01"], "9.3": ["KT0580-2.7-02", "KT0580-2.7-03"], "9.4": ["KT0580-2.13-01"], "10.1": ["KT0580-1.13-02", "KT0580-1.13-03", "KT0580-1.13-04", "KT0580-1.13-01"], "10.2": ["KT0580-1.13-03"], "11.1": ["KT0580-3.5-01", "KT0580-3.5-02", "KT0580-3.2-01"], "11.2": ["KT0580-3.2-01"], "11.3": ["KT0580-3.3-01", "KT0580-3.6-01", "KT0580-3.5-01"], "11.4": ["KT0580-2.9-01", "KT0580-2.9-02", "KT0580-2.10-03"], "12.1": ["KT0580-1.11-01"], "12.2": ["KT0580-1.11-02"], "12.3": ["KT0580-1.11-03"], "13.1": ["KT0580-8.1-01", "KT0580-8.1-02", "KT0580-8.1-03", "KT0580-8.3-01"], "13.2": ["KT0580-8.2-01", "KT0580-8.2-02"], "14.1": ["KT0580-4.3-02", "KT0580-4.3-01"], "14.2": ["KT0580-3.4-02"], "14.3": ["KT0580-7.1-01", "KT0580-7.2-01", "KT0580-7.1-07", "KT0580-4.1-04"], "14.4": ["KT0580-7.1-02", "KT0580-7.1-03"], "14.5": ["KT0580-7.1-09", "KT0580-14.5-01"], "14.6": ["KT0580-7.1-05"], "15.1": ["KT0580-5.1-01"], "15.2": ["KT0580-5.2-02", "KT0580-5.5-01"], "15.3": ["KT0580-5.4-01", "KT0580-5.4-05", "KT0580-5.4-06", "KT0580-5.5-03"], "15.4": ["KT0580-5.4-02", "KT0580-5.4-04"], "16.1": ["KT0580-9.4-01"], "16.2": ["KT0580-9.2-01"], "16.3": ["KT0580-9.4-03"], "16.4": ["KT0580-9.4-02"], "16.5": ["KT0580-9.5-01", "KT0580-9.5-02", "KT0580-9.2-01"], "16.6": ["KT0580-9.2-02", "KT0580-9.3-01", "KT0580-9.3-02", "KT0580-9.3-03", "KT0580-9.3-04"]};
 
   const _sigCache = {};
   function stripTags(h) {
-    return String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const sup = (d) => String(d).replace(/[0-9]/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c] || c);
+    return String(h || '')
+      .replace(/<sup>(\d+)<\/sup>/gi, (_, d) => sup(d))
+      .replace(/<\/?(?:var|b|i|em|strong|span)(?:\s[^>]*)?>/gi, (m) => (/^<span/i.test(m) && !m.includes('m-expr') ? ' ' : ''))
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
   function normPromptKey(t) {
     return String(t || '').toLowerCase().replace(/[0-9]+/g, '#').replace(/[^a-z#]+/g, ' ').trim();
@@ -6073,10 +6085,10 @@ G['KT0580-7.1-05'][2]=()=>{const k=pk([2,3,4,0.5,1.5,2.5]),l=pk([2,4,6,8,10,12])
   function skillsForEx(ex) {
     return (EX_SKILLS[ex] || []).slice();
   }
-  function _getProbeForTemplate(skill, idx) {
-    const k = skill + '#' + idx;
+  function _getProbeForTemplate(skill, idx, isWarm) {
+    const k = (isWarm ? 'W:' : '') + skill + '#' + idx;
     if (_sigCache[k] !== undefined) return _sigCache[k];
-    const fns = G[skill];
+    const fns = isWarm ? WARM[skill] : G[skill];
     if (!fns || !fns[idx]) { _sigCache[k] = ''; return ''; }
     try {
       const r = fns[idx]();
@@ -6092,7 +6104,7 @@ G['KT0580-7.1-05'][2]=()=>{const k=pk([2,3,4,0.5,1.5,2.5]),l=pk([2,4,6,8,10,12])
     let best = null;
     for (let attempt = 0; attempt < 24; attempt++) {
       const sk = opts.skill || skills[attempt % skills.length];
-      const useWarm = opts.warm && WARM[sk] && WARM[sk].length && attempt % 2 === 0;
+      const useWarm = opts.warm && WARM[sk] && WARM[sk].length && (opts.tmplIdx != null || attempt % 2 === 0);
       const pool = useWarm ? WARM[sk] : (G[sk] || []);
       if (!pool.length) continue;
       const tIdx = (opts.tmplIdx != null && opts.tmplIdx < pool.length && attempt < 10)
@@ -6173,23 +6185,31 @@ G['KT0580-7.1-05'][2]=()=>{const k=pk([2,3,4,0.5,1.5,2.5]),l=pk([2,4,6,8,10,12])
       }
       return last;
     }
+    const maxLv = opts.maxLv || (preferNeg && q.lv ? q.lv : 3);
     if (preferNeg && skills.length) {
       const negCands = [];
       skills.forEach((sk) => {
+        (WARM[sk] || []).forEach((_, ti) => {
+          const probe = _getProbeForTemplate(sk, ti, true);
+          if (probe && negPat.test(probe)) negCands.push({ sk, ti, warm: true, lv: 1 });
+        });
         (G[sk] || []).forEach((_, ti) => {
-          const probe = _getProbeForTemplate(sk, ti);
-          if (probe && negPat.test(probe)) negCands.push({ sk, ti });
+          const probe = _getProbeForTemplate(sk, ti, false);
+          const lv = ti <= 1 ? 1 : ti <= 3 ? 2 : 3;
+          if (probe && negPat.test(probe)) negCands.push({ sk, ti, warm: false, lv });
         });
       });
-      if (negCands.length) {
-        const startOff = avoidSet.size % negCands.length;
-        for (let ci = 0; ci < negCands.length; ci++) {
-          const cand = negCands[(startOff + ci) % negCands.length];
-          const picked = _pickDiff({ skill: cand.sk, tmplIdx: cand.ti });
+      const pool = negCands.filter((c) => c.lv <= maxLv);
+      const useCands = pool.length ? pool : negCands;
+      if (useCands.length) {
+        const startOff = avoidSet.size % useCands.length;
+        for (let ci = 0; ci < useCands.length; ci++) {
+          const cand = useCands[(startOff + ci) % useCands.length];
+          const picked = _pickDiff({ skill: cand.sk, tmplIdx: cand.ti, warm: cand.warm });
           if (picked && !avoidSet.has(picked.txt.toLowerCase())) return picked;
         }
-        const firstCand = negCands[startOff];
-        return _pickDiff({ skill: firstCand.sk, tmplIdx: firstCand.ti });
+        const firstCand = useCands[startOff];
+        return _pickDiff({ skill: firstCand.sk, tmplIdx: firstCand.ti, warm: firstCand.warm });
       }
     }
     if (q.skill && G[q.skill] && q.tmplIdx != null) {
@@ -7460,7 +7480,7 @@ function renderMatchWidget(q, parsed) {
     <div class="m-match-bar">
       ${statusHtml}
       <div class="rowline" style="gap:6px">
-        ${canCheck ? `<button type="button" class="btn sm pri" data-act="match_check" data-q="${esc(q.id)}" ${pairedCnt ? '' : 'disabled'}>✓ Check</button>` : ''}
+        ${canCheck ? `<button type="button" class="btn sm pri" data-act="match_check" data-q="${esc(q.id)}" ${pairedCnt ? '' : 'disabled'}>✓ Check Answer</button>` : ''}
         <button type="button" class="btn sm" data-act="match_clear" data-q="${esc(q.id)}">↺ Clear</button>
       </div>
     </div>
@@ -7547,6 +7567,92 @@ function renderSolBody(q) {
   return `<div class="m-ans">${q.sol || ''}${q.ans ? `<p class="m-p"><b>Answer:</b> ${esc(q.ans)}</p>` : ''}</div>`;
 }
 
+function _exNorm(s) {
+  return String(s || '').toLowerCase().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/\s+/g, '').replace(/\*(?=[a-z(])/g, '');
+}
+function _canonPolyMap(str) {
+  const s = _exNorm(str).replace(/^\+/, '').replace(/\*(?=[a-z])/g, '');
+  if (!s || /[()\/=<>≤≥,;:]/.test(s)) return null;
+  const terms = s.match(/[+-]?[^+-]+/g);
+  if (!terms || terms.join('') !== s) return null;
+  const map = new Map();
+  for (const t of terms) {
+    const m = t.match(/^([+-]?)(\d+(?:\.\d+)?)?((?:[a-z](?:\^\d+)?)+)?$/);
+    if (!m || (!m[2] && !m[3])) return null;
+    const sign = m[1] === '-' ? -1 : 1;
+    const coeff = (m[2] != null && m[2] !== '' ? Number(m[2]) : 1) * sign;
+    if (Number.isNaN(coeff)) return null;
+    const vExp = {};
+    let deg = 0;
+    const tail = m[3] || '';
+    if (tail) {
+      let matchedLen = 0;
+      const vr = /([a-z])(?:\^(\d+))?/g;
+      let vm;
+      while ((vm = vr.exec(tail))) {
+        matchedLen += vm[0].length;
+        const exp = vm[2] ? Number(vm[2]) : 1;
+        vExp[vm[1]] = (vExp[vm[1]] || 0) + exp;
+        deg += exp;
+      }
+      if (matchedLen !== tail.length) return null;
+    }
+    const vk = Object.keys(vExp).sort().filter((v) => vExp[v] > 0).map((v) => (vExp[v] === 1 ? v : `${v}^${vExp[v]}`)).join('');
+    if (map.has(vk)) return null; // unsimplified like 10x + 5x must NOT match 15x
+    map.set(vk, { c: coeff, deg });
+  }
+  return map;
+}
+function _fmtPolyMap(map) {
+  if (!map) return null;
+  const entries = [...map.entries()].filter(([, v]) => Math.abs(v.c) > 1e-9);
+  if (!entries.length) return '0';
+  entries.sort((a, b) => (b[1].deg - a[1].deg) || a[0].localeCompare(b[0]));
+  return entries.map(([vk, { c }], idx) => {
+    const abs = Math.round(Math.abs(c) * 1e6) / 1e6;
+    const body = vk ? (Math.abs(abs - 1) < 1e-9 ? vk : `${abs}${vk}`) : String(abs);
+    return idx === 0 ? (c < 0 ? '-' : '') + body : (c < 0 ? '-' : '+') + body;
+  }).join('');
+}
+function _canonPoly(str) {
+  return _fmtPolyMap(_canonPolyMap(str));
+}
+function _canonFactored(str) {
+  let s = _exNorm(str).replace(/^\+/, '');
+  if (!s.includes('(') || /[=<>≤≥\/,;:]/.test(s)) return null;
+  const om = s.match(/^([+-]?(?:\d+(?:\.\d+)?)?(?:[a-z](?:\^\d+)?)?)\*?(?=\()/);
+  if (!om) return null;
+  const outerRaw = om[1];
+  let rest = s.slice(om[0].length);
+  const groups = [];
+  while (rest.length) {
+    if (rest[0] === '*') rest = rest.slice(1);
+    if (rest[0] !== '(') return null;
+    const close = rest.indexOf(')');
+    if (close < 2) return null;
+    const inner = rest.slice(1, close);
+    if (inner.includes('(')) return null;
+    const cp = _canonPoly(inner);
+    if (!cp) return null;
+    groups.push(cp);
+    rest = rest.slice(close + 1);
+  }
+  if (!groups.length) return null;
+  let outer = '';
+  if (outerRaw) {
+    if (outerRaw === '-') outer = '-';
+    else if (outerRaw !== '+') {
+      outer = _canonPoly(outerRaw);
+      if (!outer) return null;
+    }
+  }
+  groups.sort();
+  return `${outer}(${groups.join(')(')})`;
+}
+function _canonSide(str) {
+  return _canonPoly(str) || _canonFactored(str) || _exNorm(str);
+}
+
 // Flexible answer grader (integers, fractions, mixed numbers, algebraic expressions)
 function checkAns(input, keys) {
   if (!keys || !keys.length) return false;
@@ -7558,16 +7664,31 @@ function checkAns(input, keys) {
     m = s.match(/^(-?\d+)\s*\/\s*(\d+)$/);
     return m && +m[2] ? { v: m[1] / m[2], n: +m[1], d: +m[2] } : null;
   };
-  const exn = (s) => String(s || '').toLowerCase().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/\s+/g, '').replace(/\*(?=[a-z(])/g, '');
   const ip = String(input || '').trim();
   if (!ip) return false;
+  const pIp = _canonPoly(ip);
+  const fIp = _canonFactored(ip);
+  const eqIp = ip.includes('=') && !/[<>]/.test(ip) ? ip.split('=') : null;
   return keys.some((k) => {
     const ks = String(k).replace(/[−–]/g, '-').trim();
     const f1 = frv(ip), f2 = frv(ks);
     if (f1 && f2 && gcd(f1.n, f1.d) === 1 && Math.abs(f1.v - f2.v) < 1e-6) return true;
     const n1 = Number(ip.replace(',', '.')), n2 = Number(ks.replace(',', '.'));
     if (!Number.isNaN(n1) && !Number.isNaN(n2) && Math.abs(n1 - n2) < 1e-4) return true;
-    return exn(ip) === exn(ks);
+    if (_exNorm(ip) === _exNorm(ks)) return true;
+    const pKs = _canonPoly(ks);
+    if (pIp && pKs && pIp === pKs) return true;
+    const fKs = _canonFactored(ks);
+    if (fIp && fKs && fIp === fKs) return true;
+    if (eqIp && eqIp.length === 2 && ks.includes('=') && !/[<>]/.test(ks)) {
+      const eqKs = ks.split('=');
+      if (eqKs.length === 2) {
+        const l1 = _canonSide(eqIp[0]), r1 = _canonSide(eqIp[1]);
+        const l2 = _canonSide(eqKs[0]), r2 = _canonSide(eqKs[1]);
+        if ((l1 === l2 && r1 === r2) || (l1 === r2 && r1 === l2)) return true;
+      }
+    }
+    return false;
   });
 }
 
@@ -7721,12 +7842,14 @@ function gradeFillBlanks(q, fillMap) {
 
 function plainQPreview(q, maxLen = 74) {
   if (!q) return '';
+  const sup = (d) => String(d).replace(/[0-9]/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c] || c);
   let src = String(q.qHtml || q.txt || '');
   src = src
     .replace(/<span class="m-hint">[\s\S]*?<\/span>/gi, ' ')
     .replace(/<span class="m-box">[\s\S]*?<\/span>/gi, '□')
     .replace(/<span class="m-frac">\s*<span class="m-num">([\s\S]*?)<\/span>\s*<span class="m-den">([\s\S]*?)<\/span>\s*<\/span>/gi, '$1/$2')
-    .replace(/<sup>(\d+)<\/sup>/gi, '^$1')
+    .replace(/<sup>(\d+)<\/sup>/gi, (_, d) => sup(d))
+    .replace(/<\/?(?:var|b|i|em|strong)(?:\s[^>]*)?>/gi, '')
     .replace(/<br\s*\/?>/gi, ' ')
     .replace(/<\/(?:p|div)>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
@@ -7791,6 +7914,18 @@ function diagnoseStudentMistake(q, stuAns) {
       }
     }
   }
+  const mIp = _canonPolyMap(ip);
+  if (mIp && keys.some((k) => {
+    const mK = _canonPolyMap(k);
+    if (!mK || mIp.size !== mK.size) return false;
+    for (const [vk, v] of mIp.entries()) {
+      const kv = mK.get(vk);
+      if (!kv || Math.abs(Math.abs(v.c) - Math.abs(kv.c)) > 1e-6) return false;
+    }
+    return true;
+  })) {
+    return { autoGraded: true, ok: false, errorTag: 'Sign error (±)', reason: 'Sign mismatch in expression' };
+  }
   const normBase = (s) => String(s || '').toLowerCase().replace(/[−–+\s]/g, '').replace(/[×·]/g, '*').replace(/²/g, '^2').replace(/³/g, '^3').replace(/\*(?=[a-z(])/g, '');
   const ipBase = normBase(ip);
   if (ipBase && keys.some((k) => normBase(k) === ipBase)) {
@@ -7801,6 +7936,36 @@ function diagnoseStudentMistake(q, stuAns) {
     return { autoGraded: true, ok: false, errorTag: 'Missed condition', reason: 'Check rounding or form condition' };
   }
   return { autoGraded: true, ok: false, errorTag: 'Wrong rule / formula', reason: 'Method or formula mismatch' };
+}
+
+function buildStudentTip(q, diagTag) {
+  const ex = (q && q.ex) || '';
+  const tag = diagTag || '';
+  if (ex === '2.3') {
+    if (tag === 'Sign error (±)') return 'Watch the signs when multiplying out the bracket: + × − = − and − × − = +.';
+    if (tag === 'Missing working steps') return 'Fill in every blank after expanding the bracket.';
+    return 'Multiply the term outside the bracket by EVERY term inside (do not forget the second term!).';
+  }
+  if (ex === '2.4') return 'Take out the highest common factor (HCF) of every term, then expand back to check.';
+  if (ex === '2.5') return 'Apply the same inverse operation to both sides of the equation step by step.';
+  if (ex === '2.2') {
+    if (tag === 'Sign error (±)') return 'Put negative values in brackets before multiplying or squaring (e.g. (−3)² = 9).';
+    if (tag === 'Missing working steps') return 'Substitute each number and complete every blank carefully.';
+    return 'Substitute each letter carefully and follow BIDMAS (indices before multiply/add).';
+  }
+  if (ex === '2.1') return 'Check the wording order carefully (e.g. "subtract 5 from 3n" means 3n − 5).';
+  if (ex === '1.1') return 'Check whether the question asks for factors (divisors) or multiples (times-table values).';
+  if (ex === '1.2') return 'Same signs multiply/divide to +, opposite signs multiply/divide to −.';
+  if (tag === 'Sign error (±)') return 'Watch your + and − signs carefully!';
+  if (tag === 'Arithmetic slip') return 'Check each arithmetic step carefully.';
+  if (tag === 'Missing working steps') return 'Fill in every blank or step before checking.';
+  if (tag === 'Missed condition') return 'Re-read every condition in the question carefully.';
+  const notes = (BANK[ex] && BANK[ex].lesson && BANK[ex].lesson.notes) || [];
+  const n0 = notes[pickLessonNoteIdx(ex, q)] || notes[0];
+  if (n0 && (n0.watch || n0.key)) {
+    return String(n0.watch || n0.key).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  return 'Double-check your method and try again.';
 }
 
 function applyAutoDiagEffects(sid, q, diag) {
@@ -7824,7 +7989,7 @@ function buildAutoWrapUpBundle(st, key, forceRegen = false) {
   const evs = evK(key);
   const o = realInfo(st, { key, d: ses.d });
   const s0 = startOf(key);
-  const totMin = s0 ? Math.min(90, Math.max(5, mm4(vnow(key) - s0.t))) : 60;
+  const totMin = s0 ? Math.min(90, Math.max(1, mm4(vnow(key) - s0.t))) : 60;
 
   const attsMap = {};
   evs.forEach((e) => { if ((e.e === 'att' || e.e === 'mark') && e.q) attsMap[e.q] = e; });
@@ -10552,13 +10717,7 @@ function renderStudentCard(q, ctx) {
   const partKeys = typeof extractPartKeys === 'function' ? extractPartKeys(q) : [];
   const autoKeys = partKeys.length ? [] : (typeof extractAutoKeys === 'function' ? extractAutoKeys(q) : (q.keys || []));
   const hasInlineBoxes = /<span class="m-box">/.test(String(q.qHtml || ''));
-  const stuTipMap = {
-    'Sign error (±)': 'Watch your + and − signs carefully!',
-    'Arithmetic slip': 'Check your arithmetic step by step.',
-    'Wrong rule / formula': 'Check order of operations and substitute each number carefully.',
-    'Missed condition': 'Re-read every condition in the question.',
-    'Missing working steps': 'Write out each step clearly before computing.',
-  };
+  const isMatchQ = typeof parseMatchQuestion === 'function' && !!parseMatchQuestion(q);
 
   // Compute trailing live streak / miss streak in current session
   const sessGraded = isLiveCtx ? EV.filter((e) => (e.e === 'att' || e.e === 'mark') && e.k === ctx.k && e.ok != null) : [];
@@ -10568,13 +10727,53 @@ function renderStudentCard(q, ctx) {
     else { if (liveStreak) break; missStreak += 1; }
   }
 
+  const buildInputAct = (isRetry = false) => {
+    if (isMatchQ) return '';
+    const checkLbl = isRetry ? '🔄 Try Again' : '✓ Check Answer';
+    if (hasInlineBoxes) {
+      const canGradeInline = partKeys.length >= 2 || (autoKeys && autoKeys.length);
+      const submitRow = `<div class="rowline" style="justify-content:flex-end;gap:8px"><button class="btn sm pri" data-act="hssub_mbox" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}">${canGradeInline ? checkLbl : (isLiveCtx ? '📤 Send Completed Blanks to Teacher' : '📤 Save Working')}</button></div>`;
+      return (isLiveCtx || canGradeInline || !canAns)
+        ? `${submitRow}${!isLiveCtx && !canGradeInline && !canAns ? '<div class="xs mute" style="margin-top:4px">🔒 Official answers locked by teacher</div>' : ''}`
+        : shown
+          ? `${submitRow}<details class="sol-det" open style="margin-top:6px"><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details><div class="rowline" style="margin-top:8px"><button class="btn sm pri" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="1">✓ I got it right</button><button class="btn sm" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="0">✗ Needs review</button></div>`
+          : `${submitRow}<div style="margin-top:6px"><button class="btn sm" data-act="hsshow" data-k="${fk}">Show answer to self-check</button></div>`;
+    }
+    if (partKeys.length >= 2) {
+      return `<div class="stack" style="gap:8px">
+        <div class="rowline" style="gap:8px;flex-wrap:wrap">
+          ${partKeys.map((p) => {
+            const pKey = `${fk}_p_${p.lbl}`;
+            return `<label class="rowline" style="gap:4px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:3px 7px">
+              <b class="xs">${esc(p.lbl)}</b>
+              <input class="ctl" style="width:76px;padding:4px 7px;font-size:13px" type="text" data-bind="${pKey}" value="${esc(ui.f[pKey] || '')}" placeholder="Answer">
+            </label>`;
+          }).join('')}
+          <button class="btn sm pri" data-act="hssub_multi" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}">${checkLbl}</button>
+        </div>
+      </div>`;
+    }
+    if (autoKeys && autoKeys.length) {
+      return `<div class="rowline"><input class="ctl" style="flex:1" type="text" data-bind="${fk}" value="${esc(ui.f[fk] || '')}" placeholder="Enter answer (auto-graded)…"><button class="btn sm pri" data-act="hssub" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}">${checkLbl}</button></div>`;
+    }
+    const typedRow = `<div class="rowline" style="margin-bottom:8px"><input class="ctl" style="flex:1;min-width:120px" type="text" data-bind="${fk}" value="${esc(ui.f[fk] || '')}" placeholder="${isLiveCtx ? 'Type working or answer for teacher…' : 'Type working or final answer…'}"><button class="btn sm pri" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="pending">${isLiveCtx ? '📤 Send to Teacher' : '📤 Save Working'}</button></div>`;
+    return isLiveCtx ? typedRow
+      : !canAns
+        ? `${typedRow}<div class="xs mute">🔒 Official answers locked by teacher</div>`
+        : shown
+          ? `${typedRow}<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>
+             <div class="rowline" style="margin-top:8px"><button class="btn sm pri" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="1">✓ I got it right</button><button class="btn sm" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="0">✗ Needs review</button></div>`
+          : `${typedRow}<button class="btn sm" data-act="hsshow" data-k="${fk}">Show answer to self-check</button>`;
+  };
+
   let act = '';
   if (a) {
     if (a.ok == null) {
-      act = `<div class="banner b" style="padding:8px 12px"><span class="small"><b>📤 Sent to teacher:</b> “${esc(a.ans || '')}”</span></div>
-        ${!allowSelfPeek ? '' : shown ? `<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>` : `<div style="margin-top:6px"><button class="btn sm" data-act="hsshow" data-k="${fk}">Show answer to self-check</button></div>`}`;
+      const savedLbl = isLiveCtx ? '📤 Sent to teacher:' : '✓ Working saved:';
+      act = `<div class="banner b" style="padding:8px 12px"><span class="small"><b>${savedLbl}</b> “${esc(a.ans || '')}”</span></div>
+        ${!isLiveCtx ? `<div style="margin-top:8px">${buildInputAct(true)}</div>` : ''}`;
     } else {
-      const stuTip = !a.ok && a.diagTag ? (stuTipMap[a.diagTag] || 'Double-check your steps and try again.') : '';
+      const stuTip = !a.ok ? (typeof buildStudentTip === 'function' ? buildStudentTip(q, a.diagTag) : 'Double-check your steps and try again.') : '';
       const partBadges = Array.isArray(a.partRes) ? `<div class="rowline" style="gap:5px;flex-wrap:wrap;margin-top:4px">${a.partRes.map((p) => `<span class="chip ${p.ok ? 'g' : 'r'}" style="font-size:11px"><b>${esc(p.lbl)}:</b> ${esc(p.val || '—')} ${p.ok ? '✓' : '✗'}</span>`).join('')}</div>` : '';
       let nextLoopAct = '';
       if (isLiveCtx && !ctx.isArchive) {
@@ -10599,49 +10798,25 @@ function renderStudentCard(q, ctx) {
           </div>`;
         }
       }
+      const wrongHeadline = isMatchQ
+        ? '✗ Some pairs need another look — adjust pairs above and click ✓ Check Answer'
+        : !isLiveCtx
+          ? `✗ Not quite right — edit your answer below and click 🔄 Try Again`
+          : `✗ Not quite right${a.partRes ? '' : ' — give it another try'}`;
       act = `<div class="banner ${a.ok ? 'g' : 'r'}" style="padding:8px 12px;flex-direction:column;align-items:flex-start">
-          <span class="small"><b>${a.ok ? '✓ Spot on! Correct' : `✗ Not quite right${a.partRes ? '' : ' — give it another try'}`}</b>${!a.partRes && a.ans ? ` · You entered: “${esc(a.ans)}”` : a.partRes ? '' : ' · self-checked'}</span>
+          <span class="small"><b>${a.ok ? '✓ Spot on! Correct' : wrongHeadline}</b>${!a.partRes && a.ans ? ` · You entered: “${esc(a.ans)}”` : a.partRes ? '' : ' · self-checked'}</span>
           ${partBadges}
-          ${!isLiveCtx && stuTip ? `<div class="xs mute" style="margin-top:3px">💡 ${esc(stuTip)}</div>` : ''}
+          ${!isLiveCtx && stuTip ? `<div class="xs" style="margin-top:3px;color:#92400e">💡 ${esc(stuTip)}</div>` : ''}
           ${nextLoopAct}
         </div>
-        ${allowSelfPeek && (!a.ok || shown) ? `<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>` : (!isLiveCtx && !canAns) ? '<div class="xs mute" style="margin-top:6px">🔒 Official answers locked by teacher</div>' : ''}`;
+        ${!a.ok && !isLiveCtx && !isMatchQ ? `<div style="margin-top:8px">${buildInputAct(true)}</div>` : ''}
+        ${allowSelfPeek && (shown && (a.ok || !isMatchQ)) ? `<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>` : (!isLiveCtx && !canAns && !a.ok) ? '<div class="xs mute" style="margin-top:6px">🔒 Official answers locked by teacher</div>' : ''}`;
     }
-  } else if (hasInlineBoxes) {
-    const canGradeInline = partKeys.length >= 2 || (autoKeys && autoKeys.length);
-    const submitRow = `<div class="rowline" style="justify-content:flex-end;gap:8px"><button class="btn sm pri" data-act="hssub_mbox" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}">${canGradeInline ? 'Submit & Check' : '📤 Send Completed Blanks to Teacher'}</button></div>`;
-    act = (isLiveCtx || canGradeInline || !canAns)
-      ? `${submitRow}${!isLiveCtx && !canGradeInline && !canAns ? '<div class="xs mute" style="margin-top:4px">🔒 Official answers locked by teacher</div>' : ''}`
-      : shown
-        ? `${submitRow}<details class="sol-det" open style="margin-top:6px"><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details><div class="rowline" style="margin-top:8px"><button class="btn sm pri" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="1">✓ I got it right</button><button class="btn sm" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="0">✗ Needs review</button></div>`
-        : `${submitRow}<div style="margin-top:6px"><button class="btn sm" data-act="hsshow" data-k="${fk}">Show answer to self-check</button></div>`;
-  } else if (partKeys.length >= 2) {
-    act = `<div class="stack" style="gap:8px">
-      <div class="rowline" style="gap:8px;flex-wrap:wrap">
-        ${partKeys.map((p) => {
-          const pKey = `${fk}_p_${p.lbl}`;
-          return `<label class="rowline" style="gap:4px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:3px 7px">
-            <b class="xs">${esc(p.lbl)}</b>
-            <input class="ctl" style="width:76px;padding:4px 7px;font-size:13px" type="text" data-bind="${pKey}" value="${esc(ui.f[pKey] || '')}" placeholder="Answer">
-          </label>`;
-        }).join('')}
-        <button class="btn sm pri" data-act="hssub_multi" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}">Submit & Check</button>
-      </div>
-    </div>`;
-  } else if (autoKeys && autoKeys.length) {
-    act = `<div class="rowline"><input class="ctl" style="flex:1" type="text" data-bind="${fk}" value="${esc(ui.f[fk] || '')}" placeholder="Enter answer (auto-graded)…"><button class="btn sm pri" data-act="hssub" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}">Submit & Check</button></div>`;
   } else {
-    const typedRow = `<div class="rowline" style="margin-bottom:8px"><input class="ctl" style="flex:1;min-width:120px" type="text" data-bind="${fk}" value="${esc(ui.f[fk] || '')}" placeholder="Type working or answer for teacher…"><button class="btn sm pri" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="pending">📤 Send to Teacher</button></div>`;
-    act = isLiveCtx ? typedRow
-      : !canAns
-        ? `${typedRow}<div class="xs mute">🔒 Official answers locked by teacher</div>`
-        : shown
-          ? `${typedRow}<details class="sol-det" open><summary>Official Answer</summary><div class="sol-body">${renderSolBody(q)}</div></details>
-             <div class="rowline" style="margin-top:8px"><button class="btn sm pri" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="1">✓ I got it right</button><button class="btn sm" data-act="hsself" data-q="${q.id}" data-ex="${q.ex}" data-k="${ctx.k}" data-src="${ctx.src}" data-v="0">✗ Needs review</button></div>`
-          : `${typedRow}<button class="btn sm" data-act="hsshow" data-k="${fk}">Show answer to self-check</button>`;
+    act = buildInputAct(false);
   }
   const titleStr = ctx.titleOverride || cleanQTitle(q);
-  return `<div class="card" style="padding:14px"><div class="rowline" style="margin-bottom:8px"><b class="small">${esc(titleStr)}</b><span class="xs mute">· ${esc(cleanQMeta(q))}</span></div>${renderQBody(q)}<div style="margin-top:10px">${act}</div></div>`;
+  return `<div class="card" style="padding:14px"><div class="rowline" style="margin-bottom:8px"><b class="small">${esc(titleStr)}</b><span class="xs mute">· ${esc(cleanQMeta(q))}</span></div>${renderQBody(q)}${act ? `<div style="margin-top:10px">${act}</div>` : ''}</div>`;
 }
 
 function renderStudentLiveCard(st, embed = false) {
@@ -10655,11 +10830,21 @@ function renderStudentLiveCard(st, embed = false) {
   const nt = evs.filter((e) => e.e === 'note').slice(-1)[0];
   const doneSet = new Set(evs.filter((e) => e.e === 'att' && e.src === 'lop').map((e) => e.q));
   const todo = opens.filter((o) => !doneSet.has(o.q)).reverse(), done = opens.filter((o) => doneSet.has(o.q)).reverse();
-  const activeEx = (todo[0] && ((QM[todo[0].q] && QM[todo[0].q].ex) || todo[0].ex))
-    || (done[0] && ((QM[done[0].q] && QM[done[0].q].ex) || done[0].ex))
+  const activeOpenEv = todo[0] || done[0] || null;
+  const activeQId = activeOpenEv ? activeOpenEv.q : '';
+  const activeEx = (activeOpenEv && ((QM[activeOpenEv.q] && QM[activeOpenEv.q].ex) || activeOpenEv.ex))
     || (nt && nt.ex)
     || '';
-  const hintEv = evs.filter((e) => e.e === 'hint' && (!activeEx || e.ex === activeEx)).slice(-1)[0];
+  const hintEv = evs.filter((e) => {
+    if (e.e !== 'hint') return false;
+    if (activeQId) {
+      if (e.forQ && e.forQ === activeQId) return true;
+      if (e.q && e.q === activeQId) return true;
+      if (!e.q && !e.forQ && activeEx && e.ex === activeEx && (!activeOpenEv || (e.t || 0) >= (activeOpenEv.t || 0))) return true;
+      return false;
+    }
+    return !activeEx || e.ex === activeEx;
+  }).slice(-1)[0];
   const lastOpen = opens[opens.length - 1] || null;
   const lastOpenIdx = lastOpen ? evs.lastIndexOf(lastOpen) : -1;
   const lastNoteIdx = nt ? evs.lastIndexOf(nt) : -1;
@@ -12515,7 +12700,8 @@ function renderHs() {
     ${asList.map((x) => `<div class="bk-item"><div class="grow small"><b>${ASK[x.kind]} · Ex ${esc(x.ex)}</b><div class="xs mute">${x.res ? `Submitted ${x.res.ok}/${x.qs.length}` : `${x.qs.length} Qs · ~${mfmt(x.min)}′`}</div></div><button class="btn sm ${x.res ? '' : 'pri'}" data-act="hs_as" data-sid="${st.id}" data-id="${x.id}">${x.res ? 'Review' : 'Start'}</button></div>`).join('')}
   </div>` : '';
 
-  const hwCard = `<div class="card"><div class="rowline" style="justify-content:space-between"><h3>Homework (Workbook 8)</h3>${hw ? `<span class="chip ${hwr ? 'g' : 'a'}">${hwr ? `Submitted ${hwr.r}/${hwr.n}` : `Due ${fds(pd(hw.due))}`}</span>` : ''}</div>
+  const hwGenCnt = hw ? hw.qs.filter((id) => QM[id] && QM[id].src === 'ai').length : 0;
+  const hwCard = `<div class="card"><div class="rowline" style="justify-content:space-between"><h3>${hwGenCnt ? 'Personalized Homework' : 'Homework (Workbook 8)'}</h3>${hw ? `<span class="chip ${hwr ? 'g' : 'a'}">${hwr ? `Submitted ${hwr.r}/${hwr.n}` : `Due ${fds(pd(hw.due))}`}</span>` : ''}</div>
     ${!hw ? '<div class="empty" style="margin-top:10px">No homework assigned.</div>' : `<div class="rowline" style="margin-top:10px"><div class="grow small"><b>${hw.qs.length} Qs</b> · ${hw.exs.map((e) => `Ex ${e}`).join(', ')}</div><button class="btn pri" data-act="hs_hw" data-sid="${st.id}">${hwr ? 'Review' : 'Start Homework'}</button></div>`}
   </div>`;
 
@@ -12550,35 +12736,47 @@ function renderPh() {
   const st = stu(ui.kid), T = tName(st.teacher), nx = nextSess(st), h = hours(st);
   const doneN = exReadyCount(st), hw = S.hw[st.id], hwr = S.hwRes[st.id], msg = (S.msgs[st.id] || [])[0];
   const strongList = EXS.filter((e) => exLevel(st, e.ex) === 'vung'), weakList = EXS.filter((e) => ['yeu', 'tam'].includes(exLevel(st, e.ex)));
+  const msgHasVi = !!(msg && /[À-ỹ]/.test(msg.text || ''));
+  const phLang = ui.phLang || (msg && msg.lang) || (msgHasVi ? 'vi' : 'en');
+  const vi = phLang === 'vi';
+  const genCnt = hw ? hw.qs.filter((id) => QM[id] && QM[id].src === 'ai').length : 0;
+  const msgText = !msg ? '' : ((msg.edited && (msg.lang || (msgHasVi ? 'vi' : 'en')) === phLang) ? msg.text : (vi ? (msg.textVi || msg.text) : (msg.textEn || msg.text)));
+  const hwTitlePh = vi ? (genCnt ? 'Bài tập về nhà cá nhân hóa' : 'Bài tập Workbook 8') : (genCnt ? 'Personalized Homework' : 'Workbook 8 Homework');
 
   const head = `<div class="ws-head">
-    <div><h1>Parent Portal</h1><p class="ws-sub">Student: <b>${esc(st.name)}</b> · ${esc(st.tier)}</p></div>
-    ${pObj.kids.length > 1 ? `<div class="seg-cap">${pObj.kids.map((k) => `<button data-act="kid" data-v="${k}" class="${k === st.id ? 'on' : ''}">${esc(stu(k).short)}</button>`).join('')}</div>` : ''}
+    <div><h1>${vi ? 'Cổng Phụ huynh' : 'Parent Portal'}</h1><p class="ws-sub">${vi ? 'Học sinh' : 'Student'}: <b>${esc(st.name)}</b> · ${esc(st.tier)}</p></div>
+    <div class="rowline" style="gap:8px;flex-wrap:wrap">
+      <div class="seg-cap is-mini">
+        <button data-act="ph_lang" data-v="vi" class="${vi ? 'on' : ''}">VN</button>
+        <button data-act="ph_lang" data-v="en" class="${!vi ? 'on' : ''}">EN</button>
+      </div>
+      ${pObj.kids.length > 1 ? `<div class="seg-cap">${pObj.kids.map((k) => `<button data-act="kid" data-v="${k}" class="${k === st.id ? 'on' : ''}">${esc(stu(k).short)}</button>`).join('')}</div>` : ''}
+    </div>
   </div>
-  ${lowHours(st) ? `<div class="banner a" style="margin-bottom:16px"><div class="grow">⚠ ${esc(st.short)}’s ${h.pack}-hour package has <b>${h1(h.left)} hours</b> remaining (~${h.classes} lessons).</div><button class="btn sm pri" data-act="renewAsk" data-sid="${st.id}">Inquire About Renewal</button></div>` : ''}`;
+  ${lowHours(st) ? `<div class="banner a" style="margin-bottom:16px"><div class="grow">⚠ ${vi ? `Gói ${h.pack} giờ của ${esc(st.short)} còn <b>${h1(h.left)} giờ</b> (~${h.classes} buổi học).` : `${esc(st.short)}’s ${h.pack}-hour package has <b>${h1(h.left)} hours</b> remaining (~${h.classes} lessons).`}</div><button class="btn sm pri" data-act="renewAsk" data-sid="${st.id}">${vi ? 'Hỏi gia hạn gói học' : 'Inquire About Renewal'}</button></div>` : ''}`;
 
-  const hero = nx ? `<div class="hero-card"><div class="sb-kicker">NEXT LESSON</div><h2 style="font-size:22px;margin:4px 0">${fd(nx.d)} · ${ft(nx.d)}</h2><div class="small mute">${esc(T)} · Grade 08</div>
-    <div style="margin-top:12px"><button class="btn sm" data-act="absent" data-sid="${st.id}" data-role="ph">Report Absence (24h policy)</button></div></div>` : '';
+  const hero = nx ? `<div class="hero-card"><div class="sb-kicker">${vi ? 'BUỔI HỌC TIẾP THEO' : 'NEXT LESSON'}</div><h2 style="font-size:22px;margin:4px 0">${fd(nx.d)} · ${ft(nx.d)}</h2><div class="small mute">${esc(T)} · ${vi ? 'Toán Cambridge Lớp 8' : 'Grade 08'}</div>
+    <div style="margin-top:12px"><button class="btn sm" data-act="absent" data-sid="${st.id}" data-role="ph">${vi ? 'Báo nghỉ (báo trước 24h)' : 'Report Absence (24h policy)'}</button></div></div>` : '';
 
-  const recentCard = `<div class="card stack"><h3>Latest Teacher Feedback</h3>
-    ${msg ? `<div class="xs mute">${esc(msg.from)} · ${esc(msg.d)}</div><p class="small">${esc(msg.text)}</p>` : '<div class="mute">No feedback yet.</div>'}
-    ${hw ? `<div class="banner">Workbook 8 Homework: ${hw.qs.length} Qs · ${hwr ? `<b class="okt">submitted (${hwr.r}/${hwr.n})</b>` : `<b class="warnt">pending</b> (due ${fds(pd(hw.due))})`}</div>` : ''}
+  const recentCard = `<div class="card stack"><h3>${vi ? 'Nhận xét mới nhất từ giáo viên' : 'Latest Teacher Feedback'}</h3>
+    ${msg ? `<div class="xs mute">${esc(msg.from)} · ${esc(msg.d)}</div><p class="small">${esc(msgText)}</p>` : `<div class="mute">${vi ? 'Chưa có nhận xét.' : 'No feedback yet.'}</div>`}
+    ${hw ? `<div class="banner">${hwTitlePh}: ${hw.qs.length} ${vi ? 'câu' : 'Qs'} · ${hwr ? `<b class="okt">${vi ? `đã nộp (${hwr.r}/${hwr.n})` : `submitted (${hwr.r}/${hwr.n})`}</b>` : `<b class="warnt">${vi ? 'chưa nộp' : 'pending'}</b> (${vi ? 'hạn' : 'due'} ${fds(pd(hw.due))})`}</div>` : ''}
   </div>`;
 
-  const packCard = `<div class="card stack"><div class="rowline" style="justify-content:space-between"><h3>${h.pack}-Hour Learning Package</h3><span class="chip b">${h1(h.left)}h left (~${h.classes} lessons)</span></div>
+  const packCard = `<div class="card stack"><div class="rowline" style="justify-content:space-between"><h3>${vi ? `Gói học ${h.pack} giờ` : `${h.pack}-Hour Learning Package`}</h3><span class="chip b">${vi ? `Còn ${h1(h.left)} giờ (~${h.classes} buổi)` : `${h1(h.left)}h left (~${h.classes} lessons)`}</span></div>
     <div class="bar lg"><i class="f1" style="width:${pct(h.used - h.absDed, h.pack)}%"></i><i class="f2" style="width:${pct(h.absDed, h.pack)}%"></i></div>
-    <div class="rowline xs mute"><span>Completed: <b>${h1(h.used - h.absDed)}h</b></span><span>Late-cancel deduction: <b>${h1(h.absDed)}h</b></span></div>
+    <div class="rowline xs mute"><span>${vi ? 'Đã học' : 'Completed'}: <b>${h1(h.used - h.absDed)}h</b></span><span>${vi ? 'Nghỉ báo muộn' : 'Late-cancel deduction'}: <b>${h1(h.absDed)}h</b></span></div>
   </div>`;
 
-  const progCard = `<div class="card stack"><div class="rowline" style="justify-content:space-between"><h3>Grade 08 Progress</h3><span class="chip g">${doneN}/61 Mastered</span></div>
+  const progCard = `<div class="card stack"><div class="rowline" style="justify-content:space-between"><h3>${vi ? 'Tiến độ Lớp 8' : 'Grade 08 Progress'}</h3><span class="chip g">${vi ? `${doneN}/61 bài vững` : `${doneN}/61 Mastered`}</span></div>
     <div class="rowline"><b class="num">${st.entry}%</b><div class="bar grow"><i class="f3" style="width:${st.entry}%"></i><i class="f1" style="width:${Math.max(0, st.now - st.entry)}%"></i></div><b class="num">${st.now}%</b></div>
-    <div class="xs mute">Strong areas: ${strongList.slice(0, 6).map((e) => `<span class="chip g">Ex ${e.ex}</span>`).join(' ') || 'Building foundation'}</div>
-    <div class="xs mute">Needs reinforcement: ${weakList.slice(0, 6).map((e) => `<span class="chip a">Ex ${e.ex}</span>`).join(' ') || 'None'}</div>
-    <button class="btn sm pri" data-act="hs_rep" data-sid="${st.id}" data-role="ph">View Full 16-Unit Report →</button>
+    <div class="xs mute">${vi ? 'Phần nắm chắc' : 'Strong areas'}: ${strongList.slice(0, 6).map((e) => `<span class="chip g">${e.ex}</span>`).join(' ') || (vi ? 'Đang xây dựng nền tảng' : 'Building foundation')}</div>
+    <div class="xs mute">${vi ? 'Cần củng cố' : 'Needs reinforcement'}: ${weakList.slice(0, 6).map((e) => `<span class="chip a">${e.ex}</span>`).join(' ') || (vi ? 'Không có' : 'None')}</div>
+    <button class="btn sm pri" data-act="hs_rep" data-sid="${st.id}" data-role="ph">${vi ? 'Xem báo cáo đầy đủ 16 chuyên đề →' : 'View Full 16-Unit Report →'}</button>
   </div>`;
 
-  const contactCard = `<div class="card stack"><h3>Contact Teacher & Coordinator</h3>
-    <div class="rowline"><button class="btn pri" data-act="msgTeacher" data-sid="${st.id}">Message ${esc(T)}</button><button class="btn" data-act="renewAsk" data-sid="${st.id}">Package Renewal / Upgrade</button></div>
+  const contactCard = `<div class="card stack"><h3>${vi ? 'Liên hệ Giáo viên & Trung tâm' : 'Contact Teacher & Coordinator'}</h3>
+    <div class="rowline"><button class="btn pri" data-act="msgTeacher" data-sid="${st.id}">${vi ? `Nhắn cho ${esc(T)}` : `Message ${esc(T)}`}</button><button class="btn" data-act="renewAsk" data-sid="${st.id}">${vi ? 'Gia hạn / Nâng cấp gói' : 'Package Renewal / Upgrade'}</button></div>
   </div>`;
 
   return `<div class="portal-wrap">${head}<div class="portal-grid"><div class="stack">${hero}${recentCard}${packCard}</div><div class="stack">${progCard}${contactCard}</div></div></div>`;
@@ -12628,16 +12826,18 @@ function hwDrawerG8(sid) {
   const st = stu(sid), hw = S.hw[sid], hwr = S.hwRes[sid];
   ui.ctx = { k: hw.k + '#hw', src: 'btvn', t0: Date.now() };
   return () => {
-    const doneSet = new Set(EV.filter((e) => e.e === 'att' && e.k === hw.k + '#hw' && e.src === 'btvn').map((e) => e.q));
-    const doneCnt = hw.qs.filter((id) => doneSet.has(id)).length;
+    const latestAtt = {};
+    EV.filter((e) => e.e === 'att' && e.k === hw.k + '#hw' && e.src === 'btvn').forEach((e) => { latestAtt[e.q] = e; });
+    const doneOkCnt = hw.qs.filter((id) => latestAtt[id] && latestAtt[id].ok !== false).length;
+    const wrongCnt = hw.qs.filter((id) => latestAtt[id] && latestAtt[id].ok === false).length;
     const genCnt = hw.qs.filter((id) => QM[id] && QM[id].src === 'ai').length;
     const hwLabel = genCnt ? 'Personalized Homework' : 'Workbook 8 Homework';
     return {
-      title: hwr ? `Submitted ${hwLabel} · ${hwr.r}/${hwr.n} correct` : `${hwLabel} (${hw.qs.length} Qs) · ${doneCnt}/${hw.qs.length} done`,
+      title: hwr ? `Submitted ${hwLabel} · ${hwr.r}/${hwr.n} correct` : `${hwLabel} (${hw.qs.length} Qs) · ${doneOkCnt}/${hw.qs.length} done${wrongCnt ? ` · ${wrongCnt} to retry` : ''}`,
       body: `<div class="stack">
         <div class="rowline" style="justify-content:space-between;padding:8px 12px;border-radius:10px;background:#ffffff;border:1px solid #e2e8f0">
-          <span class="xs mute">Progress: <b>${doneCnt}/${hw.qs.length}</b> answered · Due ${fds(pd(hw.due))}</span>
-          <div class="bar" style="width:150px"><i class="f1" style="width:${pct(doneCnt, Math.max(1, hw.qs.length))}%"></i></div>
+          <span class="xs mute">Progress: <b>${doneOkCnt}/${hw.qs.length}</b> ${wrongCnt ? `ready (${wrongCnt} need retry)` : 'answered'} · Due ${fds(pd(hw.due))}</span>
+          <div class="bar" style="width:150px"><i class="f1" style="width:${pct(doneOkCnt, Math.max(1, hw.qs.length))}%"></i></div>
         </div>
         ${hw.qs.map((id, qi) => {
           const q = QM[id]; if (!q) return '';
@@ -12645,7 +12845,7 @@ function hwDrawerG8(sid) {
           return renderStudentCard(q, { k: hw.k + '#hw', src: 'btvn', titleOverride: tOv });
         }).join('')}
       </div>`,
-      foot: hwr ? '<button class="btn pri" data-act="close">Close</button>' : `<button class="btn pri" data-act="hshwsub" data-sid="${sid}">Submit Homework (${doneCnt}/${hw.qs.length})</button>`,
+      foot: hwr ? '<button class="btn pri" data-act="close">Close</button>' : `<button class="btn pri" data-act="hshwsub" data-sid="${sid}">Submit Homework (${doneOkCnt}/${hw.qs.length})</button>`,
     };
   };
 }
@@ -12862,6 +13062,7 @@ document.addEventListener('click', (e) => {
     case 'role': go(d.v); break;
     case 'go': go(d.v, d.acc || null, d.kid || null); break;
     case 'size': ui.big = !ui.big; try { localStorage.setItem('eza_g8_big', ui.big ? '1' : '0'); } catch (e2) {} render(); break;
+    case 'ph_lang': ui.phLang = d.v === 'en' ? 'en' : 'vi'; render(); break;
     case 'kid': ui.kid = d.v; render(); break;
     case 'ws': ui.ws = d.v; render(); break;
     case 'matsub': ui.matSub = d.v; render(); break;
@@ -13385,7 +13586,13 @@ document.addEventListener('click', (e) => {
       const msg = (ui.f.g8msg || '').trim();
       const sesNote = ((S.sesNotes && S.sesNotes[k]) || '').trim();
       S.msgs[st.id] = S.msgs[st.id] || [];
-      S.msgs[st.id].unshift({ d: dk(sesByKey(k).d), text: msg, from: tName(st.teacher) });
+      S.msgs[st.id].unshift({
+        d: dk(sesByKey(k).d), text: msg,
+        textVi: (bundle && bundle.autoMsgVi) || msg,
+        textEn: (bundle && bundle.autoMsgEn) || msg,
+        lang: V.msgLang || 'vi', edited: !!V.msgEdited,
+        from: tName(st.teacher),
+      });
       S.repNote = S.repNote || {};
       S.repNote[st.id] = msg;
       S.sum[k] = { line: `${exList.map((e) => 'Ex ' + e).join(', ')} · ${o.cls.ok}/${o.cls.n} correct`, msg, note: sesNote };
@@ -13585,12 +13792,12 @@ document.addEventListener('click', (e) => {
       const lastAtt = EV.filter((e) => e.e === 'att' && e.k === d.k && e.q === d.q).slice(-1)[0];
       const errTag = (lastAtt && lastAtt.diagTag) || ((srcQ && S.qErr && S.qErr[srcQ.id]) || [])[0] || '';
       const preferNeg = a === 'hs_auto_retry' && (errTag === 'Sign error (±)' || /negative|sign/i.test(String((srcQ && srcQ.txt) || '')));
-      if (a === 'hs_auto_retry' && typeof buildTargetedHintHtml === 'function') {
-        evAdd({ e: 'hint', k: d.k, sid: targetSid, ex, q: d.q, auto: true, html: buildTargetedHintHtml(srcQ, ex, errTag, 1), t: Date.now(), by: 'sys' });
-      }
       const avoid = ((BANK[ex] || {}).ai || []).concat(srcQ ? [srcQ] : []).map((x) => String(x.txt || '').toLowerCase());
-      const newQ = window.G8_GEN.generateSimilar(srcQ || { ex, txt: '' }, avoid, { preferNegative: preferNeg })
+      const newQ = window.G8_GEN.generateSimilar(srcQ || { ex, txt: '' }, avoid, { preferNegative: preferNeg, maxLv: (srcQ && srcQ.lv) || 1 })
         || window.G8_GEN.generateOne(ex, { lv: (srcQ && srcQ.lv) || 1, avoid });
+      if (a === 'hs_auto_retry' && typeof buildTargetedHintHtml === 'function') {
+        evAdd({ e: 'hint', k: d.k, sid: targetSid, ex, q: d.q, forQ: newQ ? newQ.id : d.q, auto: true, html: buildTargetedHintHtml(srcQ, ex, errTag, 1), t: Date.now(), by: 'sys' });
+      }
       if (newQ) {
         registerCustomQuestion(newQ);
         EV = EV.filter((x) => !(x.e === 'open' && x.k === d.k && x.q === newQ.id));
@@ -13717,6 +13924,13 @@ document.addEventListener('click', (e) => {
         if (ms.pairs[it.lbl] && mp.solPairs[it.lbl] && ms.pairs[it.lbl].toLowerCase() === mp.solPairs[it.lbl].toLowerCase()) ok++;
       });
       toast(ok === mp.left.length ? `Matched ${ok}/${mp.left.length} correctly!` : `Matched ${ok}/${mp.left.length} — red pairs need another look.`);
+      const matchSid = (ui.ctx && ui.ctx.k && ui.ctx.k.includes('@') && !ui.ctx.k.includes('#') ? ui.ctx.k.split('@')[0] : null) || stu(ui.acc.hs).id;
+      const lvMatch = !ui.ctx || ui.ctx.src === 'lop' ? liveOf(matchSid) : null;
+      const mKey = (ui.ctx && ui.ctx.k) || (lvMatch && lvMatch.k) || '';
+      const mSrc = (ui.ctx && ui.ctx.src) || (lvMatch ? 'lop' : '');
+      if (mKey && mSrc) {
+        evAdd({ e: 'att', k: mKey, sid: matchSid, ex: q.ex, q: q.id, ok: ok === mp.left.length, ans: `${ok}/${mp.left.length} matched`, src: mSrc, sec: 30, t: Date.now(), by: 'hs' });
+      }
       if (ui.dfn) paintD();
       saveMatchState();
       render();
@@ -14024,6 +14238,16 @@ window.addEventListener('keydown', (e) => {
     const chk = box && box.querySelector('[data-act="viz_quiz_check"]');
     if (chk) chk.click();
     return;
+  }
+  if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT' && (e.target.classList.contains('m-box-inp') || (e.target.dataset && String(e.target.dataset.bind || '').startsWith('hs_')))) {
+    const card = e.target.closest('.card');
+    const btn = card && card.querySelector("[data-act='hssub'], [data-act='hssub_multi'], [data-act='hssub_mbox'], [data-act='hsself'][data-v='pending']");
+    if (btn) {
+      e.preventDefault();
+      if (e.target.dataset && e.target.dataset.bind) ui.f[e.target.dataset.bind] = e.target.value;
+      btn.click();
+      return;
+    }
   }
   if (e.key === 'Escape') {
     if (ui.modal) { ui.modal = null; render(); }
@@ -14703,17 +14927,28 @@ function renderLppStage(st, key, ctx) {
     const laterSelfOpens = laterEvs.filter((x) => x.e === 'open' && x.by === 'hs' && ((QM[x.q] && QM[x.q].ex) || x.ex) === ex);
     laterOk = laterEvs.filter((x) => (x.e === 'att' || x.e === 'mark') && x.ok === true && ((QM[x.q] && QM[x.q].ex) || x.ex) === ex);
     const laterWrong = laterEvs.filter((x) => (x.e === 'att' || x.e === 'mark') && x.ok === false && ((QM[x.q] && QM[x.q].ex) || x.ex) === ex);
-    laterStepUp = laterSelfOpens.some((x) => x.selfMode === 'stepup') || laterEvs.some((x) => x.e === 'open' && x.by === 'hs' && QM[x.q] && QM[x.q].ex === ex && (QM[x.q].lv || 1) > ((aq && aq.lv) || 1));
+    laterStepUp = laterSelfOpens.some((x) => x.selfMode === 'stepup');
     resolvedSelf = laterOk.length >= 1 && (!laterWrong.length || (laterOk[laterOk.length - 1].t || 0) > (laterWrong[laterWrong.length - 1].t || 0));
     selfRetrying = laterSelfOpens.length > 0;
   }
+  if (L.navGuard && (!stuTodo.length || stuTodo[0].q !== L.navGuard.stuQ)) L.navGuard = null;
 
   const subSnippet = curRes && curRes.ans ? ` · <b>${esc(st.short)}:</b> “${esc(String(curRes.ans).slice(0, 28))}”` : '';
 
   let nbaHtml = '';
-  if (sTab !== 'learn' && aq) {
+  if (L.navGuard && stuTodo.length && stuTodo[0].q === L.navGuard.stuQ) {
+    const busyQ = QM[stuTodo[0].q];
+    nbaHtml = `<div class="lpp-nba is-pulse tchr-only">
+      <div class="lpp-nba-txt"><b>⏳ ${esc(st.short)} is still answering</b> ${esc(busyQ ? cleanQTitle(busyQ) : stuTodo[0].q)} — wait for submission, or choose:</div>
+      <div class="lpp-nba-acts">
+        <button class="lpp-nba-btn pri" data-act="g8nav" data-dir="${L.navGuard.dir}" data-force="1">⏭ Move ${esc(st.short)} Anyway</button>
+        <button class="lpp-nba-btn" data-act="lpp_nav_preview" data-dir="${L.navGuard.dir}">👁 Preview Only</button>
+        <button class="lpp-nba-btn" data-act="lpp_nav_cancel">✕ Wait</button>
+      </div>
+    </div>`;
+  } else if (sTab !== 'learn' && aq) {
     if (curRes && curRes.ok === false) {
-      if (resolvedSelf && (laterOk.length >= 2 || laterStepUp)) {
+      if (resolvedSelf && laterOk.length >= 2) {
         nbaHtml = `<div class="lpp-nba is-up tchr-only">
           <div class="lpp-nba-txt"><b>✅ Resolved in self-practice</b> · ${esc(st.short)}: ${laterOk.length}/${laterOk.length} correct${laterStepUp ? ` · Stepped up${stuCurrentQ ? ` to ${esc(cleanQTitle(stuCurrentQ))}` : ''}` : ''}</div>
           <div class="lpp-nba-acts">
@@ -14746,6 +14981,14 @@ function renderLppStage(st, key, ctx) {
           </div>
         </div>`;
       }
+    } else if (curSlide.kind === 'fix' && !isAdhocQ && curRes && curRes.ok === true) {
+      nbaHtml = `<div class="lpp-nba is-up tchr-only">
+        <div class="lpp-nba-txt"><b>✅ HW Review Cleared!</b>${subSnippet}</div>
+        <div class="lpp-nba-acts">
+          ${curIdx + 1 < slides.length ? `<button class="lpp-nba-btn ok" data-act="g8nav" data-dir="1">⏭ Next Slide →</button>` : ''}
+          <details class="lpp-more-pop"><summary class="lpp-nba-btn">⋯</summary><div class="lpp-more-menu"><button class="lpp-nba-btn" data-act="lpp_gen_similar" data-q="${esc(aq.id)}" data-ex="${esc(ex)}" data-why="${esc(curSlide.why || '')}">🎲 Verify New Numbers</button><button class="lpp-nba-btn" data-act="lpp_nba_stepup" data-q="${esc(aq.id)}" data-ex="${esc(ex)}">🚀 Step Up</button></div></details>
+        </div>
+      </div>`;
     } else if (curRes && curRes.ok === true && streak >= 2) {
       const stuBadge = curRes.by === 'hs' ? 'verified by student' : 'teacher-marked';
       nbaHtml = `<div class="lpp-nba is-up tchr-only">
@@ -14835,13 +15078,17 @@ function renderLppStage(st, key, ctx) {
          <button class="lpp-pill-btn ${showSol ? 'pri' : ''}" data-act="g8sol">${solBtnTxt}</button>
          <button class="lpp-pill-btn" data-act="lpp_gen_similar" data-q="${aq ? aq.id : ''}" data-ex="${ex}" data-why="${esc(curSlide.why || '')}" title="Verify with new numbers">🎲 New Numbers</button>
          <details class="lpp-more-pop"><summary class="lpp-pill-btn" title="Manual override">⋯</summary><div class="lpp-more-menu"><button class="lpp-nba-btn" data-act="g8mark" data-q="${aq ? aq.id : ''}" data-ex="${ex}" data-v="1">✓ Mark Correct</button><button class="lpp-nba-btn" data-act="g8mark" data-q="${aq ? aq.id : ''}" data-ex="${ex}" data-v="0">✗ Mark Incorrect</button></div></details>`
-      : `<button class="lpp-pill-btn ${curRes && curRes.ok === true ? 'ok' : ''}" data-act="g8mark" data-q="${aq ? aq.id : ''}" data-ex="${ex}" data-v="1">✓ Correct</button>
-         <button class="lpp-pill-btn ${curRes && curRes.ok === false ? 'bad' : ''}" data-act="g8mark" data-q="${aq ? aq.id : ''}" data-ex="${ex}" data-v="0">✗ Incorrect</button>
-         <button class="lpp-pill-btn ${L.hintOpen ? 'pri' : ''}" data-act="lpp_hint_tog">💡 Hint</button>
-         <button class="lpp-pill-btn ${showSol ? 'pri' : ''}" data-act="g8sol">${solBtnTxt}</button>
-         <button class="lpp-pill-btn" data-act="lpp_gen_similar" data-q="${aq ? aq.id : ''}" data-ex="${ex}" title="Generate similar question with new numbers">🎲 New Numbers</button>
-         ${isAdhocQ && aq && !inPlanIds.has(aq.id) ? `<button class="lpp-pill-btn pri" data-act="g8addliveq" data-q="${aq.id}" data-ex="${ex}">＋ Session</button>` : `<button class="lpp-pill-btn is-sub" data-act="g8simq" data-q="${aq ? aq.id : ''}" data-ex="${ex}" title="Insert textbook similar question">＋ Sim</button>`}
-         <button class="lpp-pill-btn is-sub" data-act="g8swapq" data-q="${aq ? aq.id : ''}" data-ex="${ex}" title="Swap to another question">↻</button>`;
+      : autoGradable
+        ? `<button class="lpp-pill-btn ${L.hintOpen ? 'pri' : ''}" data-act="lpp_hint_tog">💡 Hint</button>
+           <button class="lpp-pill-btn ${showSol ? 'pri' : ''}" data-act="g8sol">${solBtnTxt}</button>
+           <button class="lpp-pill-btn" data-act="lpp_gen_similar" data-q="${aq ? aq.id : ''}" data-ex="${ex}" title="Generate similar question with new numbers">🎲 New Numbers</button>
+           ${isAdhocQ && aq && !inPlanIds.has(aq.id) ? `<button class="lpp-pill-btn pri" data-act="g8addliveq" data-q="${aq.id}" data-ex="${ex}">＋ Session</button>` : ''}
+           <details class="lpp-more-pop"><summary class="lpp-pill-btn" title="More actions">⋯</summary><div class="lpp-more-menu"><button class="lpp-nba-btn ${curRes && curRes.ok === true ? 'ok' : ''}" data-act="g8mark" data-q="${aq ? aq.id : ''}" data-ex="${ex}" data-v="1">✓ Mark Correct</button><button class="lpp-nba-btn" data-act="g8mark" data-q="${aq ? aq.id : ''}" data-ex="${ex}" data-v="0">✗ Mark Incorrect</button>${(!isAdhocQ || !aq || inPlanIds.has(aq.id)) ? `<button class="lpp-nba-btn" data-act="g8simq" data-q="${aq ? aq.id : ''}" data-ex="${ex}">＋ Sim from Book</button>` : ''}<button class="lpp-nba-btn" data-act="g8swapq" data-q="${aq ? aq.id : ''}" data-ex="${ex}">↻ Swap Q</button></div></details>`
+        : `<button class="lpp-pill-btn ${curRes && curRes.ok === true ? 'ok' : ''}" data-act="g8mark" data-q="${aq ? aq.id : ''}" data-ex="${ex}" data-v="1">✓ Correct</button>
+           <button class="lpp-pill-btn ${curRes && curRes.ok === false ? 'bad' : ''}" data-act="g8mark" data-q="${aq ? aq.id : ''}" data-ex="${ex}" data-v="0">✗ Incorrect</button>
+           <button class="lpp-pill-btn ${L.hintOpen ? 'pri' : ''}" data-act="lpp_hint_tog">💡 Hint</button>
+           <button class="lpp-pill-btn ${showSol ? 'pri' : ''}" data-act="g8sol">${solBtnTxt}</button>
+           <details class="lpp-more-pop"><summary class="lpp-pill-btn" title="More actions">⋯</summary><div class="lpp-more-menu"><button class="lpp-nba-btn" data-act="lpp_gen_similar" data-q="${aq ? aq.id : ''}" data-ex="${ex}">🎲 New Numbers</button>${isAdhocQ && aq && !inPlanIds.has(aq.id) ? `<button class="lpp-nba-btn pri" data-act="g8addliveq" data-q="${aq.id}" data-ex="${ex}">＋ Session</button>` : `<button class="lpp-nba-btn" data-act="g8simq" data-q="${aq ? aq.id : ''}" data-ex="${ex}">＋ Sim from Book</button>`}<button class="lpp-nba-btn" data-act="g8swapq" data-q="${aq ? aq.id : ''}" data-ex="${ex}">↻ Swap Q</button></div></details>`;
 
   const overToolsBar = wb.over ? `<div class="lpp-stu-status tchr-only" style="background:#eff6ff;border-color:#93c5fd">
     <span class="xs" style="font-weight:700;color:#1d4ed8">✍️ Annotating directly on the question</span>
@@ -15314,8 +15561,39 @@ document.addEventListener('click', (e) => {
       e.stopImmediatePropagation();
       const { slides } = buildLiveSlides(st, key);
       const cur = activeSlideIndex(slides);
+      const dir = +d.dir || 1;
+      const nxt = slides[cur + dir];
+      if (!nxt) break;
+      const evsNow = evK(key);
+      const om = new Map();
+      evsNow.filter((x) => x.e === 'open').forEach((x) => { om.delete(x.q); om.set(x.q, x); });
+      const ds = new Set(evsNow.filter((x) => x.e === 'att' && x.src === 'lop').map((x) => x.q));
+      const todoNow = [...om.values()].filter((o) => !ds.has(o.q)).reverse();
+      if (L.autoPush && d.force !== '1' && todoNow.length && todoNow[0].by === 'hs' && !(L.navGuard && L.navGuard.dir === dir && L.navGuard.stuQ === todoNow[0].q)) {
+        L.navGuard = { dir, stuQ: todoNow[0].q };
+        render();
+        break;
+      }
+      L.navGuard = null;
+      applySlideSelection(nxt);
+      lppAutoSyncCurrent(st, key);
+      render();
+      break;
+    }
+    case 'lpp_nav_preview': {
+      const { slides } = buildLiveSlides(st, key);
+      const cur = activeSlideIndex(slides);
       const nxt = slides[cur + (+d.dir || 1)];
-      if (nxt) { applySlideSelection(nxt); lppAutoSyncCurrent(st, key); render(); }
+      L.autoPush = false;
+      L.navGuard = null;
+      if (nxt) applySlideSelection(nxt);
+      toast('Switched to Preview Mode so student can finish their current question.');
+      render();
+      break;
+    }
+    case 'lpp_nav_cancel': {
+      L.navGuard = null;
+      render();
       break;
     }
     case 'lpp_rm_slide': {
@@ -15363,7 +15641,7 @@ document.addEventListener('click', (e) => {
       const avoid = ((BANK[ex] || {}).ai || []).map((x) => String(x.txt || '').toLowerCase());
       const qErr = ((srcQ && S.qErr && S.qErr[srcQ.id]) || [])[0] || '';
       const preferNeg = qErr === 'Sign error (±)' || /negative|sign/i.test(`${d.why || ''} ${(srcQ && srcQ.txt) || ''}`);
-      const newQ = window.G8_GEN.generateSimilar(srcQ || { ex, txt: '' }, avoid, { preferNegative: preferNeg });
+      const newQ = window.G8_GEN.generateSimilar(srcQ || { ex, txt: '' }, avoid, { preferNegative: preferNeg, maxLv: preferNeg ? ((srcQ && srcQ.lv) || 1) : 3 });
       if (!newQ) { toast('No generator template matched this exercise.'); break; }
       if (typeof registerCustomQuestion === 'function') registerCustomQuestion(newQ);
       L.stageTab = 'ai';
@@ -15398,13 +15676,13 @@ document.addEventListener('click', (e) => {
       const hintHtml = typeof buildTargetedHintHtml === 'function'
         ? buildTargetedHintHtml(srcQ, ex, errTag, 1)
         : `<b>Focus Ex ${esc(ex)}</b>`;
-      evAdd({ e: 'hint', k: key, sid: st.id, ex, q: d.q || '', html: hintHtml, t: vnow(key), by: 'gv' });
 
-      // 2. Generate number-swapped similar Q & mirror live to student
+      // Generate number-swapped similar Q at same/easier difficulty & attach hint strictly to it
+      let newQ = null;
       if (window.G8_GEN) {
         const avoid = ((BANK[ex] || {}).ai || []).concat(srcQ ? [srcQ] : []).map((x) => String(x.txt || '').toLowerCase());
         const preferNeg = errTag === 'Sign error (±)' || /negative|sign/i.test(String((srcQ && srcQ.txt) || ''));
-        let newQ = typeof window.G8_GEN.generateSimilar === 'function' ? window.G8_GEN.generateSimilar(srcQ || { ex, txt: '' }, avoid, { preferNegative: preferNeg }) : null;
+        newQ = typeof window.G8_GEN.generateSimilar === 'function' ? window.G8_GEN.generateSimilar(srcQ || { ex, txt: '' }, avoid, { preferNegative: preferNeg, maxLv: (srcQ && srcQ.lv) || 1 }) : null;
         if (!newQ && typeof window.G8_GEN.generateOne === 'function') newQ = window.G8_GEN.generateOne(ex, { lv: Math.max(1, (srcQ && srcQ.lv ? srcQ.lv : 2) - 1), avoid });
         if (newQ && typeof registerCustomQuestion === 'function') {
           registerCustomQuestion(newQ);
@@ -15415,6 +15693,7 @@ document.addEventListener('click', (e) => {
           evAdd({ e: 'open', k: key, sid: st.id, ex, q: newQ.id, auto: true, t: vnow(key), by: 'gv' });
         }
       }
+      evAdd({ e: 'hint', k: key, sid: st.id, ex, q: d.q || '', forQ: newQ ? newQ.id : (d.q || ''), html: hintHtml, t: vnow(key), by: 'gv' });
       L.dock = true;
       L.dockTab = 'stu';
       toast(`Auto-Pilot: Sent Hint S1 + pushed number-swapped follow-up to ${st.short}.`);
