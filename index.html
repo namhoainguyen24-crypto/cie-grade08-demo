@@ -13931,6 +13931,23 @@ function renderLppStage(st, key, ctx) {
           ${curIdx + 1 < slides.length ? `<button class="lpp-nba-btn" data-act="g8nav" data-dir="1">⏭ Next Slide</button>` : ''}
         </div>
       </div>`;
+    } else if (curRes && curRes.ok === true) {
+      nbaHtml = `<div class="lpp-nba is-up tchr-only">
+        <div class="lpp-nba-txt"><b>✅ Correct!</b> (${streak || 1}/2 toward level-up) — choose next step</div>
+        <div class="lpp-nba-acts">
+          <button class="lpp-nba-btn ok" data-act="lpp_gen_similar" data-q="${esc(aq.id)}" data-ex="${esc(ex)}">🎲 1 More (New Numbers)</button>
+          <button class="lpp-nba-btn" data-act="lpp_nba_stepup" data-q="${esc(aq.id)}" data-ex="${esc(ex)}">🚀 Step Up</button>
+          ${curIdx + 1 < slides.length ? `<button class="lpp-nba-btn" data-act="g8nav" data-dir="1">⏭ Next Slide</button>` : ''}
+        </div>
+      </div>`;
+    } else if (curSlide.kind === 'fix' && !isAdhocQ && fixDone.has(curSlide.id)) {
+      nbaHtml = `<div class="lpp-nba is-up tchr-only">
+        <div class="lpp-nba-txt"><b>✅ HW Review done</b> — verify with new numbers or continue</div>
+        <div class="lpp-nba-acts">
+          <button class="lpp-nba-btn ok" data-act="lpp_gen_similar" data-q="${esc(aq.id)}" data-ex="${esc(ex)}">🎲 Verify with New Numbers</button>
+          ${curIdx + 1 < slides.length ? `<button class="lpp-nba-btn" data-act="g8nav" data-dir="1">⏭ Next Slide</button>` : ''}
+        </div>
+      </div>`;
     } else if (!curRes && lastPulse && (lastPulse.v === 'stuck' || lastPulse.v === 'hint')) {
       nbaHtml = `<div class="lpp-nba is-pulse tchr-only">
         <div class="lpp-nba-txt"><b>${lastPulse.v === 'stuck' ? '🆘' : '🤔'} ${esc(st.short)}</b> signaled “${lastPulse.v === 'stuck' ? 'Stuck!' : 'Need a hint'}”</div>
