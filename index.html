@@ -1620,6 +1620,218 @@ i.v { font-family: var(--math); font-style: italic; }
 .hs-live-active { border: 2px solid #2563eb; border-radius: 16px; padding: 8px; background: linear-gradient(180deg, #eff6ff, #ffffff); box-shadow: 0 6px 20px rgba(37, 99, 235, .12); }
 .hs-live-now-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #1d4ed8; color: #ffffff; font-size: 11px; font-weight: 800; letter-spacing: .03em; margin-bottom: 8px; }
 
+/* ---------------- ONE-SCREEN VIEWPORT-LOCKED WORKSPACES ---------------- */
+@media (min-width: 1025px) {
+  .tch-page.is-locked-ws {
+    max-width: 1380px;
+    height: calc(100vh - 96px);
+    padding: 10px 20px 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+.ws-head.is-compact { margin-bottom: 8px; align-items: center; gap: 10px; }
+.ws-head.is-compact h1 { font-size: 18.5px; }
+.glass-bar.is-compact { padding: 7px 11px; margin-bottom: 10px; gap: 6px; border-radius: 14px; }
+.glass-bar.is-compact .f-pill { padding: 4px 10px; font-size: 12px; }
+.glass-bar.is-compact .f-search { padding: 4px 10px; font-size: 12px; }
+
+/* Resource Bank Split Shell */
+.ws-shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.unit-rail {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 6px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+}
+.unit-rail-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #334155;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  flex: none;
+  transition: background 110ms ease, border-color 110ms ease;
+}
+.unit-rail-btn:hover { background: #f1f5f9; }
+.unit-rail-btn.on { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; font-weight: 700; }
+.ur-code {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.unit-rail-btn.on .ur-code { background: #1d4ed8; color: #ffffff; }
+.ur-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ur-gap { width: 6px; height: 6px; border-radius: 999px; background: #ef4444; flex: none; }
+.ur-cnt { font-size: 10.5px; font-weight: 700; color: #64748b; flex: none; font-variant-numeric: tabular-nums; }
+.ws-pane { min-height: 0; overflow-y: auto; padding-right: 4px; }
+
+/* Horizontal Compact Unit Pill Strip (Prep & Student Question Bank) */
+.unit-strip { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.unit-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #dbe1ee;
+  background: #ffffff;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.unit-chip:hover { background: #f1f5f9; border-color: #94a3b8; }
+.unit-chip.on { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+
+/* 3-Column Progression Papers Reader */
+.paper-shell {
+  display: grid;
+  grid-template-columns: 205px 260px minmax(0, 1fr);
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.paper-rail, .paper-list, .paper-reader {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.paper-rail { padding: 10px; gap: 8px; overflow-y: auto; }
+.paper-yr-list { display: flex; flex-direction: column; gap: 2px; }
+.paper-filt-blk { display: flex; flex-wrap: wrap; gap: 4px; }
+.paper-filt-blk .f-pill { padding: 3px 9px; font-size: 11.5px; }
+.paper-list-hd { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #475569; background: #f8fafc; flex: none; }
+.paper-list-body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
+.paper-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  flex: none;
+}
+.paper-row:hover { background: #f1f5f9; }
+.paper-row.on { background: #eff6ff; border-color: #93c5fd; }
+.pr-idx {
+  width: 28px; height: 22px; border-radius: 6px; background: #f1f5f9; color: #334155;
+  font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+.paper-row.on .pr-idx { background: #1d4ed8; color: #ffffff; }
+.pr-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pr-meta b { font-size: 12px; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-meta span { font-size: 11px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-lv { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #f1f5f9; color: #475569; flex: none; }
+.pr-lv.lv1 { background: #dcfce7; color: #166534; }
+.pr-lv.lv2 { background: #fef3c7; color: #92400e; }
+.pr-lv.lv3 { background: #fee2e2; color: #991b1b; }
+
+.paper-reader { padding: 0; }
+.pr-rd-hd {
+  padding: 12px 16px 8px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex: none;
+}
+.pr-rd-acts {
+  padding: 0 16px 10px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: none;
+}
+.pr-rd-body { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 18px; }
+
+/* Lesson Prep Studio 1-Screen Shell */
+.prep-shell { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.tch-page.is-locked-ws .prep-studio { flex: 1 1 auto; min-height: 0; height: 100%; align-items: stretch; }
+.prep-left-pane { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.prep-cards-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.tch-page.is-locked-ws .session-builder { position: static; height: 100%; max-height: 100%; overflow-y: auto; }
+
+/* Student Access 2-Pane 1-Screen Shell */
+.acc-shell {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.acc-left-pane, .acc-right-pane {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.acc-left-pane {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px;
+}
+.acc-presets.is-compact { margin-bottom: 0; gap: 5px; }
+.acc-presets.is-compact .acc-preset-btn { padding: 5px 9px; font-size: 11.5px; flex: 1; text-align: center; }
+.acc-grid.is-single { display: flex; flex-direction: column; gap: 5px; }
+.acc-card.is-compact { padding: 7px 9px; gap: 9px; border-radius: 10px; }
+.acc-card.is-compact .acc-card-t { font-size: 12px; }
+.acc-card.is-compact .acc-card-s { font-size: 10.5px; margin-top: 1px; }
+.acc-bulk-box { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid #e2e8f0; }
+.acc-bulk-box .f-pill { padding: 3px 9px; font-size: 11.5px; }
+
+.acc-unit-pills {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 8px;
+  flex: none;
+}
+.acc-upill {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  padding: 5px 8px; border-radius: 9px; border: 1px solid #bbf7d0; background: #f0fdf4;
+  font-size: 11px; color: #166534; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.acc-upill.is-off { border-color: #e2e8f0; background: #f8fafc; color: #64748b; }
+.acc-upill.on { border-color: #1d4ed8; background: #1d4ed8; color: #ffffff; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25); }
+.acc-upill b { font-size: 11.5px; font-weight: 800; }
+
+@media (max-width: 1024px) {
+  .ws-shell, .paper-shell, .acc-shell { grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .unit-rail { flex-direction: row; flex-wrap: wrap; }
+  .unit-rail-btn { width: auto; }
+  .acc-unit-pills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 
 
 
@@ -6097,15 +6309,16 @@ const ui = {
   ws: 'matrix',       // 'matrix' | 'prep' | 'btvn' | 'report'
   matSub: 'grid',     // 'grid' | 'papers'
   scope: 'S1',        // 'all' | 'S1' | 'S2' | 'S3'
-  fMat: { dom: 'all', unit: 0, onlyGap: false, onlyHid: false, showAi: true, lockMode: false, q: '', exp: {} },
+  fMat: { dom: 'all', unit: 2, onlyGap: false, onlyHid: false, showAi: true, lockMode: false, q: '', exp: {} },
   hsTab: 'home',
-  hsMat: { dom: 'all', unit: 0, q: '', exp: {} },
+  hsMat: { dom: 'all', unit: 2, q: '', exp: {} },
+  accUnit: 2,
   accExpEx: null,
-  fPrep: { dom: 'all', unit: 0, mode: 'all', q: '' },
+  fPrep: { dom: 'all', unit: 2, mode: 'all', q: '' },
   btvnForm: { sid: 'S1', title: 'WB 8 · Homework Practice', due: '2026-11-02', lockAns: true, unit: 2, ex: '2.3', src: 'wb', lv: 0, qs: [] },
   repSub: 'stu',      // 'stu' | 'class'
   modal: null,        // null | { type: 'q'|'lesson'|'cal'|'inbox'|'quickteach'|'log', ... }
-  paperSel: 0, paperLv: 0, paperCalc: 'all', paperQ: '',
+  paperSel: 0, paperLv: 0, paperCalc: 'all', paperQ: '', paperQid: null,
   focus: null,        // null | 'live' | 'sum'
   tv: 'week', toff: 0,
   f: {}, chk: {}, t0: {}, dfn: null, full: false, xwide: false, ctx: null,
@@ -9203,36 +9416,38 @@ function renderWsPrep() {
   const qStr = (F.q || '').trim().toLowerCase();
   const prevExs = new Set((st.last && st.last.exs) || []);
   const gapExs = EXS.filter((e) => ['yeu', 'tam', 'cham'].includes(exState(st, e.ex).k));
+  const globalFilter = !!(qStr || F.dom !== 'all' || F.mode !== 'all');
   const cands = EXS.filter((e) => {
     if (F.dom !== 'all' && domainOfUnit(e.u).id !== F.dom) return false;
-    if (F.unit && e.u !== F.unit) return false;
+    if (!globalFilter && F.unit && e.u !== F.unit) return false;
     if (F.mode === 'gap' && !['yeu', 'tam', 'cham'].includes(exState(st, e.ex).k)) return false;
     if (F.mode === 'prev' && !prevExs.has(e.ex)) return false;
     if (F.mode === 'prog' && !(BANK[e.ex] && BANK[e.ex].prog && BANK[e.ex].prog.length)) return false;
     return !qStr || (`Ex ${e.ex} ${e.vi} ${e.en}`).toLowerCase().includes(qStr);
   });
 
-  const head = `<div class="ws-head">
-    <div>
-      <h1>🧩 Lesson Prep Studio (Before / During / After)</h1>
-      <p class="ws-sub">Filter learning gaps or browse <b>LB 8 / WB 8 / Progression</b> on the left, then drag or click <b>+ Plan</b> to organize the 3-part lesson.</p>
+  const head = `<div class="ws-head is-compact">
+    <div class="rowline" style="gap:10px;flex-wrap:wrap">
+      <h1>🧩 Lesson Prep Studio</h1>
+      <span class="xs mute">Pick a Unit or search gaps on the left → organize Before / During / After on the right.</span>
     </div>
   </div>`;
 
-  const leftFilter = `<div class="glass-bar">
-    <div class="rowline">
+  const leftFilter = `<div class="glass-bar is-compact">
+    <div class="rowline" style="gap:5px;flex-wrap:wrap">
       <button class="f-pill ${F.dom === 'all' ? 'on' : ''}" data-act="prep_dom" data-v="all">All</button>
-      ${G8_DOMAINS.map((d) => `<button class="f-pill ${F.dom === d.id ? 'on' : ''}" data-act="prep_dom" data-v="${d.id}">${esc(d.name)}</button>`).join('')}
-    </div>
-    <div class="rowline">
-      <select class="f-select" data-act="prep_unit_sel" aria-label="Filter Unit">
-        <option value="0" ${!F.unit ? 'selected' : ''}>All 16 Units</option>
-        ${CUR.map((u) => `<option value="${u.u}" ${F.unit === u.u ? 'selected' : ''}>Unit ${u.u} · ${esc(u.en || u.vi)}</option>`).join('')}
-      </select>
+      ${G8_DOMAINS.map((d) => `<button class="f-pill ${F.dom === d.id ? 'on' : ''}" data-act="prep_dom" data-v="${d.id}">${esc(d.name.split('&')[0].trim())}</button>`).join('')}
       <button class="f-pill warn ${F.mode === 'gap' ? 'on' : ''}" data-act="prep_mode" data-v="gap">🔥 Gaps (${gapExs.length})</button>
-      <button class="f-pill ${F.mode === 'prev' ? 'on' : ''}" data-act="prep_mode" data-v="prev">⏮ Prev Lesson (${prevExs.size})</button>
-      <button class="f-pill ${F.mode === 'prog' ? 'on' : ''}" data-act="prep_mode" data-v="prog">🎯 Progression</button>
-      <input class="f-search" id="prepQ" type="search" value="${esc(F.q)}" placeholder="Search topic to add…" style="flex:1;min-width:160px">
+      <button class="f-pill ${F.mode === 'prev' ? 'on' : ''}" data-act="prep_mode" data-v="prev">⏮ Prev (${prevExs.size})</button>
+      <button class="f-pill ${F.mode === 'prog' ? 'on' : ''}" data-act="prep_mode" data-v="prog">🎯 Prog</button>
+      <input class="f-search" id="prepQ" type="search" value="${esc(F.q)}" placeholder="Search topic…" style="flex:1;min-width:130px">
+    </div>
+    <div class="unit-strip">
+      <button type="button" class="unit-chip ${!globalFilter && !F.unit ? 'on' : ''}" data-act="prep_unit_pick" data-u="0">All</button>
+      ${CUR.map((u) => {
+        const active = !globalFilter && F.unit === u.u;
+        return `<button type="button" class="unit-chip ${active ? 'on' : ''}" data-act="prep_unit_pick" data-u="${u.u}" title="Unit ${u.u} · ${esc(u.en || u.vi)}">U${u.u}</button>`;
+      }).join('')}
     </div>
   </div>`;
 
@@ -9393,7 +9608,7 @@ function renderWsPrep() {
     </label>
   </aside>`;
 
-  return head + `<div class="prep-studio"><div>${leftFilter}${leftCards}</div>${rightBuilder}</div>`;
+  return head + `<div class="prep-shell"><div class="prep-studio"><div class="prep-left-pane">${leftFilter}<div class="prep-cards-scroll">${leftCards}</div></div>${rightBuilder}</div></div>`;
 }
 
 // =====================================================================
@@ -9916,10 +10131,10 @@ function renderWsMatrix() {
   const totWb = EXS.reduce((a, e) => a + (BANK[e.ex].wb || []).length, 0);
   const totPr = EXS.reduce((a, e) => a + (BANK[e.ex].prog || []).length, 0);
 
-  const head = `<div class="ws-head">
-      <div>
-        <h1>📚 Full Resource Bank & Visibility</h1>
-        <p class="ws-sub">16 Units · 61 Exercises · ${totLb} LB 8 + ${totWb} WB 8 + ${totPr} Progression (${(KHO8 && KHO8.papers ? KHO8.papers.length : 14)} papers) + 61 Worked Examples.</p>
+  const head = `<div class="ws-head is-compact">
+      <div class="rowline" style="gap:10px;flex-wrap:wrap">
+        <h1>📚 Resource Bank &amp; Visibility</h1>
+        <span class="xs mute">16 Units · 61 Ex · ${totLb} LB 8 + ${totWb} WB 8 + ${totPr} Progression + 61 Worked Examples</span>
       </div>
       <div class="seg-cap">
         <button class="${sub === 'grid' ? 'on' : ''}" data-act="matsub" data-v="grid">📚 61-Exercise Matrix</button>
@@ -9929,7 +10144,7 @@ function renderWsMatrix() {
 
   if (sub === 'papers') return head + renderPapersSub();
 
-  // Filter logic for 61 Exercises
+  // Filter logic: when searching or filtering by strand/gaps/hidden, search across all 61 exercises
   const qStr = (F.q || '').trim().toLowerCase();
   const matchSearch = (e) => !qStr || (`Ex ${e.ex} ${e.vi} ${e.en} ${e.uVi} ${e.s8.join(' ')} ${e.kt.join(' ')}`).toLowerCase().includes(qStr);
   const gapCnt = EXS.filter((e) => exHasGap(scope, e.ex)).length;
@@ -9937,40 +10152,31 @@ function renderWsMatrix() {
   const hidCnt = EXS.filter((e) => exHid(e.ex)).length;
   const visCnt = EXS.length - hidCnt;
   const scopeLbl = scope === 'all' ? 'Class' : esc(stu(scope).short);
+  const globalFilter = !!(qStr || F.dom !== 'all' || F.onlyGap || F.onlyHid);
 
   const shown = EXS.filter((e) => {
     if (F.dom !== 'all' && domainOfUnit(e.u).id !== F.dom) return false;
-    if (F.unit && e.u !== F.unit) return false;
+    if (!globalFilter && F.unit && e.u !== F.unit) return false;
     if (F.onlyGap && !exHasGap(scope, e.ex)) return false;
     if (F.onlyHid && !exHid(e.ex)) return false;
     return matchSearch(e);
   });
 
-  const bar = `<div class="glass-bar">
-    <div class="rowline">
-      <button class="f-pill ${F.dom === 'all' ? 'on' : ''}" data-act="matdom" data-v="all">All (61 Ex)</button>
-      ${G8_DOMAINS.map((d) => `<button class="f-pill ${F.dom === d.id ? 'on' : ''}" data-act="matdom" data-v="${d.id}">${esc(d.name)}</button>`).join('')}
-    </div>
-    <div class="rowline">
-      <span class="small mute">Visible (${scope === 'all' ? 'All Class' : esc(stu(scope).short)}): <b style="color:var(--ink)">${visCnt}/61 exercises</b></span>
-      <button class="f-pill" data-act="mat_visall" data-v="1">👁 Show All</button>
-      <button class="f-pill" data-act="mat_visall" data-v="0">🔒 Hide All</button>
-      <button class="f-pill ${F.showAi ? 'ai-on' : ''}" data-act="mat_ai">🤖 Extra Practice: ${F.showAi ? 'Shown' : 'Hidden'}</button>
-      <button class="f-pill ${F.lockMode ? 'warn on' : ''}" data-act="mat_lockmode" title="Click individual question pills or row labels to lock/unlock them for ${scopeLbl}">${F.lockMode ? `🔒 Lock/Unlock Qs (${scopeLbl}): ON` : '🔓 Lock Individual Qs'}</button>
-    </div>
-    <div class="rowline">
-      <select class="f-select" data-act="mat_unit_sel" aria-label="Filter Unit">
-        <option value="0" ${!F.unit ? 'selected' : ''}>All 16 Units</option>
-        ${CUR.map((u) => `<option value="${u.u}" ${F.unit === u.u ? 'selected' : ''}>Unit ${u.u} · ${esc(u.en || u.vi)}</option>`).join('')}
-      </select>
-      <select class="f-select" data-act="scope_sel" aria-label="Student Heatmap">
-        <option value="all" ${scope === 'all' ? 'selected' : ''}>Heatmap: Class Average (3 Students)</option>
-        ${STUDENTS.map((s) => `<option value="${s.id}" ${scope === s.id ? 'selected' : ''}>Heatmap: ${esc(s.short)} (${exReadyCount(s)}/61 Mastered)</option>`).join('')}
+  const bar = `<div class="glass-bar is-compact">
+    <div class="rowline" style="gap:6px;flex-wrap:wrap">
+      <button class="f-pill ${F.dom === 'all' ? 'on' : ''}" data-act="matdom" data-v="all">All</button>
+      ${G8_DOMAINS.map((d) => `<button class="f-pill ${F.dom === d.id ? 'on' : ''}" data-act="matdom" data-v="${d.id}">${esc(d.name.split('&')[0].trim())}</button>`).join('')}
+      <select class="f-select" style="padding:4px 8px;font-size:12px" data-act="scope_sel" aria-label="Student Heatmap">
+        <option value="all" ${scope === 'all' ? 'selected' : ''}>Class Avg (3 Stu)</option>
+        ${STUDENTS.map((s) => `<option value="${s.id}" ${scope === s.id ? 'selected' : ''}>${esc(s.short)} (${exReadyCount(s)}/61)</option>`).join('')}
       </select>
       <button class="f-pill warn ${F.onlyGap ? 'on' : ''}" data-act="mat_gap">🔥 Gaps (${gapCnt})</button>
       <button class="f-pill ${F.onlyHid ? 'on' : ''}" data-act="mat_hid">🔒 Hidden (${hidCnt})</button>
-      <span class="grow"></span>
-      <input class="f-search" id="matQ" type="search" value="${esc(F.q)}" placeholder="Search 61 exercises (e.g. 2.3, brackets)…">
+      <button class="f-pill ${F.showAi ? 'ai-on' : ''}" data-act="mat_ai">🤖 Practice</button>
+      <button class="f-pill ${F.lockMode ? 'warn on' : ''}" data-act="mat_lockmode" title="Click individual question pills or row labels to lock/unlock them for ${scopeLbl}">${F.lockMode ? `🔒 Lock Qs (${scopeLbl})` : '🔓 Lock Qs'}</button>
+      <button class="f-pill" data-act="mat_visall" data-v="1" title="Show all 61 exercises (${visCnt}/61 open)">👁 All</button>
+      <button class="f-pill" data-act="mat_visall" data-v="0" title="Hide all 61 exercises">🔒 None</button>
+      <input class="f-search" id="matQ" type="search" value="${esc(F.q)}" placeholder="Search 61 Ex (e.g. 2.2)…" style="min-width:150px;flex:1">
     </div>
   </div>`;
 
@@ -9998,47 +10204,68 @@ function renderWsMatrix() {
     </div>`;
   };
 
-  const grid = `<div class="mm-grid">
-    ${shown.map((e) => {
-      const b = BANK[e.ex] || { lb: [], wb: [], prog: [], ai: [] };
-      const hid = exHid(e.ex);
-      const qc = typeof exQCountsFor === 'function' ? exQCountsFor(scope, e.ex) : { total: 0, open: 0, locked: 0 };
-      const partial = !hid && qc.locked > 0;
-      const gap = exHasGap(scope, e.ex);
-      const taught = EV.some((ev) => ev.ex === e.ex && (scope === 'all' || ev.sid === scope))
-        || (scope !== 'all' ? (stu(scope).last.exs || []).includes(e.ex) : STUDENTS.some((s) => (s.last.exs || []).includes(e.ex)));
-      const realN = realPoolOf(e.ex).length;
-      const lesN = (b.lesson && b.lesson.pages && b.lesson.pages.length) || 0;
-      return `<article class="mm-card ${gap ? 'is-weak' : ''} ${hid ? 'is-hidden' : ''}">
-        <div class="mm-head">
-          <div style="min-width:0">
-            <div class="mm-title">${e.ex} · ${esc(e.en || e.vi)}</div>
-            <div class="mm-sub">
-              <span>${realN} textbook Qs</span>
-              ${taught ? '<span class="taught-badge">✓ Taught</span>' : ''}
-              ${gap ? '<span class="gap-badge">Gap</span>' : ''}
-              <button class="mm-qdot mm-les" style="width:auto;padding:0 7px;height:20px" data-act="open_lesson" data-ex="${e.ex}" title="Open LB 8 Worked Example">📘 ${lesN || 1}</button>
+  const unitRail = `<aside class="unit-rail" aria-label="16 Units">
+    <button type="button" class="unit-rail-btn ${!globalFilter && !F.unit ? 'on' : ''}" data-act="mat_unit_pick" data-u="0">
+      <span class="ur-code">All</span>
+      <span class="ur-title">All 16 Units</span>
+      <span class="ur-cnt">${visCnt}/61</span>
+    </button>
+    ${CUR.map((u) => {
+      const openN = u.exs.filter((e) => !exHid(e.ex)).length;
+      const hasGap = u.exs.some((e) => exHasGap(scope, e.ex));
+      const active = !globalFilter && F.unit === u.u;
+      return `<button type="button" class="unit-rail-btn ${active ? 'on' : ''}" data-act="mat_unit_pick" data-u="${u.u}" title="Unit ${u.u} · ${esc(u.en || u.vi)}">
+        <span class="ur-code">U${String(u.u).padStart(2, '0')}</span>
+        <span class="ur-title">${esc(u.en || u.vi)}</span>
+        ${hasGap ? '<span class="ur-gap" title="Has learning gap"></span>' : ''}
+        <span class="ur-cnt">${openN}/${u.exs.length}</span>
+      </button>`;
+    }).join('')}
+  </aside>`;
+
+  const grid = `<div class="ws-pane">
+    <div class="mm-grid">
+      ${shown.map((e) => {
+        const b = BANK[e.ex] || { lb: [], wb: [], prog: [], ai: [] };
+        const hid = exHid(e.ex);
+        const qc = typeof exQCountsFor === 'function' ? exQCountsFor(scope, e.ex) : { total: 0, open: 0, locked: 0 };
+        const partial = !hid && qc.locked > 0;
+        const gap = exHasGap(scope, e.ex);
+        const taught = EV.some((ev) => ev.ex === e.ex && (scope === 'all' || ev.sid === scope))
+          || (scope !== 'all' ? (stu(scope).last.exs || []).includes(e.ex) : STUDENTS.some((s) => (s.last.exs || []).includes(e.ex)));
+        const realN = realPoolOf(e.ex).length;
+        const lesN = (b.lesson && b.lesson.pages && b.lesson.pages.length) || 0;
+        return `<article class="mm-card ${gap ? 'is-weak' : ''} ${hid ? 'is-hidden' : ''}">
+          <div class="mm-head">
+            <div style="min-width:0">
+              <div class="mm-title">${e.ex} · ${esc(e.en || e.vi)}</div>
+              <div class="mm-sub">
+                <span>${realN} Qs</span>
+                ${taught ? '<span class="taught-badge">✓ Taught</span>' : ''}
+                ${gap ? '<span class="gap-badge">Gap</span>' : ''}
+                <button class="mm-qdot mm-les" style="width:auto;padding:0 7px;height:20px" data-act="open_lesson" data-ex="${e.ex}" title="Open LB 8 Worked Example">📘 ${lesN || 1}</button>
+              </div>
             </div>
+            <button class="vis-chip ${hid ? 'off' : ''}" data-act="mat_vis" data-ex="${e.ex}">${hid ? '🔒 Hidden' : partial ? `👁 ${qc.open}/${qc.total}` : '👁 Visible'}</button>
           </div>
-          <button class="vis-chip ${hid ? 'off' : ''}" data-act="mat_vis" data-ex="${e.ex}">${hid ? '🔒 Hidden' : partial ? `👁 ${qc.open}/${qc.total}` : '👁 Visible'}</button>
-        </div>
-        <div class="mm-rows">
-          ${dotsRow(e.ex, 'lb', 'LB 8', 0, b.lb || [])}
-          ${dotsRow(e.ex, 'wb', 'WB 8', 1, b.wb || [])}
-          ${dotsRow(e.ex, 'prog', 'Progression', 2, b.prog || [])}
-          ${F.showAi ? dotsRow(e.ex, 'ai', 'Practice', 3, b.ai || []) : ''}
-        </div>
-      </article>`;
-    }).join('') || '<div class="empty" style="grid-column:1/-1">No exercises match the selected filters.</div>'}
+          <div class="mm-rows">
+            ${dotsRow(e.ex, 'lb', 'LB 8', 0, b.lb || [])}
+            ${dotsRow(e.ex, 'wb', 'WB 8', 1, b.wb || [])}
+            ${dotsRow(e.ex, 'prog', 'Progression', 2, b.prog || [])}
+            ${F.showAi ? dotsRow(e.ex, 'ai', 'Practice', 3, b.ai || []) : ''}
+          </div>
+        </article>`;
+      }).join('') || '<div class="empty" style="grid-column:1/-1">No exercises match the selected filters.</div>'}
+    </div>
   </div>`;
 
-  return head + bar + grid;
+  return head + bar + `<div class="ws-shell">${unitRail}${grid}</div>`;
 }
 
 function filteredPaperState() {
   const papers = (KHO8 && KHO8.papers) || [];
   const allProg = EXS.flatMap((e) => (BANK[e.ex].prog || []).map((q) => ({ ...q, exVi: e.en || e.vi })));
-  const years = [...new Set(allProg.map((q) => ((q.ref || '').match(/20\d{2}/) || ['2024'])[0]))].sort().reverse();
+  const years = [...new Set(allProg.map((q) => ((q.ref || '').match(/20\d{2}|P110/) || ['2024'])[0]))].sort().reverse();
   const selYear = years[ui.paperSel] || years[0] || '2024';
   const qStr = (ui.paperQ || '').trim().toLowerCase();
   const qs = allProg.filter((q) => {
@@ -10054,46 +10281,76 @@ function filteredPaperState() {
 
 function renderPapersSub() {
   const { papers, allProg, years, selYear, qs } = filteredPaperState();
+  const selIdx = Math.max(0, qs.findIndex((q) => q.id === ui.paperQid));
+  const selQ = qs[selIdx] || qs[0] || null;
+  if (selQ && ui.paperQid !== selQ.id) ui.paperQid = selQ.id;
 
-  const bar = `<div class="glass-bar">
-    <div class="rowline">
-      <select class="f-select" data-act="paper_yr_idx" aria-label="Select Progression Year">
-        ${years.map((y, idx) => `<option value="${idx}" ${idx === ui.paperSel ? 'selected' : ''}>Cambridge Stage 8 Progression · Year ${y}</option>`).join('')}
-      </select>
-      <span class="small mute">Showing <b>${qs.length}</b> Qs · Official bank <b>${papers.length} papers · ${allProg.length} Qs</b></span>
-      <span class="grow"></span>
-      <button class="btn sm pri" data-act="paper_to_btvn" ${qs.length ? '' : 'disabled'}>+ Add ${Math.min(6, qs.length)} Qs to Homework</button>
+  const rail = `<aside class="paper-rail">
+    <div class="xs mute" style="font-weight:700;padding:2px 4px">EXAM SERIES (${papers.length} PAPERS)</div>
+    <div class="paper-yr-list">
+      ${years.map((y, idx) => `<button type="button" class="unit-rail-btn ${idx === (ui.paperSel || 0) ? 'on' : ''}" data-act="paper_yr_pick" data-v="${idx}">
+        <span class="ur-code">${esc(y)}</span>
+        <span class="ur-title">${y === 'P110' ? 'Specimen P110' : `Stage 8 · ${y}`}</span>
+      </button>`).join('')}
     </div>
-    <div class="rowline">
+    <input class="f-search" id="paperQ" type="search" value="${esc(ui.paperQ || '')}" placeholder="Filter keyword / Ex…" style="width:100%;min-width:0;margin-top:6px">
+    <div class="paper-filt-blk">
       ${[[0, 'All Levels'], [1, 'Easy'], [2, 'Medium'], [3, 'Hard']].map(([lv, lbl]) => `<button class="f-pill ${(ui.paperLv || 0) === lv ? 'on' : ''}" data-act="paper_lv" data-v="${lv}">${lbl}</button>`).join('')}
-      ${[['all', 'All Papers'], ['noc', '⚡ Non-calculator'], ['calc', '🖩 Calculator']].map(([cv, cl]) => `<button class="f-pill ${(ui.paperCalc || 'all') === cv ? 'on' : ''}" data-act="paper_calc" data-v="${cv}">${cl}</button>`).join('')}
-      <input class="f-search" id="paperQ" type="search" value="${esc(ui.paperQ || '')}" placeholder="Search questions / topics in past papers…" style="flex:1;min-width:160px">
     </div>
-  </div>`;
+    <div class="paper-filt-blk">
+      ${[['all', 'All'], ['noc', '⚡ Non-calc'], ['calc', '🖩 Calc']].map(([cv, cl]) => `<button class="f-pill ${(ui.paperCalc || 'all') === cv ? 'on' : ''}" data-act="paper_calc" data-v="${cv}">${cl}</button>`).join('')}
+    </div>
+    <button class="btn sm pri" style="width:100%;margin-top:auto" data-act="paper_to_btvn" ${qs.length ? '' : 'disabled'}>+ Add ${Math.min(6, qs.length)} Qs to HW</button>
+  </aside>`;
 
-  const cards = `<div class="paper-grid">
-    ${qs.map((q, idx) => `<article class="paper-card">
-      <div class="rowline" style="justify-content:space-between">
-        <b class="small">Q${idx + 1} · Ex ${q.ex}</b>
-        <div class="rowline" style="gap:4px">
-          ${q.calc === 'co' ? '<span class="chip b">🖩 Calc</span>' : q.calc === 'khong' ? '<span class="chip">⚡ Non-calc</span>' : ''}
-          <span class="chip b">${esc(q.ref || `Stage 8 · ${selYear}`)}</span>
+  const list = `<aside class="paper-list" aria-label="Paper Questions">
+    <div class="paper-list-hd">${esc(selYear)} · <b>${qs.length} Qs</b></div>
+    <div class="paper-list-body">
+      ${qs.map((q, idx) => `<button type="button" class="paper-row ${selQ && selQ.id === q.id ? 'on' : ''}" data-act="paper_pick_q" data-q="${q.id}">
+        <span class="pr-idx">Q${idx + 1}</span>
+        <div class="pr-meta">
+          <b>${esc((q.ref || '').replace(/\s*\(\d+m\)$/, '') || `Ex ${q.ex}`)}</b>
+          <span>Ex ${q.ex} · ${esc(q.exVi || '')}</span>
+        </div>
+        <span class="pr-lv lv${Math.min(3, q.lv || 2)}">${q.mk || 1}m</span>
+      </button>`).join('') || '<div class="empty">No matching questions.</div>'}
+    </div>
+  </aside>`;
+
+  const reader = `<section class="paper-reader">
+    ${selQ ? `
+      <div class="pr-rd-hd">
+        <div style="min-width:0">
+          <div class="rowline" style="gap:6px;flex-wrap:wrap">
+            <b>${esc(cleanQTitle(selQ))}</b>
+            <span class="chip b">${LV4[Math.min(3, selQ.lv || 2)]}${selQ.mk ? ` · ${selQ.mk} pts` : ''}</span>
+            ${selQ.calc === 'co' ? '<span class="chip b">🖩 Calc</span>' : selQ.calc === 'khong' ? '<span class="chip">⚡ Non-calc</span>' : ''}
+          </div>
+          <div class="xs mute">Ex ${selQ.ex} · ${esc(selQ.exVi || '')} (${selIdx + 1}/${qs.length})</div>
+        </div>
+        <div class="rowline" style="gap:5px;flex:none">
+          <button class="btn sm" data-act="paper_nav" data-dir="-1" ${selIdx <= 0 ? 'disabled' : ''}>◀ Prev</button>
+          <button class="btn sm" data-act="paper_nav" data-dir="1" ${selIdx >= qs.length - 1 ? 'disabled' : ''}>Next ▶</button>
         </div>
       </div>
-      <div class="xs mute">${esc(q.exVi)} · ${LV4[Math.min(3, q.lv || 2)]}${q.mk ? ` · ${q.mk} pts` : ''}</div>
-      <div class="paper-img" data-act="qopen" data-q="${q.id}" title="Click to expand">
-        ${renderQBody(q)}
+      <div class="pr-rd-acts">
+        <button class="btn sm pri" data-act="qteach" data-q="${selQ.id}">⚡ Teach Live</button>
+        <button class="btn sm qm-pill-gen" data-act="q_gen_similar" data-q="${selQ.id}">🎲 Similar Q</button>
+        <button class="btn sm" data-act="open_lesson" data-ex="${selQ.ex}">📘 Lesson</button>
+        <button class="btn sm" data-act="q_to_prep" data-q="${selQ.id}">+ Lesson Plan</button>
+        <button class="btn sm" data-act="q_to_btvn" data-q="${selQ.id}">+ Homework</button>
       </div>
-      <div class="paper-acts">
-        <button class="btn sm pri" data-act="qteach" data-q="${q.id}">⚡ Teach Live</button>
-        <button class="btn sm" data-act="open_lesson" data-ex="${q.ex}">📘 Lesson</button>
-        <button class="btn sm" data-act="q_to_prep" data-q="${q.id}">+ Lesson Plan</button>
-        <button class="btn sm" data-act="q_to_btvn" data-q="${q.id}">+ Homework</button>
+      <div class="pr-rd-body stack">
+        ${renderQBody(selQ)}
+        <details class="sol-det" open>
+          <summary>Official Answer · Mark Scheme</summary>
+          <div class="sol-body">${renderSolBody(selQ)}</div>
+        </details>
       </div>
-    </article>`).join('') || '<div class="empty" style="grid-column:1/-1">No questions match the selected filters for this year.</div>'}
-  </div>`;
+    ` : '<div class="empty">Select a filter with matching questions to preview.</div>'}
+  </section>`;
 
-  return bar + cards;
+  return `<div class="paper-shell">${rail}${list}${reader}</div>`;
 }
 
 // =====================================================================
@@ -10567,77 +10824,114 @@ function renderWsAccess() {
   const visExs = EXS.filter((e) => !isExHiddenFor(scope, e.ex)).length;
   const scopeLbl = scope === 'all' ? 'All Class (3 Students)' : `${st.name} (${st.short})`;
 
-  const head = `<div class="ws-head">
-    <div>
+  const head = `<div class="ws-head is-compact">
+    <div class="rowline" style="gap:10px;flex-wrap:wrap">
       <h1>🔓 Student Access &amp; Screen Lock</h1>
-      <p class="ws-sub">Control live screen pause, feature permissions for <b>${esc(scopeLbl)}</b>, and lock/unlock units, exercises, or individual questions (${visExs}/61 exercises open).</p>
+      <span class="xs mute">Control screen pause, feature permissions for <b>${esc(scopeLbl)}</b>, and unit/question locks (${visExs}/61 open).</span>
     </div>
     <div class="rowline" style="gap:8px;flex-wrap:wrap">
-      ${scope !== 'all' ? `<button class="btn sm" data-act="acc_apply_all" title="Copy ${esc(st.short)}'s permissions to all 3 students">👥 Apply to All 3 Students</button>` : ''}
+      ${scope !== 'all' ? `<button class="btn sm" data-act="acc_apply_all" title="Copy ${esc(st.short)}'s permissions to all 3 students">👥 Apply to All 3</button>` : ''}
       <button class="btn sm ${acc.screenLock ? 'pri' : ''}" data-act="acc_lock_now" style="${acc.screenLock ? 'background:#dc2626;border-color:#dc2626' : ''}">${acc.screenLock ? '🔓 Unlock Screen' : '🔒 Lock Student Screen'}</button>
     </div>
   </div>`;
 
-  const step1 = renderAccessStep1Panel(acc);
-
+  const preset = detectActivePreset(acc);
+  const presetsMeta = [
+    ['exam', '🔒 Exam / Quiz'],
+    ['class', '📘 In-Class Only'],
+    ['self', '🔓 Self-Study'],
+  ];
   const strandBtn = (d) => {
     const inDom = new Set(d.units);
     const matchesOnly = CUR.every((u) => {
       const openAny = u.exs.some((e) => !isExHiddenFor(scope, e.ex));
       return inDom.has(u.u) ? openAny : !openAny;
     });
-    return `<button class="f-pill ${matchesOnly ? 'on' : ''}" data-act="acc_strand_only" data-dom="${d.id}">Only ${esc(d.name)} (${d.units.length} units)</button>`;
+    return `<button class="f-pill ${matchesOnly ? 'on' : ''}" data-act="acc_strand_only" data-dom="${d.id}">Only ${esc(d.name.split('&')[0].trim())} (${d.units.length}u)</button>`;
   };
+  const leftPane = `<aside class="acc-left-pane">
+    <div class="acc-presets is-compact">
+      ${presetsMeta.map(([k, lbl]) => `<button type="button" class="acc-preset-btn ${preset === k ? 'on' : ''}" data-act="acc_preset" data-v="${k}">${lbl}</button>`).join('')}
+    </div>
+    ${acc.screenLock ? `<div class="banner a" style="padding:7px 9px;gap:6px;flex-wrap:wrap">
+      <b class="xs">🔒 Screen Pause Active</b>
+      <div class="rowline" style="width:100%;gap:5px">
+        <input id="accLockMsgInp" class="ctl" style="flex:1;padding:4px 8px;font-size:12px" data-bind="lockMsgInput" value="${esc(ui.f.lockMsgInput != null ? ui.f.lockMsgInput : (acc.lockMsg || ''))}" placeholder="Message on student screen...">
+        <button class="btn sm pri" data-act="acc_lock_msg">Set</button>
+      </div>
+    </div>` : ''}
+    <div class="acc-grid is-single">
+      ${STU_ACCESS_TOGGLES.map(([k, title, sub]) => {
+        const on = !!acc[k];
+        return `<div class="acc-card is-compact ${on ? 'is-on' : ''}">
+          <button type="button" class="acc-sw ${on ? 'on' : ''}" role="switch" aria-checked="${on ? 'true' : 'false'}" data-act="acc_tog" data-k="${k}" title="Toggle ${esc(title)}"></button>
+          <div style="min-width:0">
+            <div class="acc-card-t">${esc(title)}</div>
+            <div class="acc-card-s">${esc(sub)}</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="acc-bulk-box">
+      <div class="rowline" style="gap:5px;flex-wrap:wrap">
+        <button class="f-pill ${visExs === EXS.length ? 'on' : ''}" data-act="acc_units_all" data-v="1">✓ Unlock All 16</button>
+        <button class="f-pill ${visExs === 0 ? 'on' : ''}" data-act="acc_units_all" data-v="0">🔒 Lock All</button>
+      </div>
+      <div class="rowline" style="gap:5px;flex-wrap:wrap">
+        ${G8_DOMAINS.map(strandBtn).join('')}
+      </div>
+    </div>
+  </aside>`;
 
-  const step2Bar = `<div class="acc-step2-hd">
-    <div class="rowline" style="gap:8px;flex-wrap:wrap">
-      <b style="font-size:14.5px">Step 2: Choose Unlocked Units, Exercises &amp; Questions (${CUR.length} Units &middot; ${visUnits}/${CUR.length} active)</b>
-      <button class="f-pill ${visExs === EXS.length ? 'on' : ''}" data-act="acc_units_all" data-v="1">✓ Unlock All 16 Units</button>
-      <button class="f-pill ${visExs === 0 ? 'on' : ''}" data-act="acc_units_all" data-v="0">🔒 Lock All Units</button>
-    </div>
-    <div class="rowline" style="gap:6px;flex-wrap:wrap;margin-top:8px">
-      ${G8_DOMAINS.map(strandBtn).join('')}
-    </div>
+  const selU = CUR.find((u) => u.u === (ui.accUnit || 2)) || CUR[0];
+  const unitPills = `<div class="acc-unit-pills">
+    ${CUR.map((u) => {
+      const openCnt = u.exs.filter((e) => !isExHiddenFor(scope, e.ex)).length;
+      const isSel = selU && selU.u === u.u;
+      const allOff = openCnt === 0;
+      return `<button type="button" class="acc-upill ${isSel ? 'on' : ''} ${allOff ? 'is-off' : ''}" data-act="acc_unit_pick" data-u="${u.u}" title="Unit ${u.u} · ${esc(u.en || u.vi)}">
+        <b>U${String(u.u).padStart(2, '0')}</b>
+        <span>${openCnt}/${u.exs.length}</span>
+      </button>`;
+    }).join('')}
   </div>`;
 
-  const unitCards = CUR.map((u) => {
-    const openCnt = u.exs.filter((e) => !isExHiddenFor(scope, e.ex)).length;
-    const unitOn = openCnt > 0;
-    const uCode = 'U' + String(u.u).padStart(2, '0');
-    const expInUnit = u.exs.find((e) => e.ex === ui.accExpEx);
-    return `<article class="acc-unit-card ${unitOn ? '' : 'is-locked'}">
-      <div class="acc-unit-hd">
-        <button type="button" class="acc-sw ${unitOn ? 'on' : ''}" role="switch" aria-checked="${unitOn ? 'true' : 'false'}" data-act="acc_unit_tog" data-u="${u.u}" title="Toggle Unit ${u.u}"></button>
-        <span class="acc-unit-badge">${uCode}</span>
-        <b class="acc-unit-title">Unit ${u.u} &middot; ${esc(u.en || u.vi)}</b>
-        <span class="xs mute">(${openCnt}/${u.exs.length} unlocked)</span>
-        <span class="grow"></span>
-        <button type="button" class="btn sm" data-act="open_gen_unit" data-u="${u.u}" title="Generate adaptive follow-up questions for Unit ${u.u}">∞ Follow-up Qs</button>
-        <button type="button" class="btn sm" data-act="acc_unit_set" data-u="${u.u}" data-v="1">Unlock all skills</button>
-        <button type="button" class="btn sm" data-act="acc_unit_set" data-u="${u.u}" data-v="0">Hide all skills</button>
-      </div>
-      <div class="acc-ex-grid">
-        ${u.exs.map((e) => {
-          const isOpen = !isExHiddenFor(scope, e.ex);
-          const qc = exQCountsFor(scope, e.ex);
-          const partial = isOpen && qc.locked > 0;
-          const isExp = ui.accExpEx === e.ex;
-          const stateLbl = !isOpen ? 'Locked' : partial ? `${qc.open}/${qc.total}` : 'Unlocked';
-          return `<div class="acc-ex-item ${isOpen ? 'is-open' : 'is-locked'} ${partial ? 'is-partial' : ''}">
-            <button type="button" class="acc-ex-pill ${isOpen ? 'is-open' : 'is-locked'}" data-act="acc_ex_tog" data-ex="${esc(e.ex)}" title="Click to ${isOpen ? 'lock' : 'unlock'} Ex ${esc(e.ex)}">
-              <span class="acc-ex-code">${esc(e.ex)}</span>
-              <span class="acc-ex-name">${esc(e.en || e.vi)}</span>
-              <span class="acc-ex-state">${stateLbl}</span>
-            </button>
-            <button type="button" class="acc-ex-qs-btn ${isExp ? 'on' : ''}" data-act="acc_ex_expand" data-ex="${esc(e.ex)}" title="Lock/unlock individual questions in Ex ${esc(e.ex)}">Qs ${qc.open}/${qc.total} ▾</button>
-          </div>`;
-        }).join('')}
-      </div>
-      ${expInUnit ? renderAccessQTray(scope, expInUnit.ex) : ''}
-    </article>`;
-  }).join('');
+  const openCnt = selU.exs.filter((e) => !isExHiddenFor(scope, e.ex)).length;
+  const unitOn = openCnt > 0;
+  const uCode = 'U' + String(selU.u).padStart(2, '0');
+  const expInUnit = selU.exs.find((e) => e.ex === ui.accExpEx) || selU.exs[0];
+  const activeCard = `<article class="acc-unit-card ${unitOn ? '' : 'is-locked'}">
+    <div class="acc-unit-hd">
+      <button type="button" class="acc-sw ${unitOn ? 'on' : ''}" role="switch" aria-checked="${unitOn ? 'true' : 'false'}" data-act="acc_unit_tog" data-u="${selU.u}" title="Toggle Unit ${selU.u}"></button>
+      <span class="acc-unit-badge">${uCode}</span>
+      <b class="acc-unit-title">Unit ${selU.u} &middot; ${esc(selU.en || selU.vi)}</b>
+      <span class="xs mute">(${openCnt}/${selU.exs.length} unlocked)</span>
+      <span class="grow"></span>
+      <button type="button" class="btn sm" data-act="open_gen_unit" data-u="${selU.u}" title="Generate adaptive follow-up questions for Unit ${selU.u}">∞ Follow-up Qs</button>
+      <button type="button" class="btn sm" data-act="acc_unit_set" data-u="${selU.u}" data-v="1">Unlock all</button>
+      <button type="button" class="btn sm" data-act="acc_unit_set" data-u="${selU.u}" data-v="0">Hide all</button>
+    </div>
+    <div class="acc-ex-grid">
+      ${selU.exs.map((e) => {
+        const isOpen = !isExHiddenFor(scope, e.ex);
+        const qc = exQCountsFor(scope, e.ex);
+        const partial = isOpen && qc.locked > 0;
+        const isExp = ui.accExpEx === e.ex;
+        const stateLbl = !isOpen ? 'Locked' : partial ? `${qc.open}/${qc.total}` : 'Unlocked';
+        return `<div class="acc-ex-item ${isOpen ? 'is-open' : 'is-locked'} ${partial ? 'is-partial' : ''}">
+          <button type="button" class="acc-ex-pill ${isOpen ? 'is-open' : 'is-locked'}" data-act="acc_ex_tog" data-ex="${esc(e.ex)}" title="Click to ${isOpen ? 'lock' : 'unlock'} Ex ${esc(e.ex)}">
+            <span class="acc-ex-code">${esc(e.ex)}</span>
+            <span class="acc-ex-name">${esc(e.en || e.vi)}</span>
+            <span class="acc-ex-state">${stateLbl}</span>
+          </button>
+          <button type="button" class="acc-ex-qs-btn ${isExp ? 'on' : ''}" data-act="acc_ex_expand" data-ex="${esc(e.ex)}" title="Lock/unlock individual questions in Ex ${esc(e.ex)}">Qs ${qc.open}/${qc.total} ▾</button>
+        </div>`;
+      }).join('')}
+    </div>
+    ${expInUnit ? renderAccessQTray(scope, expInUnit.ex) : ''}
+  </article>`;
 
-  return `${head}${step1}${step2Bar}<div class="stack" style="gap:12px">${unitCards}</div>`;
+  return `${head}<div class="acc-shell">${leftPane}<section class="acc-right-pane">${unitPills}${activeCard}</section></div>`;
 }
 
 // =====================================================================
@@ -10988,37 +11282,40 @@ function renderLessonTileBtn(st, e, lockHidden = true, allowOpen = true) {
 }
 
 function renderHsBank(st, acc) {
-  const F = ui.hsMat || (ui.hsMat = { dom: 'all', unit: 0, q: '', exp: {} });
+  const F = ui.hsMat || (ui.hsMat = { dom: 'all', unit: 2, q: '', exp: {} });
   const qStr = (F.q || '').trim().toLowerCase();
   const matchSearch = (e) => !qStr || (`Ex ${e.ex} ${e.vi} ${e.en} ${e.uVi} ${e.s8.join(' ')} ${e.kt.join(' ')}`).toLowerCase().includes(qStr);
   const exHid = (ex) => typeof isExHiddenFor === 'function' ? isExHiddenFor(st.id, ex) : !!(S.hiddenEx || {})[ex];
   const qHid = (qid) => typeof isQHiddenFor === 'function' ? isQHiddenFor(st.id, qid) : false;
   const visCnt = EXS.filter((e) => !exHid(e.ex)).length;
+  const globalFilter = !!(qStr || F.dom !== 'all');
 
   const shown = EXS.filter((e) => {
     if (F.dom !== 'all' && domainOfUnit(e.u).id !== F.dom) return false;
-    if (F.unit && e.u !== F.unit) return false;
+    if (!globalFilter && F.unit && e.u !== F.unit) return false;
     return matchSearch(e);
   });
 
-  const liveBanner = liveOf(st.id) ? `<div class="banner b" style="margin-bottom:10px;justify-content:space-between;align-items:center">
+  const liveBanner = liveOf(st.id) ? `<div class="banner b" style="margin-bottom:8px;justify-content:space-between;align-items:center">
     <span><span class="live-dot" style="display:inline-block;margin-right:6px;vertical-align:middle"></span><b>Live lesson in progress with ${esc(tName(st.teacher))}</b></span>
     <button type="button" class="btn sm pri" data-act="hs_tab" data-v="home">Return to Live View →</button>
   </div>` : '';
 
-  const bar = `<div class="glass-bar">
+  const bar = `<div class="glass-bar is-compact">
     <div class="rowline">
       <button class="f-pill ${F.dom === 'all' ? 'on' : ''}" data-act="hs_matdom" data-v="all">All (61 Ex)</button>
       ${G8_DOMAINS.map((d) => `<button class="f-pill ${F.dom === d.id ? 'on' : ''}" data-act="hs_matdom" data-v="${d.id}">${esc(d.name)}</button>`).join('')}
-    </div>
-    <div class="rowline">
-      <select class="f-select" data-act="hs_mat_unit_sel" aria-label="Filter Unit">
-        <option value="0" ${!F.unit ? 'selected' : ''}>All 16 Units</option>
-        ${CUR.map((u) => `<option value="${u.u}" ${F.unit === u.u ? 'selected' : ''}>Unit ${u.u} · ${esc(u.en || u.vi)}</option>`).join('')}
-      </select>
-      <span class="small mute">Unlocked for ${esc(st.short)}: <b style="color:var(--ink)">${visCnt}/61 exercises</b></span>
       <span class="grow"></span>
+      <span class="xs mute">Unlocked: <b style="color:var(--ink)">${visCnt}/61</b></span>
       <input class="f-search" id="hsMatQ" type="search" value="${esc(F.q || '')}" placeholder="Search exercises (e.g. 2.2, brackets)…">
+    </div>
+    <div class="unit-strip">
+      <button type="button" class="unit-chip ${!globalFilter && !F.unit ? 'on' : ''}" data-act="hs_unit_pick" data-u="0">All</button>
+      ${CUR.map((u) => {
+        const uTitle = u.en || u.vi;
+        const active = !globalFilter && F.unit === u.u;
+        return `<button type="button" class="unit-chip ${active ? 'on' : ''}" data-act="hs_unit_pick" data-u="${u.u}" title="Unit ${u.u} · ${esc(uTitle)}">U${u.u}</button>`;
+      }).join('')}
     </div>
   </div>`;
 
@@ -11370,8 +11667,9 @@ function render() {
   else if (ui.role === 'ph') $('#root').innerHTML = renderPh();
   else {
     const ws = ui.ws || 'matrix';
+    const isLockedWs = ws === 'matrix' || ws === 'prep' || ws === 'access';
     const body = ws === 'prep' ? renderWsPrep() : ws === 'btvn' ? renderWsBtvn() : ws === 'report' ? renderWsReport() : ws === 'access' && typeof renderWsAccess === 'function' ? renderWsAccess() : renderWsMatrix();
-    $('#root').innerHTML = `<main class="tch-page">${body}</main>`;
+    $('#root').innerHTML = `<main class="tch-page ${isLockedWs ? 'is-locked-ws' : ''}">${body}</main>`;
   }
   renderModal();
   renderFocusStage();
@@ -11477,9 +11775,23 @@ document.addEventListener('click', (e) => {
     case 'mclose': ui.modal = null; render(); break;
 
     // Matrix Filters
-    case 'matdom': ui.fMat.dom = d.v; render(); break;
-    case 'mat_gap': ui.fMat.onlyGap = !ui.fMat.onlyGap; render(); break;
-    case 'mat_hid': ui.fMat.onlyHid = !ui.fMat.onlyHid; render(); break;
+    case 'matdom': ui.fMat.dom = d.v; if (d.v !== 'all') ui.fMat.unit = 0; render(); break;
+    case 'mat_unit_pick': ui.fMat.unit = +d.u || 0; ui.fMat.dom = 'all'; ui.fMat.onlyGap = false; ui.fMat.onlyHid = false; render(); break;
+    case 'prep_unit_pick': ui.fPrep.unit = +d.u || 0; ui.fPrep.dom = 'all'; ui.fPrep.mode = 'all'; render(); break;
+    case 'hs_unit_pick': (ui.hsMat = ui.hsMat || {}).unit = +d.u || 0; ui.hsMat.dom = 'all'; render(); break;
+    case 'acc_unit_pick': ui.accUnit = +d.u || 1; ui.accExpEx = null; render(); break;
+    case 'paper_yr_pick': ui.paperSel = +d.v || 0; ui.paperQid = null; render(); break;
+    case 'paper_pick_q': ui.paperQid = d.q; render(); break;
+    case 'paper_nav': {
+      const qs = typeof filteredPaperState === 'function' ? (filteredPaperState().qs || []) : [];
+      if (!qs.length) break;
+      const curI = Math.max(0, qs.findIndex((x) => x.id === ui.paperQid));
+      const nxt = qs[Math.max(0, Math.min(qs.length - 1, curI + (+d.dir || 1)))];
+      if (nxt) ui.paperQid = nxt.id;
+      render(); break;
+    }
+    case 'mat_gap': ui.fMat.onlyGap = !ui.fMat.onlyGap; if (ui.fMat.onlyGap) ui.fMat.unit = 0; render(); break;
+    case 'mat_hid': ui.fMat.onlyHid = !ui.fMat.onlyHid; if (ui.fMat.onlyHid) ui.fMat.unit = 0; render(); break;
     case 'mat_ai': ui.fMat.showAi = !ui.fMat.showAi; render(); break;
     case 'mat_lockmode': ui.fMat.lockMode = !ui.fMat.lockMode; render(); break;
     case 'mat_vis': if (typeof setExHiddenFor === 'function') setExHiddenFor(ui.scope, d.ex, !isExHiddenFor(ui.scope, d.ex)); else S.hiddenEx[d.ex] = !S.hiddenEx[d.ex]; save(); render(); break;
@@ -11510,7 +11822,7 @@ document.addEventListener('click', (e) => {
     }
     case 'matexp': ui.fMat.exp[d.k] = !ui.fMat.exp[d.k]; render(); break;
     case 'hs_tab': ui.hsTab = d.v || 'home'; render(); break;
-    case 'hs_matdom': (ui.hsMat = ui.hsMat || {}).dom = d.v; render(); break;
+    case 'hs_matdom': (ui.hsMat = ui.hsMat || {}).dom = d.v; if (d.v !== 'all') ui.hsMat.unit = 0; render(); break;
     case 'hs_matexp': { const hm = ui.hsMat = ui.hsMat || { exp: {} }; hm.exp = hm.exp || {}; hm.exp[d.k] = !hm.exp[d.k]; render(); break; }
     case 'hs_qopen': {
       const sid = ui.acc.hs || 'S1';
@@ -11613,8 +11925,8 @@ document.addEventListener('click', (e) => {
     case 'cal_to_prep': ui.scope = d.sid; V.key = d.k; ui.modal = null; ui.ws = 'prep'; render(); break;
 
     // Prep Actions
-    case 'prep_dom': ui.fPrep.dom = d.v; render(); break;
-    case 'prep_mode': ui.fPrep.mode = ui.fPrep.mode === d.v ? 'all' : d.v; render(); break;
+    case 'prep_dom': ui.fPrep.dom = d.v; if (d.v !== 'all') ui.fPrep.unit = 0; render(); break;
+    case 'prep_mode': ui.fPrep.mode = ui.fPrep.mode === d.v ? 'all' : d.v; if (ui.fPrep.mode !== 'all') ui.fPrep.unit = 0; render(); break;
     case 'prep_add_ex': {
       const actS = activeStudent(), k = V.key || (nextSess(actS) || {}).key;
       const items = sessionPlan(actS, k);
