@@ -346,7 +346,7 @@ textarea.ctl { min-height: 78px; resize: vertical; }
 }
 
 /* ---------------- MATRIX CARDS (.mm-grid) ---------------- */
-.mm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
 .mm-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
 .mm-card {
@@ -1670,6 +1670,7 @@ i.v { font-family: var(--math); font-style: italic; }
   min-height: 0;
   overflow: hidden;
 }
+.ws-shell.is-full { grid-template-columns: minmax(0, 1fr); }
 .unit-rail {
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid #e2e8f0;
@@ -1713,7 +1714,7 @@ i.v { font-family: var(--math); font-style: italic; }
 .ur-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ur-gap { width: 6px; height: 6px; border-radius: 999px; background: #ef4444; flex: none; }
 .ur-cnt { font-size: 10.5px; font-weight: 700; color: #64748b; flex: none; font-variant-numeric: tabular-nums; }
-.ws-pane { min-height: 0; overflow-y: auto; padding-right: 4px; }
+.ws-pane { min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 4px; }
 
 /* Horizontal Compact Unit Pill Strip (Prep & Student Question Bank) */
 .unit-strip { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
@@ -11217,17 +11218,26 @@ function renderWsMatrix() {
   const visCnt = EXS.length - hidCnt;
   const scopeLbl = scope === 'all' ? 'Class' : esc(stu(scope).short);
   const globalFilter = !!(qStr || F.dom !== 'all' || F.onlyGap || F.onlyHid);
+  const showUnitRail = !globalFilter && !F.railHidden;
 
   const shown = EXS.filter((e) => {
     if (F.dom !== 'all' && domainOfUnit(e.u).id !== F.dom) return false;
-    if (!globalFilter && F.unit && e.u !== F.unit) return false;
+    if (!qStr && F.unit && e.u !== F.unit) return false;
     if (F.onlyGap && !exHasGap(scope, e.ex)) return false;
     if (F.onlyHid && !exHid(e.ex)) return false;
     return matchSearch(e);
   });
 
+  const activeDom = F.dom !== 'all' ? G8_DOMAINS.find((d) => d.id === F.dom) : null;
+  const domUnits = activeDom ? CUR.filter((u) => activeDom.units.includes(u.u)) : [];
+  const domUnitStrip = domUnits.length >= 2 ? `<div class="unit-strip" style="margin-top:6px">
+    <button type="button" class="unit-chip ${!F.unit ? 'on' : ''}" data-act="mat_dom_unit" data-u="0">All ${esc(activeDom.name.split('&')[0].trim())}</button>
+    ${domUnits.map((u) => `<button type="button" class="unit-chip ${F.unit === u.u ? 'on' : ''}" data-act="mat_dom_unit" data-u="${u.u}">U${String(u.u).padStart(2, '0')} · ${esc(u.en || u.vi)}</button>`).join('')}
+  </div>` : '';
+
   const bar = `<div class="glass-bar is-compact">
     <div class="rowline" style="gap:6px;flex-wrap:wrap">
+      ${!globalFilter ? `<button class="f-pill ${showUnitRail ? 'on' : ''}" data-act="mat_rail_tog" title="Show / hide 16-Unit sidebar">${showUnitRail ? '◧ Units' : '☰ Units'}</button>` : ''}
       <button class="f-pill ${F.dom === 'all' ? 'on' : ''}" data-act="matdom" data-v="all">All</button>
       ${G8_DOMAINS.map((d) => `<button class="f-pill ${F.dom === d.id ? 'on' : ''}" data-act="matdom" data-v="${d.id}">${esc(d.name.split('&')[0].trim())}</button>`).join('')}
       <select class="f-select" style="padding:4px 8px;font-size:12px" data-act="scope_sel" aria-label="Student Heatmap">
@@ -11242,6 +11252,7 @@ function renderWsMatrix() {
       <button class="f-pill" data-act="mat_visall" data-v="0" title="Hide all 61 exercises">🔒 None</button>
       <input class="f-search" id="matQ" type="search" value="${esc(F.q)}" placeholder="Search 61 Ex (e.g. 2.2)…" style="min-width:150px;flex:1">
     </div>
+    ${domUnitStrip}
   </div>`;
 
   const dotsRow = (ex, srcKey, lbl, pCls, qs) => {
@@ -11323,7 +11334,7 @@ function renderWsMatrix() {
     </div>
   </div>`;
 
-  return head + bar + `<div class="ws-shell">${unitRail}${grid}</div>`;
+  return head + bar + `<div class="ws-shell ${showUnitRail ? '' : 'is-full'}">${showUnitRail ? unitRail : ''}${grid}</div>`;
 }
 
 function filteredPaperState() {
@@ -12859,7 +12870,9 @@ document.addEventListener('click', (e) => {
     case 'mclose': ui.modal = null; render(); break;
 
     // Matrix Filters
-    case 'matdom': ui.fMat.dom = d.v; if (d.v !== 'all') ui.fMat.unit = 0; render(); break;
+    case 'matdom': ui.fMat.dom = d.v; ui.fMat.unit = 0; render(); break;
+    case 'mat_rail_tog': ui.fMat.railHidden = !ui.fMat.railHidden; render(); break;
+    case 'mat_dom_unit': ui.fMat.unit = +d.u || 0; render(); break;
     case 'mat_unit_pick': ui.fMat.unit = +d.u || 0; ui.fMat.dom = 'all'; ui.fMat.onlyGap = false; ui.fMat.onlyHid = false; render(); break;
     case 'prep_unit_pick': ui.fPrep.unit = +d.u || 0; ui.fPrep.dom = 'all'; ui.fPrep.mode = 'all'; render(); break;
     case 'hs_unit_pick': (ui.hsMat = ui.hsMat || {}).unit = +d.u || 0; ui.hsMat.dom = 'all'; render(); break;
